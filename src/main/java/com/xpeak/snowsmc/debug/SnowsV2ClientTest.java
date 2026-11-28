@@ -63,6 +63,9 @@ final class SnowsV2ClientTest {
     private static final List<String> KINDS = StructureBuilds.KINDS.subList(11, StructureBuilds.KINDS.size());
     private static volatile BlockPos citadel;
     private static int arm;
+    private static final List<String> NEW = List.of("alpaca", "red_panda", "platypus", "tapir", "okapi", "warthog", "porcupine", "lynx",
+            "snow_leopard", "walrus", "seal", "pelican", "parakeet", "kiwi", "emu", "snail", "hamster", "glow_toad", "scarecrow", "leaf_sprite",
+            "salt_mummy", "sporeling", "frost_wraith", "magma_crab", "blood_bat", "blood_golem", "ash_wraith", "ember_walker", "spore_walker", "voidling");
 
     /** Mira hacia The Voidborn One (en el cliente) antes de una captura. */
     private static void aimAtBoss(Minecraft mc) {
@@ -802,9 +805,56 @@ final class SnowsV2ClientTest {
                 if (!after(20)) return;
                 shot("73_brazo_gravitatorio_modelo");
                 mc.options.setCameraType(CameraType.FIRST_PERSON);
+                arm = 0;
                 next();
             }
+            // ---------------- las 30 criaturas nuevas de cerca (6 por foto)
             case 252 -> {
+                if (!after(10)) return;
+                if (arm >= NEW.size()) {
+                    step = 254;
+                    return;
+                }
+                List<String> part = NEW.subList(arm, Math.min(NEW.size(), arm + 6));
+                final boolean first = arm == 0;
+                server(sp -> {
+                    ServerLevel l = sp.server.overworld();
+                    BlockPos z0 = base.offset(80, 40, -80);
+                    if (first) {
+                        for (int dx = -12; dx <= 12; dx++)
+                            for (int dz = -10; dz <= 8; dz++) {
+                                l.setBlock(z0.offset(dx, -1, dz), (dx * 3 + dz) % 5 == 0 ? Blocks.MOSS_BLOCK.defaultBlockState() : Blocks.GRASS_BLOCK.defaultBlockState(), 2);
+                                for (int dy = 0; dy < 8; dy++) l.setBlock(z0.offset(dx, dy, dz), Blocks.AIR.defaultBlockState(), 2);
+                            }
+                    }
+                    for (Entity e : l.getAllEntities()) if (e instanceof Mob m && com.xpeak.snowsmc.animal.ModAnimals.SPECS.containsKey(net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(m.getType()).getPath())
+                            && net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(m.getType()).getNamespace().equals(SnowsMod.MODID)) m.discard();
+                    for (int i = 0; i < part.size(); i++) {
+                        Entity e = com.xpeak.snowsmc.animal.ModAnimals.type(part.get(i)).create(l);
+                        if (!(e instanceof Mob m)) continue;
+                        m.moveTo(z0.getX() - 7.5 + i * 3 + 0.5, z0.getY(), z0.getZ() + 0.5, 180F, 0F);
+                        face(m, 180F);
+                        m.setNoAi(true);
+                        m.setPersistenceRequired();
+                        m.setCustomName(Component.translatable(m.getType().getDescriptionId()));
+                        m.setCustomNameVisible(true);
+                        l.addFreshEntity(m);
+                    }
+                    if (sp.level() != l) sp.teleportTo(l, z0.getX() + 0.5, z0.getY() + 2, z0.getZ() - 8.5, 0F, 10F);
+                    fly(sp);
+                    sp.setItemSlot(EquipmentSlot.CHEST, ItemStack.EMPTY);
+                    sp.connection.teleport(z0.getX() + 0.5, z0.getY() + 2, z0.getZ() - 8.5, 0F, 10F);
+                });
+                next();
+            }
+            case 253 -> {
+                if (!after(50)) return;
+                shot("74_criaturas_nuevas_" + (arm / 6 + 1));
+                arm += 6;
+                step = 252;
+                waitStart = t;
+            }
+            case 254 -> {
                 if (!after(10)) return;
                 finish(mc);
             }
