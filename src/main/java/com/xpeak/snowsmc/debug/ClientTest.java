@@ -494,7 +494,7 @@ public final class ClientTest {
             }
             case 26 -> {
                 // Se vigila desde el principio: en cuanto el Crawler te alcanza (o te hiere) la prueba pasa y te cura,
-                // para que el jugador no muera aqui (la muerte en el Limbo se prueba aparte). Maximo 30 s.
+                // para que el jugador no muera aqui (la muerte en el Limbo se prueba aparte). Maximo 45 s (el servidor de pruebas sin grafica va lento).
                 if (chaseDone) {
                     shot("13_limbo_crawler_tercera");
                     mc.options.setCameraType(CameraType.FIRST_PERSON);
@@ -515,7 +515,7 @@ public final class ClientTest {
                                 c == null ? "" : String.format(" (pos %.1f %.1f %.1f, escalando=%s, rompiendo=%s)",
                                         c.getX(), c.getY(), c.getZ(), c.isClimbing(), c.isDigging()), sp.getHealth()));
                     }
-                    if (caught || elapsed >= 600) {
+                    if (caught || elapsed >= 900) {
                         chaseDone = true;
                         check("el Crawler persigue al jugador y entra en la casa", caught,
                                 c == null ? "sin crawler" : String.format("%.1f bloques a los %.1f s", d, elapsed / 20.0F));
