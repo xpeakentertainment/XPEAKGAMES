@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "top": "snowsmc:block/engineering_table_top",
+    "bottom": "snowsmc:block/engineering_table_bottom",
+    "side": "snowsmc:block/engineering_table_side",
+    "front": "snowsmc:block/engineering_table_front"
+  }
+}

@@ -30,13 +30,13 @@ minecraft {
         }
         client {
             if (System.getenv('ENDERITE_CLIENTTEST') != null) {
-                property 'enderite.clienttest', 'true'
+                property 'snowsmc.clienttest', 'true'
                 args '--quickPlaySingleplayer', 'testworld', '--username', 'Tester'
             }
         }
         server {
             if (System.getenv('ENDERITE_SELFTEST') != null) {
-                property 'enderite.selftest', 'true'
+                property 'snowsmc.selftest', 'true'
             }
             args '--nogui'
         }

@@ -1,9 +1,9 @@
 {
   "replace": false,
   "values": [
-    "enderite:enderite_helmet",
-    "enderite:enderite_chestplate",
-    "enderite:enderite_leggings",
-    "enderite:enderite_boots"
+    "snowsmc:enderite_helmet",
+    "snowsmc:enderite_chestplate",
+    "snowsmc:enderite_leggings",
+    "snowsmc:enderite_boots"
   ]
 }

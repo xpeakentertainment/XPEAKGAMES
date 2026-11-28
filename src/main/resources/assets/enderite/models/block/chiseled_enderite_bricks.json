@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "enderite:block/chiseled_enderite_bricks"
-  }
-}

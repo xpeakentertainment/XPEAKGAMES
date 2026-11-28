@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_end",
+  "features": "snowsmc:enderite_ore",
+  "step": "underground_ores"
+}

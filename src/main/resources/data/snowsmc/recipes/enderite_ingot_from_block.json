@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "snowsmc:enderite_block"
+    }
+  ],
+  "result": {
+    "item": "snowsmc:enderite_ingot",
+    "count": 9
+  }
+}

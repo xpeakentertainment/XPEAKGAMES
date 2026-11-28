@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "snowsmc:enderite_bricks"
+  },
+  "result": "snowsmc:chiseled_enderite_bricks",
+  "count": 1
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BBB",
+    "BSB",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:end_stone_bricks"
+    },
+    "S": {
+      "item": "snowsmc:enderite_scrap"
+    }
+  },
+  "result": {
+    "item": "snowsmc:enderite_bricks",
+    "count": 8
+  }
+}

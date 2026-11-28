@@ -1,7 +1,7 @@
 {
   "replace": false,
   "values": [
-    "enderite:enderite_ore",
-    "enderite:enderite_block"
+    "snowsmc:enderite_ore",
+    "snowsmc:enderite_block"
   ]
 }

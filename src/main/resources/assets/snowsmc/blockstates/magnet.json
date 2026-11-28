@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "snowsmc:block/magnet"
+    },
+    "powered=true": {
+      "model": "snowsmc:block/magnet_on"
+    }
+  }
+}

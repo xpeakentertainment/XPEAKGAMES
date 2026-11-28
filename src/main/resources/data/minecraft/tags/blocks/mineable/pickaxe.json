@@ -1,14 +1,14 @@
 {
   "replace": false,
   "values": [
-    "enderite:enderite_ore",
-    "enderite:enderite_block",
-    "enderite:enderite_bricks",
-    "enderite:chiseled_enderite_bricks",
-    "enderite:enderite_brick_stairs",
-    "enderite:enderite_brick_slab",
-    "enderite:quicksand",
-    "enderite:magnet",
-    "enderite:engineering_table"
+    "snowsmc:enderite_ore",
+    "snowsmc:enderite_block",
+    "snowsmc:enderite_bricks",
+    "snowsmc:chiseled_enderite_bricks",
+    "snowsmc:enderite_brick_stairs",
+    "snowsmc:enderite_brick_slab",
+    "snowsmc:quicksand",
+    "snowsmc:magnet",
+    "snowsmc:engineering_table"
   ]
 }

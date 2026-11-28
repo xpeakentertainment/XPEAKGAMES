@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "snowsmc:block/enderite_brick_slab"
+    },
+    "type=double": {
+      "model": "snowsmc:block/enderite_bricks"
+    },
+    "type=top": {
+      "model": "snowsmc:block/enderite_brick_slab_top"
+    }
+  }
+}

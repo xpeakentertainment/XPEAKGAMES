@@ -1,7 +1,7 @@
 {
   "replace": false,
   "values": [
-    "enderite:magnet",
-    "enderite:engineering_table"
+    "snowsmc:magnet",
+    "snowsmc:engineering_table"
   ]
 }
