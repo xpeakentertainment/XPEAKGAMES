@@ -234,6 +234,13 @@ public class SnowAnimal extends TamableAnimal implements SnowCreature {
     @Override
     public boolean hurt(DamageSource source, float amount) {
         boolean r = super.hurt(source, amount);
+        String fx = spec().hitEffect();
+        if (r && fx.contains("thorns") && source.getEntity() instanceof LivingEntity attacker && !this.level().isClientSide
+                && source.getDirectEntity() == attacker && this.distanceTo(attacker) < 3.5F) {
+            // puas: quien te pega se pincha
+            attacker.hurt(this.damageSources().thorns(this), 2.0F);
+            if (fx.contains("poison")) attacker.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 0), this);
+        }
         if (r && "skunk".equals(spec().hitEffect()) && source.getEntity() instanceof LivingEntity attacker && !this.level().isClientSide) {
             // la mofeta suelta su peste
             attacker.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 200, 0), this);

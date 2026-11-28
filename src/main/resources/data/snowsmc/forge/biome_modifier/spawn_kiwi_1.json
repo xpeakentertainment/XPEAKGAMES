@@ -1,0 +1,12 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": [
+  "snowsmc:autumn_forest"
+ ],
+ "spawners": {
+  "type": "snowsmc:kiwi",
+  "weight": 6,
+  "minCount": 1,
+  "maxCount": 3
+ }
+}

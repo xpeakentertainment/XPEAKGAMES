@@ -114,6 +114,7 @@ public class AnimalModel<T extends Mob & SnowCreature> extends HierarchicalModel
         if (body != null && entity.spec().id().equals("void_jellyfish")) {
             body.y += Mth.sin(age * 0.1F) * 0.6F;
         }
+        if (entity instanceof com.xpeak.snowsmc.boss.SnowBoss boss) bossPose(boss, age);
         if (sitting) {
             this.root.y += 3.0F;
             for (String n : new String[]{"leg_bl", "leg_br", "leg_l", "leg_r"}) {
@@ -121,6 +122,32 @@ public class AnimalModel<T extends Mob & SnowCreature> extends HierarchicalModel
                 if (l != null) l.xRot = -1.2F;
             }
         }
+    }
+
+    /** Jefes: brazos arriba al lanzar un ataque, golpe al atacar cuerpo a cuerpo, brazos extra y respiracion. */
+    private void bossPose(com.xpeak.snowsmc.boss.SnowBoss boss, float age) {
+        float breathe = Mth.sin(age * 0.08F);
+        ModelPart body = p("body");
+        if (body != null) body.xRot += breathe * 0.03F;
+        float atk = boss.getAttackAnim(age - (int) age);
+        for (String side : new String[]{"l", "r"}) {
+            float sign = side.equals("l") ? 1.0F : -1.0F;
+            ModelPart arm = p("arm_" + side), arm2 = p("arm_" + side + "2");
+            if (arm != null) {
+                if (boss.isCasting()) {
+                    arm.xRot = -2.6F + Mth.sin(age * 0.6F) * 0.15F;
+                    arm.zRot += sign * 0.35F;
+                } else if (atk > 0) {
+                    arm.xRot = -1.9F + Mth.sin(atk * Mth.PI) * 1.8F;
+                }
+            }
+            if (arm2 != null) {
+                arm2.xRot += Mth.sin(age * 0.11F + (sign > 0 ? 0 : Mth.PI)) * 0.35F - (boss.isCasting() ? 1.2F : 0.0F);
+                arm2.zRot += sign * (0.25F + Mth.sin(age * 0.07F) * 0.1F);
+            }
+        }
+        ModelPart head = p("head");
+        if (head != null && boss.isCasting()) head.xRot -= 0.3F;
     }
 
     private void swing(String name, float walk, float amt, float k, float phase) {

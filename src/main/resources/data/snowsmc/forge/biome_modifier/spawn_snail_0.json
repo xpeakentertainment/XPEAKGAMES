@@ -1,0 +1,12 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": [
+  "snowsmc:fungal_grove"
+ ],
+ "spawners": {
+  "type": "snowsmc:snail",
+  "weight": 10,
+  "minCount": 1,
+  "maxCount": 3
+ }
+}

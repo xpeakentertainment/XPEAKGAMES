@@ -69,6 +69,13 @@ public final class ClientSetup {
                     (net.minecraft.world.entity.EntityType<net.minecraft.world.entity.Mob>) com.xpeak.snowsmc.animal.ModAnimals.type(spec.id());
             event.registerEntityRenderer(type, ctx -> new com.xpeak.snowsmc.client.animal.AnimalRenderer(ctx, spec.id(), spec.modelScale(), spec.width(), spec.glow()));
         }
+        for (var def : com.xpeak.snowsmc.boss.ModBosses.DEFS.values()) {
+            var spec = def.spec();
+            @SuppressWarnings("unchecked")
+            net.minecraft.world.entity.EntityType<com.xpeak.snowsmc.boss.SnowBoss> type =
+                    (net.minecraft.world.entity.EntityType<com.xpeak.snowsmc.boss.SnowBoss>) com.xpeak.snowsmc.boss.ModBosses.type(spec.id());
+            event.registerEntityRenderer(type, ctx -> new com.xpeak.snowsmc.client.animal.AnimalRenderer<>(ctx, spec.id(), spec.modelScale(), spec.width(), spec.glow()));
+        }
     }
 
     @SubscribeEvent
@@ -80,6 +87,8 @@ public final class ClientSetup {
         event.registerLayerDefinition(RobotArmModel.EXTRA_LEFT, () -> RobotArmModel.createExtra(false));
         event.registerLayerDefinition(HarpoonRenderer.LAYER, HarpoonRenderer::createLayer);
         for (String id : com.xpeak.snowsmc.animal.ModAnimals.SPECS.keySet())
+            event.registerLayerDefinition(com.xpeak.snowsmc.client.animal.AnimalModelLoader.layer(id), () -> com.xpeak.snowsmc.client.animal.AnimalModelLoader.load(id));
+        for (String id : com.xpeak.snowsmc.boss.ModBosses.DEFS.keySet())
             event.registerLayerDefinition(com.xpeak.snowsmc.client.animal.AnimalModelLoader.layer(id), () -> com.xpeak.snowsmc.client.animal.AnimalModelLoader.load(id));
     }
 

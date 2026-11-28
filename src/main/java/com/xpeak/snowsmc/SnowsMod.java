@@ -23,6 +23,8 @@ public class SnowsMod {
         // Snow's MC+: el contenido nuevo se apunta en los registros antes de registrarlos
         SnowContent.init();
         com.xpeak.snowsmc.animal.ModAnimals.init();
+        com.xpeak.snowsmc.story.StoryContent.init();
+        com.xpeak.snowsmc.boss.ModBosses.init();
         ModBlocks.BLOCKS.register(bus);
         ModItems.ITEMS.register(bus);
         ModEntities.ENTITIES.register(bus);
@@ -37,6 +39,8 @@ public class SnowsMod {
         com.xpeak.snowsmc.world.CodeStructure.PIECES.register(bus);
         com.xpeak.snowsmc.world.SnowFeatures.FEATURES.register(bus);
         com.xpeak.snowsmc.world.SnowEndBiomeSource.SOURCES.register(bus);
+        com.xpeak.snowsmc.world.SnowBiomeSources.SOURCES.register(bus);
+        bus.addListener(com.xpeak.snowsmc.boss.ModBosses::attributes);
         bus.addListener(com.xpeak.snowsmc.animal.ModAnimals::attributes);
         bus.addListener(com.xpeak.snowsmc.animal.ModAnimals::spawnPlacements);
         bus.addListener(this::commonSetup);
@@ -52,6 +56,6 @@ public class SnowsMod {
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
-        LOGGER.info("Snow's MC+ cargado: {} animales, {} estructuras", com.xpeak.snowsmc.animal.ModAnimals.SPECS.size(), com.xpeak.snowsmc.world.StructureBuilds.KINDS.size());
+        LOGGER.info("Snow's MC+ cargado: {} animales, {} jefes, {} estructuras", com.xpeak.snowsmc.animal.ModAnimals.SPECS.size(), com.xpeak.snowsmc.boss.ModBosses.DEFS.size(), com.xpeak.snowsmc.world.StructureBuilds.KINDS.size());
     }
 }

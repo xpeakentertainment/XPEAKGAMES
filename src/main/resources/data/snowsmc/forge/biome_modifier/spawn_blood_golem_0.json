@@ -1,0 +1,12 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": [
+  "snowsmc:blood_wastes"
+ ],
+ "spawners": {
+  "type": "snowsmc:blood_golem",
+  "weight": 25,
+  "minCount": 1,
+  "maxCount": 1
+ }
+}

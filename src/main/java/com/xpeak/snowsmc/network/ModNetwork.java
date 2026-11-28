@@ -47,6 +47,28 @@ public final class ModNetwork {
                 .encoder(IllusionMenuPacket::encode).decoder(IllusionMenuPacket::decode).consumerMainThread(IllusionMenuPacket::handle).add();
         CHANNEL.messageBuilder(IllusionSelectPacket.class, 7, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(IllusionSelectPacket::encode).decoder(IllusionSelectPacket::decode).consumerMainThread(IllusionSelectPacket::handle).add();
+        CHANNEL.messageBuilder(EndingPacket.class, 8, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(EndingPacket::encode).decoder(EndingPacket::decode).consumerMainThread(EndingPacket::handle).add();
+    }
+
+    /** Muestra el final de Snow's MC+ (tras vencer a The Voidborn One y cruzar el portal). */
+    public static void sendEnding(ServerPlayer player) {
+        if (player.connection == null) return;
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new EndingPacket());
+    }
+
+    public record EndingPacket() {
+        static void encode(EndingPacket p, FriendlyByteBuf buf) {
+        }
+
+        static EndingPacket decode(FriendlyByteBuf buf) {
+            return new EndingPacket();
+        }
+
+        static void handle(EndingPacket p, Supplier<NetworkEvent.Context> ctx) {
+            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.xpeak.snowsmc.client.EndingScreen.open());
+            ctx.get().setPacketHandled(true);
+        }
     }
 
     public static void sendOpenIllusionMenu(ServerPlayer player, boolean left) {

@@ -1,0 +1,12 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": [
+  "snowsmc:volcanic_highlands"
+ ],
+ "spawners": {
+  "type": "snowsmc:magma_crab",
+  "weight": 70,
+  "minCount": 1,
+  "maxCount": 3
+ }
+}

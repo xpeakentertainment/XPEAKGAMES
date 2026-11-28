@@ -200,6 +200,20 @@ public class Builder {
         level.addFreshEntityWithPassengers(m);
     }
 
+    /** Jefe de la estructura: se queda cerca de donde aparece. */
+    public void boss(String id, int x, int y, int z) {
+        BlockPos home = pos(x, y, z);
+        mob(com.xpeak.snowsmc.boss.ModBosses.type(id), x, y, z, m -> {
+            if (m instanceof net.minecraft.world.entity.PathfinderMob pm) pm.restrictTo(home, 18);
+        });
+    }
+
+    public void lecternBook(int x, int y, int z, Direction facing, net.minecraft.world.item.ItemStack book) {
+        set(x, y, z, Blocks.LECTERN.defaultBlockState().setValue(LecternBlock.FACING, facing).setValue(LecternBlock.HAS_BOOK, true));
+        BlockPos p = pos(x, y, z);
+        if (box.isInside(p) && level.getBlockEntity(p) instanceof net.minecraft.world.level.block.entity.LecternBlockEntity lb) lb.setBook(book);
+    }
+
     public void animal(String id, int x, int y, int z) {
         mob(ModAnimals.type(id), x, y, z, null);
     }

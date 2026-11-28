@@ -1,0 +1,12 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": [
+  "snowsmc:salt_flats"
+ ],
+ "spawners": {
+  "type": "snowsmc:pelican",
+  "weight": 8,
+  "minCount": 2,
+  "maxCount": 4
+ }
+}

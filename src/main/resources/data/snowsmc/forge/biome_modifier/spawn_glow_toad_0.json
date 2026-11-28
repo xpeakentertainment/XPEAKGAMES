@@ -1,0 +1,12 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": [
+  "snowsmc:spore_jungle"
+ ],
+ "spawners": {
+  "type": "snowsmc:glow_toad",
+  "weight": 12,
+  "minCount": 2,
+  "maxCount": 4
+ }
+}

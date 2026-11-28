@@ -1,0 +1,66 @@
+package com.xpeak.snowsmc.story;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/** Marco del portal del Umbral: 6 huecos (uno por gema) alrededor de un hueco de 3x3, como el portal del End. */
+public final class ThresholdPortal {
+    /** Posicion de cada hueco respecto al centro del portal (mismo orden que {@link ThresholdGem}). */
+    public static final int[][] SOCKETS = {{-1, -2}, {1, -2}, {2, 0}, {1, 2}, {-1, 2}, {-2, 0}};
+    /** Ladrillos lisos del marco (sin hueco). */
+    public static final int[][] PLAIN = {{0, -2}, {0, 2}, {-2, -1}, {-2, 1}, {2, -1}, {2, 1}, {-2, -2}, {2, -2}, {-2, 2}, {2, 2}};
+
+    /** Busca el centro de un marco que contenga este hueco y, si las 6 gemas estan puestas, abre el portal. */
+    public static boolean tryOpen(Level level, BlockPos socket) {
+        for (int i = 0; i < SOCKETS.length; i++) {
+            BlockPos center = socket.offset(-SOCKETS[i][0], 0, -SOCKETS[i][1]);
+            if (complete(level, center)) {
+                open(level, center);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static boolean complete(Level level, BlockPos center) {
+        ThresholdGem[] gems = ThresholdGem.values();
+        for (int i = 0; i < SOCKETS.length; i++) {
+            BlockState s = level.getBlockState(center.offset(SOCKETS[i][0], 0, SOCKETS[i][1]));
+            if (!(s.getBlock() instanceof ThresholdSocketBlock) || s.getValue(ThresholdSocketBlock.GEM) != gems[i] || !s.getValue(ThresholdSocketBlock.FILLED))
+                return false;
+        }
+        return true;
+    }
+
+    public static void open(Level level, BlockPos center) {
+        for (int dx = -1; dx <= 1; dx++)
+            for (int dz = -1; dz <= 1; dz++)
+                level.setBlock(center.offset(dx, 0, dz), StoryContent.THRESHOLD_PORTAL.get().defaultBlockState(), 3);
+        level.playSound(null, center, SoundEvents.END_PORTAL_SPAWN, SoundSource.BLOCKS, 1.0F, 0.6F);
+        if (level instanceof ServerLevel sl) {
+            sl.sendParticles(ParticleTypes.REVERSE_PORTAL, center.getX() + 0.5D, center.getY() + 1, center.getZ() + 0.5D, 120, 1.5, 1, 1.5, 0.2);
+            for (ServerPlayer p : sl.players())
+                if (p.blockPosition().distSqr(center) < 64 * 64)
+                    p.sendSystemMessage(Component.translatable("snowsmc.story.portal_open").withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE));
+        }
+    }
+
+    /** Posiciones absolutas de los huecos de un marco con centro dado. */
+    public static List<BlockPos> sockets(BlockPos center) {
+        List<BlockPos> out = new ArrayList<>();
+        for (int[] s : SOCKETS) out.add(center.offset(s[0], 0, s[1]));
+        return out;
+    }
+
+    private ThresholdPortal() {}
+}

@@ -53,7 +53,9 @@ public final class ModAnimals {
 
     private static EntityType<?> build(AnimalSpec s) {
         EntityType.Builder<? extends Mob> b;
-        if (s.isMonster()) {
+        if (s.isMonster() && s.flying()) {
+            b = EntityType.Builder.<SnowFlyingMonster>of(SnowFlyingMonster::new, s.category());
+        } else if (s.isMonster()) {
             b = EntityType.Builder.<SnowMonster>of(SnowMonster::new, s.category());
         } else if (s.flying()) {
             b = EntityType.Builder.<SnowFlyingAnimal>of(SnowFlyingAnimal::new, s.category());

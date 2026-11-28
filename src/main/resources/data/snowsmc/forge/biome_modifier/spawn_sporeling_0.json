@@ -1,0 +1,12 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": [
+  "snowsmc:fungal_grove"
+ ],
+ "spawners": {
+  "type": "snowsmc:sporeling",
+  "weight": 70,
+  "minCount": 2,
+  "maxCount": 3
+ }
+}

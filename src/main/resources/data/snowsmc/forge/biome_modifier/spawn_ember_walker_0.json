@@ -1,0 +1,12 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": [
+  "snowsmc:ash_plains"
+ ],
+ "spawners": {
+  "type": "snowsmc:ember_walker",
+  "weight": 40,
+  "minCount": 1,
+  "maxCount": 2
+ }
+}

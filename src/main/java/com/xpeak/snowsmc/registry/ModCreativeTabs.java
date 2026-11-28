@@ -102,10 +102,25 @@ public final class ModCreativeTabs {
             })
             .build());
 
+    public static final RegistryObject<CreativeModeTab> STORY = TABS.register("story", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.snowsmc.story"))
+            .withTabsBefore(BLOCKS.getId())
+            .icon(() -> new ItemStack(com.xpeak.snowsmc.story.StoryContent.GEMS.get(com.xpeak.snowsmc.story.ThresholdGem.EMBER).get()))
+            .displayItems((params, out) -> {
+                for (var g : com.xpeak.snowsmc.story.ThresholdGem.values()) out.accept(com.xpeak.snowsmc.story.StoryContent.GEMS.get(g).get());
+                out.accept(com.xpeak.snowsmc.story.StoryContent.THRESHOLD_EYE.get());
+                out.accept(com.xpeak.snowsmc.story.StoryContent.VOID_HEART.get());
+                out.accept(com.xpeak.snowsmc.story.StoryContent.VOID_BLADE.get());
+                out.accept(com.xpeak.snowsmc.story.Codex.create());
+                for (var egg : com.xpeak.snowsmc.boss.ModBosses.EGGS.values()) out.accept(egg.get());
+            })
+            .build());
+
     public static void addToVanillaTabs(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             event.accept(ModItems.CRAWLER_SPAWN_EGG);
             for (var egg : com.xpeak.snowsmc.animal.ModAnimals.EGGS.values()) event.accept(egg);
+            for (var egg : com.xpeak.snowsmc.boss.ModBosses.EGGS.values()) event.accept(egg);
         }
     }
 

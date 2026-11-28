@@ -1,0 +1,12 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": [
+  "snowsmc:ash_plains"
+ ],
+ "spawners": {
+  "type": "snowsmc:ash_wraith",
+  "weight": 45,
+  "minCount": 1,
+  "maxCount": 2
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": [
+  "snowsmc:glacier"
+ ],
+ "spawners": {
+  "type": "snowsmc:walrus",
+  "weight": 4,
+  "minCount": 2,
+  "maxCount": 4
+ }
+}

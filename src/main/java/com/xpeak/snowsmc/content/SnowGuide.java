@@ -23,8 +23,7 @@ import net.minecraftforge.fml.common.Mod;
 
 import java.util.List;
 
-/** Guia de Snow's MC+: un libro escrito que se da al entrar por primera vez y que tambien sale en el menu creativo. */
-@Mod.EventBusSubscriber(modid = com.xpeak.snowsmc.SnowsMod.MODID)
+/** Guia de Snow's MC+: libro escrito que sale en el menu creativo (ya no se da al entrar). */
 public final class SnowGuide {
     private static final String FLAG = "snowsmc_guide_given";
 
@@ -39,7 +38,13 @@ public final class SnowGuide {
             "§lAldeanos nuevos§r\n\n- Mineralogista (mesa de mineralogía): cambia minerales y gemas\n- Joyero (banco de joyero): amuletos\n- Cuidador del zoo (comedero): comida y huevos de animales\n- Herborista (caldero de hierbas): pociones",
             "§lEstructuras§r\n\nMundo normal: aldea del pantano, mina de gemas, campamento de safari, torre de los cuervos y templo de los monos.\n\nNether: forja de ónice y altar de ceniza.",
             "§lEl End§r\n\nLas islas exteriores tienen 4 biomas nuevos:\n- Bosque de cristal\n- Pantano del vacío\n- Jardines del End\n- Picos de obsidiana\n\nCada uno con su estructura: observatorio, templo del vacío, ruinas estelares y aguja.",
-            "§lBrazos robot§r\n\nEn la mesa de ingeniería puedes fabricar los brazos, incluido el nuevo brazo de gas tóxico: suelta una nube verde que envenena a todo lo que toca.\n\n¡Que lo disfrutes!"
+            "§lBrazos robot§r\n\nEn la mesa de ingeniería puedes fabricar los brazos, incluido el brazo de gas tóxico: suelta una nube verde que envenena a todo lo que toca.",
+            "§lBrazos nuevos§r\n\n- Tesla: rayos en cadena\n- Criogénico: congela\n- Taladro: mina 3×3\n- Gravitatorio: agarra y lanza\n- Escudo: barrera de energía",
+            "§lBiomas nuevos§r\n\nMundo normal: bosque otoñal, salinas, arboleda fúngica, glaciar y tierras volcánicas.\n\nNether: páramo de sangre, llanuras de ceniza y jungla de esporas.",
+            "§lJefes§r\n\nCada bioma nuevo esconde una guarida con un jefe: Titán del Glaciar, Sierpe de Magma, Guardián Otoñal y Faraón de Sal.\n\nTienen barra de vida y 8 ataques cada uno.",
+            "§l§4La historia§r\n\nEn el Nether hay 6 santuarios. En cada uno vive un jefe que guarda una §6Gema del Umbral§r: Ascua, Sangre, Ceniza, Alma, Hueso y Espora.",
+            "§l§4El Umbral§r\n\nCon un Ojo del Umbral (ojo de Ender + peridoto + polvo de blaze) busca en el End la §5Ciudadela del Umbral§r.\n\nEn ella está el portal de ladrillos rojos con 6 huecos.",
+            "§l§5The Outer End§r\n\nPon las 6 gemas y el portal se abrirá. Al otro lado solo hay una isla... y §4The Voidborn One§r te espera.\n\nPrepárate bien. ¡Que lo disfrutes!"
     );
 
     public static ItemStack create() {
@@ -78,19 +83,6 @@ public final class SnowGuide {
         public boolean isFoil(ItemStack stack) {
             return true;
         }
-    }
-
-    @SubscribeEvent
-    public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
-        if (SelfTest.ENABLED || Boolean.getBoolean("snowsmc.clienttest")) return;
-        if (!(event.getEntity() instanceof ServerPlayer p)) return;
-        CompoundTag persisted = p.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
-        if (persisted.getBoolean(FLAG)) return;
-        persisted.putBoolean(FLAG, true);
-        p.getPersistentData().put(Player.PERSISTED_NBT_TAG, persisted);
-        if (!p.getInventory().add(create())) p.drop(create(), false);
-        p.sendSystemMessage(Component.translatable("snowsmc.welcome").withStyle(ChatFormatting.AQUA));
-        p.level().playSound(null, p.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.6F, 1.2F);
     }
 
     private SnowGuide() {}

@@ -78,6 +78,10 @@ public class CodeStructure extends Structure {
                 }
                 if (y == Integer.MIN_VALUE) return Optional.empty();
             }
+            case END_FLOATING -> {
+                int top = gen.getFirstOccupiedHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, ctx.heightAccessor(), ctx.randomState());
+                y = Math.max(72, top + 6);
+            }
             default -> {
                 y = gen.getFirstOccupiedHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, ctx.heightAccessor(), ctx.randomState()) + 1;
                 if (y <= minY + 8) return Optional.empty(); // en el End: sin isla debajo

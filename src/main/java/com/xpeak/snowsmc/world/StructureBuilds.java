@@ -22,7 +22,7 @@ import java.util.Map;
 
 /** Las construcciones de todas las estructuras de Snow's MC+. */
 public final class StructureBuilds {
-    public enum Placement { SURFACE, UNDERGROUND, NETHER }
+    public enum Placement { SURFACE, UNDERGROUND, NETHER, END_FLOATING }
 
     public record Info(Placement placement, int radius, int up, int down) {}
 
@@ -40,6 +40,18 @@ public final class StructureBuilds {
         INFO.put("star_ruins", new Info(Placement.SURFACE, 10, 12, 8));
         INFO.put("crystal_observatory", new Info(Placement.SURFACE, 9, 16, 8));
         INFO.put("obsidian_needle", new Info(Placement.SURFACE, 6, 34, 8));
+        // v2: santuarios de las Gemas del Umbral (Nether), guaridas de jefes y la Ciudadela del Umbral (End)
+        INFO.put("ember_citadel", new Info(Placement.NETHER, 15, 12, 14));
+        INFO.put("blood_sanctum", new Info(Placement.NETHER, 14, 13, 14));
+        INFO.put("ash_ruins", new Info(Placement.NETHER, 16, 13, 14));
+        INFO.put("soul_cathedral", new Info(Placement.NETHER, 14, 18, 14));
+        INFO.put("bone_ossuary", new Info(Placement.NETHER, 13, 12, 14));
+        INFO.put("spore_hive", new Info(Placement.NETHER, 14, 14, 14));
+        INFO.put("frost_fortress", new Info(Placement.SURFACE, 17, 15, 10));
+        INFO.put("volcano_caldera", new Info(Placement.SURFACE, 17, 13, 10));
+        INFO.put("ancient_grove", new Info(Placement.SURFACE, 16, 16, 2));
+        INFO.put("salt_pyramid", new Info(Placement.SURFACE, 16, 16, 2));
+        INFO.put("threshold_citadel", new Info(Placement.END_FLOATING, 23, 15, 13));
     }
 
     public static final List<String> KINDS = List.copyOf(INFO.keySet());
@@ -72,6 +84,17 @@ public final class StructureBuilds {
             case "star_ruins" -> starRuins(b);
             case "crystal_observatory" -> crystalObservatory(b);
             case "obsidian_needle" -> obsidianNeedle(b);
+            case "ember_citadel" -> StructureBuilds2.emberCitadel(b);
+            case "blood_sanctum" -> StructureBuilds2.bloodSanctum(b);
+            case "ash_ruins" -> StructureBuilds2.ashRuins(b);
+            case "soul_cathedral" -> StructureBuilds2.soulCathedral(b);
+            case "bone_ossuary" -> StructureBuilds2.boneOssuary(b);
+            case "spore_hive" -> StructureBuilds2.sporeHive(b);
+            case "frost_fortress" -> StructureBuilds2.frostFortress(b);
+            case "volcano_caldera" -> StructureBuilds2.volcanoCaldera(b);
+            case "ancient_grove" -> StructureBuilds2.ancientGrove(b);
+            case "salt_pyramid" -> StructureBuilds2.saltPyramid(b);
+            case "threshold_citadel" -> StructureBuilds2.thresholdCitadel(b);
             default -> { }
         }
     }

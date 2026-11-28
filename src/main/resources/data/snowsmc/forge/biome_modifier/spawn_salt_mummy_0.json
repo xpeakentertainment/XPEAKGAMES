@@ -1,0 +1,12 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": [
+  "snowsmc:salt_flats"
+ ],
+ "spawners": {
+  "type": "snowsmc:salt_mummy",
+  "weight": 70,
+  "minCount": 1,
+  "maxCount": 3
+ }
+}

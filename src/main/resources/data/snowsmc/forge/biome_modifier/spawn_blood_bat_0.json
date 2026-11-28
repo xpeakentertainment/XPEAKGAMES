@@ -1,0 +1,12 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": [
+  "snowsmc:blood_wastes"
+ ],
+ "spawners": {
+  "type": "snowsmc:blood_bat",
+  "weight": 50,
+  "minCount": 2,
+  "maxCount": 4
+ }
+}
