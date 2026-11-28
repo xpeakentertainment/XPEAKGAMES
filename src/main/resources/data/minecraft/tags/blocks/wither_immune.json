@@ -1,0 +1,8 @@
+{
+ "replace": false,
+ "values": [
+  "snowsmc:threshold_bricks",
+  "snowsmc:threshold_socket",
+  "snowsmc:threshold_portal"
+ ]
+}

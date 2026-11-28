@@ -1,0 +1,6 @@
+-proc:none
+-d
+/tmp/jc
+-sourcepath
+.
+com/xpeak/snowsmc/debug/SnowsV2Test.java

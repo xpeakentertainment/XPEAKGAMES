@@ -1,0 +1,18 @@
+{
+ "type": "snowsmc:surface_layer",
+ "config": {
+  "top": {
+   "Name": "snowsmc:blood_stone"
+  },
+  "under": {
+   "Name": "snowsmc:blood_stone"
+  },
+  "depth": 2,
+  "biome": "snowsmc:blood_wastes",
+  "alt": {
+   "Name": "minecraft:nether_wart_block"
+  },
+  "alt_chance": 0.05,
+  "floors": true
+ }
+}

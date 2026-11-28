@@ -41,7 +41,7 @@ public final class SnowGuide {
             "§lBrazos robot§r\n\nEn la mesa de ingeniería puedes fabricar los brazos, incluido el brazo de gas tóxico: suelta una nube verde que envenena a todo lo que toca.",
             "§lBrazos nuevos§r\n\n- Tesla: rayos en cadena\n- Criogénico: congela\n- Taladro: mina 3×3\n- Gravitatorio: agarra y lanza\n- Escudo: barrera de energía",
             "§lBiomas nuevos§r\n\nMundo normal: bosque otoñal, salinas, arboleda fúngica, glaciar y tierras volcánicas.\n\nNether: páramo de sangre, llanuras de ceniza y jungla de esporas.",
-            "§lJefes§r\n\nCada bioma nuevo esconde una guarida con un jefe: Titán del Glaciar, Sierpe de Magma, Guardián Otoñal y Faraón de Sal.\n\nTienen barra de vida y 8 ataques cada uno.",
+            "§lJefes§r\n\nCada bioma nuevo esconde una guarida con un jefe: Titán Glacial, Wyrm de Magma, Guardián del Otoño y Faraón de Sal.\n\nTienen barra de vida y 8 ataques cada uno.",
             "§l§4La historia§r\n\nEn el Nether hay 6 santuarios. En cada uno vive un jefe que guarda una §6Gema del Umbral§r: Ascua, Sangre, Ceniza, Alma, Hueso y Espora.",
             "§l§4El Umbral§r\n\nCon un Ojo del Umbral (ojo de Ender + peridoto + polvo de blaze) busca en el End la §5Ciudadela del Umbral§r.\n\nEn ella está el portal de ladrillos rojos con 6 huecos.",
             "§l§5The Outer End§r\n\nPon las 6 gemas y el portal se abrirá. Al otro lado solo hay una isla... y §4The Voidborn One§r te espera.\n\nPrepárate bien. ¡Que lo disfrutes!"

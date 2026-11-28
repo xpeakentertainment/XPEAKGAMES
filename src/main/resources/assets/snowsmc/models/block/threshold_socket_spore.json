@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/cube_all",
+ "textures": {
+  "all": "snowsmc:block/threshold_socket_spore"
+ }
+}

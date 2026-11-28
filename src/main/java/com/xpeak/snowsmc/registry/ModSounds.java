@@ -37,6 +37,12 @@ public final class ModSounds {
     public static final RegistryObject<SoundEvent> CATAPULT_THROW = sound("item.robot.catapult_throw");
     public static final RegistryObject<SoundEvent> CATAPULT_IMPACT = sound("item.robot.catapult_impact");
     public static final RegistryObject<SoundEvent> TOXIC_GAS = sound("item.robot.toxic_gas");
+    public static final RegistryObject<SoundEvent> TESLA_ZAP = sound("item.robot.tesla_zap");
+    public static final RegistryObject<SoundEvent> CRYO_BEAM = sound("item.robot.cryo_beam");
+    public static final RegistryObject<SoundEvent> DRILL = sound("item.robot.drill");
+    public static final RegistryObject<SoundEvent> GRAVITY_GRAB = sound("item.robot.gravity_grab");
+    public static final RegistryObject<SoundEvent> GRAVITY_THROW = sound("item.robot.gravity_throw");
+    public static final RegistryObject<SoundEvent> SHIELD_HUM = sound("item.robot.shield_hum");
     public static final RegistryObject<SoundEvent> MAGNET_HUM = sound("block.magnet.hum");
     public static final RegistryObject<SoundEvent> MAGNET_ON = sound("item.magnet.on");
     public static final RegistryObject<SoundEvent> MAGNET_OFF = sound("item.magnet.off");

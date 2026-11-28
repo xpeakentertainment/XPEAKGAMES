@@ -1,0 +1,174 @@
+{
+ "display": {
+  "icon": {
+   "item": "snowsmc:ember_gem"
+  },
+  "title": {
+   "translate": "advancements.snowsmc.story.first_boss.title"
+  },
+  "description": {
+   "translate": "advancements.snowsmc.story.first_boss.description"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "kill_ember_lord": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": [
+     {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+       "type": "snowsmc:ember_lord"
+      }
+     }
+    ]
+   }
+  },
+  "kill_blood_queen": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": [
+     {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+       "type": "snowsmc:blood_queen"
+      }
+     }
+    ]
+   }
+  },
+  "kill_ash_colossus": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": [
+     {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+       "type": "snowsmc:ash_colossus"
+      }
+     }
+    ]
+   }
+  },
+  "kill_soul_reaper": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": [
+     {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+       "type": "snowsmc:soul_reaper"
+      }
+     }
+    ]
+   }
+  },
+  "kill_bone_king": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": [
+     {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+       "type": "snowsmc:bone_king"
+      }
+     }
+    ]
+   }
+  },
+  "kill_spore_mother": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": [
+     {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+       "type": "snowsmc:spore_mother"
+      }
+     }
+    ]
+   }
+  },
+  "kill_glacier_titan": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": [
+     {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+       "type": "snowsmc:glacier_titan"
+      }
+     }
+    ]
+   }
+  },
+  "kill_magma_wyrm": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": [
+     {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+       "type": "snowsmc:magma_wyrm"
+      }
+     }
+    ]
+   }
+  },
+  "kill_autumn_guardian": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": [
+     {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+       "type": "snowsmc:autumn_guardian"
+      }
+     }
+    ]
+   }
+  },
+  "kill_salt_pharaoh": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": [
+     {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+       "type": "snowsmc:salt_pharaoh"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "parent": "snowsmc:story/root",
+ "requirements": [
+  [
+   "kill_ember_lord",
+   "kill_blood_queen",
+   "kill_ash_colossus",
+   "kill_soul_reaper",
+   "kill_bone_king",
+   "kill_spore_mother",
+   "kill_glacier_titan",
+   "kill_magma_wyrm",
+   "kill_autumn_guardian",
+   "kill_salt_pharaoh"
+  ]
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "type": "snowsmc:code",
+ "kind": "frost_fortress",
+ "biomes": "#snowsmc:has_structure/frost_fortress",
+ "step": "surface_structures",
+ "spawn_overrides": {},
+ "terrain_adaptation": "none"
+}

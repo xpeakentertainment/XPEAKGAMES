@@ -1,0 +1,14 @@
+{
+ "structures": [
+  {
+   "structure": "snowsmc:spore_hive",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 14,
+  "separation": 4,
+  "salt": 81726306
+ }
+}

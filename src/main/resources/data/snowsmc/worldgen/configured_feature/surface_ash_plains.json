@@ -1,0 +1,18 @@
+{
+ "type": "snowsmc:surface_layer",
+ "config": {
+  "top": {
+   "Name": "snowsmc:ash_block"
+  },
+  "under": {
+   "Name": "snowsmc:ash_block"
+  },
+  "depth": 2,
+  "biome": "snowsmc:ash_plains",
+  "alt": {
+   "Name": "minecraft:basalt"
+  },
+  "alt_chance": 0.08,
+  "floors": true
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "type": "snowsmc:surface_layer",
+ "config": {
+  "top": {
+   "Name": "snowsmc:salt_block"
+  },
+  "under": {
+   "Name": "snowsmc:salt_block"
+  },
+  "depth": 2,
+  "biome": "snowsmc:salt_flats",
+  "alt": {
+   "Name": "minecraft:sand"
+  },
+  "alt_chance": 0.06
+ }
+}

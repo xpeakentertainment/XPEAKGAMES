@@ -181,6 +181,19 @@ public class SnowBoss extends Monster implements SnowCreature {
         return BossAttacks.tick(this, id, tick, target);
     }
 
+    /** Para las pruebas: un tick del ataque indicado (y de las marcas pendientes). Devuelve true cuando el ataque termina. */
+    public boolean testAttack(String id, int tick, @Nullable LivingEntity target) {
+        if (tick == 0) {
+            this.attack = id;
+            this.attackTick = 0;
+            this.hitOnce.clear();
+            this.grabbed = null;
+        }
+        boolean done = runAttack(id, tick, target);
+        BossMark.tick(this);
+        return done;
+    }
+
     public void startAttack(String id) {
         this.attack = id;
         this.attackTick = 0;

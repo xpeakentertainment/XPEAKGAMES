@@ -41,7 +41,8 @@ public final class StoryContent {
         SALT_CRYSTAL = block("salt_crystal", () -> new GroundPlant(plant(MapColor.SNOW, 3).sound(SoundType.AMETHYST_CLUSTER),
                 s -> s.is(SALT_BLOCK.get()) || s.is(Blocks.SAND) || s.is(Blocks.SANDSTONE)));
         GLOWSHROOM = block("glowshroom", () -> new GroundPlant(plant(MapColor.COLOR_CYAN, 10).sound(SoundType.FUNGUS),
-                s -> s.is(Blocks.MYCELIUM) || s.is(Blocks.PODZOL) || s.is(Blocks.GRASS_BLOCK) || s.is(Blocks.DIRT) || s.is(Blocks.MOSS_BLOCK)));
+                s -> s.is(Blocks.MYCELIUM) || s.is(Blocks.PODZOL) || s.is(Blocks.GRASS_BLOCK) || s.is(Blocks.DIRT) || s.is(Blocks.MOSS_BLOCK)
+                        || s.is(SPORE_MOSS.get())));
         ASH_BLOCK = block("ash_block", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(0.6F).sound(SoundType.SAND)));
         BLOOD_STONE = block("blood_stone", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.CRIMSON_NYLIUM).requiresCorrectToolForDrops()
                 .strength(1.2F).sound(SoundType.NETHERRACK)));

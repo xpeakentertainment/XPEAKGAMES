@@ -1,0 +1,17 @@
+{
+ "type": "snowsmc:surface_layer",
+ "config": {
+  "top": {
+   "Name": "minecraft:mycelium"
+  },
+  "under": {
+   "Name": "minecraft:dirt"
+  },
+  "depth": 1,
+  "biome": "snowsmc:fungal_grove",
+  "alt": {
+   "Name": "minecraft:podzol"
+  },
+  "alt_chance": 0.25
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "display": {
+  "icon": {
+   "item": "snowsmc:threshold_bricks"
+  },
+  "title": {
+   "translate": "advancements.snowsmc.story.outer_end.title"
+  },
+  "description": {
+   "translate": "advancements.snowsmc.story.outer_end.description"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "enter": {
+   "trigger": "minecraft:changed_dimension",
+   "conditions": {
+    "to": "snowsmc:outer_end"
+   }
+  }
+ },
+ "parent": "snowsmc:story/all_gems"
+}

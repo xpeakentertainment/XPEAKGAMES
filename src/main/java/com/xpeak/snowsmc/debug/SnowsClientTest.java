@@ -98,6 +98,10 @@ final class SnowsClientTest {
     }
 
     static void run(Minecraft mc) {
+        if (step >= 200) {
+            SnowsV2ClientTest.run(mc);
+            return;
+        }
         switch (step) {
             case 100 -> {
                 if (!after(20)) return;
@@ -468,7 +472,8 @@ final class SnowsClientTest {
             }
             case 125 -> {
                 if (!after(20)) return;
-                finish(mc);
+                step = 200; // Snow's MC+ v2
+                waitStart = t;
             }
             default -> {
             }

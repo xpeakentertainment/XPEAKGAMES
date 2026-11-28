@@ -1,0 +1,8 @@
+{
+ "type": "snowsmc:code",
+ "kind": "salt_pyramid",
+ "biomes": "#snowsmc:has_structure/salt_pyramid",
+ "step": "surface_structures",
+ "spawn_overrides": {},
+ "terrain_adaptation": "none"
+}

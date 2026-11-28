@@ -1,0 +1,17 @@
+{
+ "type": "snowsmc:surface_layer",
+ "config": {
+  "top": {
+   "Name": "minecraft:blackstone"
+  },
+  "under": {
+   "Name": "minecraft:basalt"
+  },
+  "depth": 3,
+  "biome": "snowsmc:volcanic_highlands",
+  "alt": {
+   "Name": "minecraft:magma_block"
+  },
+  "alt_chance": 0.07
+ }
+}

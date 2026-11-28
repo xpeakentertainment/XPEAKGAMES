@@ -1,0 +1,8 @@
+{
+ "type": "snowsmc:code",
+ "kind": "ash_ruins",
+ "biomes": "#snowsmc:has_structure/ash_ruins",
+ "step": "surface_structures",
+ "spawn_overrides": {},
+ "terrain_adaptation": "none"
+}

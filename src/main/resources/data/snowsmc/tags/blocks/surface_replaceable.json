@@ -1,0 +1,31 @@
+{
+ "replace": false,
+ "values": [
+  "minecraft:end_stone",
+  "minecraft:grass_block",
+  "minecraft:dirt",
+  "minecraft:coarse_dirt",
+  "minecraft:podzol",
+  "minecraft:mycelium",
+  "minecraft:sand",
+  "minecraft:red_sand",
+  "minecraft:sandstone",
+  "minecraft:gravel",
+  "minecraft:stone",
+  "minecraft:snow_block",
+  "minecraft:calcite",
+  "minecraft:tuff",
+  "minecraft:andesite",
+  "minecraft:diorite",
+  "minecraft:granite",
+  "minecraft:netherrack",
+  "minecraft:soul_sand",
+  "minecraft:soul_soil",
+  "minecraft:powder_snow",
+  "minecraft:packed_ice",
+  "minecraft:ice",
+  "minecraft:moss_block",
+  "snowsmc:star_moss",
+  "snowsmc:void_mud"
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "top": "snowsmc:block/spore_moss",
+  "side": "snowsmc:block/spore_moss_side",
+  "bottom": "minecraft:block/netherrack"
+ }
+}

@@ -447,5 +447,83 @@
     "volume": 0.5
    }
   ]
+ },
+ "item.robot.tesla_zap": {
+  "subtitle": "subtitles.snowsmc.robot.tesla_zap",
+  "sounds": [
+   {
+    "name": "minecraft:entity.lightning_bolt.impact",
+    "type": "event",
+    "pitch": 1.6,
+    "volume": 0.6
+   },
+   {
+    "name": "minecraft:block.beacon.power_select",
+    "type": "event",
+    "pitch": 2.0,
+    "volume": 0.4
+   }
+  ]
+ },
+ "item.robot.cryo_beam": {
+  "subtitle": "subtitles.snowsmc.robot.cryo_beam",
+  "sounds": [
+   {
+    "name": "minecraft:block.glass.break",
+    "type": "event",
+    "pitch": 1.6,
+    "volume": 0.3
+   },
+   {
+    "name": "minecraft:block.powder_snow.step",
+    "type": "event",
+    "pitch": 0.8,
+    "volume": 0.8
+   }
+  ]
+ },
+ "item.robot.drill": {
+  "subtitle": "subtitles.snowsmc.robot.drill",
+  "sounds": [
+   {
+    "name": "minecraft:block.grindstone.use",
+    "type": "event",
+    "pitch": 1.4,
+    "volume": 0.7
+   }
+  ]
+ },
+ "item.robot.gravity_grab": {
+  "subtitle": "subtitles.snowsmc.robot.gravity_grab",
+  "sounds": [
+   {
+    "name": "minecraft:block.beacon.activate",
+    "type": "event",
+    "pitch": 1.8,
+    "volume": 0.8
+   }
+  ]
+ },
+ "item.robot.gravity_throw": {
+  "subtitle": "subtitles.snowsmc.robot.gravity_throw",
+  "sounds": [
+   {
+    "name": "minecraft:entity.ender_dragon.flap",
+    "type": "event",
+    "pitch": 1.5,
+    "volume": 0.8
+   }
+  ]
+ },
+ "item.robot.shield_hum": {
+  "subtitle": "subtitles.snowsmc.robot.shield_hum",
+  "sounds": [
+   {
+    "name": "minecraft:block.beacon.ambient",
+    "type": "event",
+    "pitch": 1.5,
+    "volume": 0.8
+   }
+  ]
  }
 }

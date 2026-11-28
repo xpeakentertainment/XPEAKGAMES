@@ -21,7 +21,13 @@ public enum RobotArmType {
     EXO("exobrazo", 350, () -> ModItems.EXO_BATTERY.get(), 100, 600),
     ILLUSION("ilusiones", 300, () -> ModItems.ILLUSION_CARTRIDGE.get(), 1, 64),
     CATAPULT("catapulta", 400, () -> ModItems.CATAPULT_SPRING.get(), 1, 32),
-    TOXIC("gas", 400, () -> ModItems.TOXIC_CANISTER.get(), 100, 400);
+    TOXIC("gas", 400, () -> ModItems.TOXIC_CANISTER.get(), 100, 400),
+    // v2
+    TESLA("tesla", 400, () -> ModItems.TESLA_CELL.get(), 4, 48),
+    CRYO("criogenico", 400, () -> ModItems.CRYO_CANISTER.get(), 100, 400),
+    DRILL("taladro", 1200, null, 0, 0),
+    GRAVITY("gravitatorio", 350, () -> ModItems.GRAVITY_CORE.get(), 4, 32),
+    SHIELD("escudo", 500, () -> ModItems.SHIELD_CELL.get(), 100, 600);
 
     public final String id;
     public final int durability;
@@ -49,7 +55,7 @@ public enum RobotArmType {
 
     /** Brazos que funcionan mientras mantienes el clic (los demas, un uso por clic). */
     public boolean continuous() {
-        return this == CHAINSAW || this == FLAMETHROWER || this == EXO || this == TOXIC;
+        return this == CHAINSAW || this == FLAMETHROWER || this == EXO || this == TOXIC || this == CRYO || this == DRILL || this == SHIELD;
     }
 
     @Nullable

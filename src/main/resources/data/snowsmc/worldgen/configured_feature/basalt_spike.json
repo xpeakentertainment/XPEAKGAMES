@@ -1,0 +1,11 @@
+{
+ "type": "snowsmc:spike",
+ "config": {
+  "state": {
+   "Name": "minecraft:basalt",
+   "Properties": {
+    "axis": "y"
+   }
+  }
+ }
+}

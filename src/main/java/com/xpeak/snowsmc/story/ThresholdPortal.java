@@ -20,22 +20,41 @@ public final class ThresholdPortal {
     /** Ladrillos lisos del marco (sin hueco). */
     public static final int[][] PLAIN = {{0, -2}, {0, 2}, {-2, -1}, {-2, 1}, {2, -1}, {2, 1}, {-2, -2}, {2, -2}, {-2, 2}, {2, 2}};
 
+    /** Hueco i del marco girado r cuartos de vuelta (las estructuras se generan giradas). */
+    public static int[] socket(int i, int r) {
+        int x = SOCKETS[i][0], z = SOCKETS[i][1];
+        return switch (r & 3) {
+            case 1 -> new int[]{-z, x};
+            case 2 -> new int[]{-x, -z};
+            case 3 -> new int[]{z, -x};
+            default -> new int[]{x, z};
+        };
+    }
+
     /** Busca el centro de un marco que contenga este hueco y, si las 6 gemas estan puestas, abre el portal. */
     public static boolean tryOpen(Level level, BlockPos socket) {
-        for (int i = 0; i < SOCKETS.length; i++) {
-            BlockPos center = socket.offset(-SOCKETS[i][0], 0, -SOCKETS[i][1]);
-            if (complete(level, center)) {
-                open(level, center);
-                return true;
+        for (int r = 0; r < 4; r++)
+            for (int i = 0; i < SOCKETS.length; i++) {
+                int[] o = socket(i, r);
+                BlockPos center = socket.offset(-o[0], 0, -o[1]);
+                if (complete(level, center, r)) {
+                    open(level, center);
+                    return true;
+                }
             }
-        }
         return false;
     }
 
     public static boolean complete(Level level, BlockPos center) {
+        for (int r = 0; r < 4; r++) if (complete(level, center, r)) return true;
+        return false;
+    }
+
+    public static boolean complete(Level level, BlockPos center, int r) {
         ThresholdGem[] gems = ThresholdGem.values();
         for (int i = 0; i < SOCKETS.length; i++) {
-            BlockState s = level.getBlockState(center.offset(SOCKETS[i][0], 0, SOCKETS[i][1]));
+            int[] o = socket(i, r);
+            BlockState s = level.getBlockState(center.offset(o[0], 0, o[1]));
             if (!(s.getBlock() instanceof ThresholdSocketBlock) || s.getValue(ThresholdSocketBlock.GEM) != gems[i] || !s.getValue(ThresholdSocketBlock.FILLED))
                 return false;
         }

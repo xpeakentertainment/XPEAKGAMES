@@ -2,6 +2,9 @@
  "replace": false,
  "values": [
   "snowsmc:void_reeds",
-  "snowsmc:star_flower"
+  "snowsmc:star_flower",
+  "snowsmc:salt_crystal",
+  "snowsmc:glowshroom",
+  "snowsmc:blood_crystal"
  ]
 }

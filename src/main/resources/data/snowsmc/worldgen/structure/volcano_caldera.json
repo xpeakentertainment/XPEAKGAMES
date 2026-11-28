@@ -1,0 +1,8 @@
+{
+ "type": "snowsmc:code",
+ "kind": "volcano_caldera",
+ "biomes": "#snowsmc:has_structure/volcano_caldera",
+ "step": "surface_structures",
+ "spawn_overrides": {},
+ "terrain_adaptation": "none"
+}

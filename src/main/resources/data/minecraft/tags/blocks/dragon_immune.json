@@ -1,7 +1,12 @@
 {
-  "replace": false,
-  "values": [
-    "snowsmc:enderite_block",
-    "snowsmc:enderite_ore"
-  ]
+ "replace": false,
+ "values": [
+  "snowsmc:enderite_block",
+  "snowsmc:enderite_ore",
+  "snowsmc:threshold_bricks",
+  "snowsmc:threshold_socket",
+  "snowsmc:threshold_portal",
+  "snowsmc:abyss_stone",
+  "snowsmc:abyss_bricks"
+ ]
 }

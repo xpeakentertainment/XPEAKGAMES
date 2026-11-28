@@ -47,8 +47,10 @@ public final class ModCreativeTabs {
                 com.xpeak.snowsmc.robot.RobotHelper.setAmmo(full, com.xpeak.snowsmc.robot.RobotHelper.MAX_AMMO);
                 out.accept(full);
                 out.accept(ModItems.ROBOT_ARM_HARPOON.get());
+                out.accept(ModItems.ROBOT_ARM_DRILL.get());
                 for (var arm : java.util.List.of(ModItems.ROBOT_ARM_FLAMETHROWER, ModItems.ROBOT_ARM_PORTAL, ModItems.ROBOT_ARM_EXO,
-                        ModItems.ROBOT_ARM_ILLUSION, ModItems.ROBOT_ARM_CATAPULT, ModItems.ROBOT_ARM_TOXIC)) {
+                        ModItems.ROBOT_ARM_ILLUSION, ModItems.ROBOT_ARM_CATAPULT, ModItems.ROBOT_ARM_TOXIC, ModItems.ROBOT_ARM_TESLA, ModItems.ROBOT_ARM_CRYO,
+                        ModItems.ROBOT_ARM_GRAVITY, ModItems.ROBOT_ARM_SHIELD)) {
                     out.accept(new ItemStack(arm.get()));
                     ItemStack charged = new ItemStack(arm.get());
                     com.xpeak.snowsmc.robot.RobotHelper.setAmmo(charged, Integer.MAX_VALUE);
@@ -60,6 +62,10 @@ public final class ModCreativeTabs {
                 out.accept(ModItems.ILLUSION_CARTRIDGE.get());
                 out.accept(ModItems.CATAPULT_SPRING.get());
                 out.accept(ModItems.TOXIC_CANISTER.get());
+                out.accept(ModItems.TESLA_CELL.get());
+                out.accept(ModItems.CRYO_CANISTER.get());
+                out.accept(ModItems.GRAVITY_CORE.get());
+                out.accept(ModItems.SHIELD_CELL.get());
                 out.accept(ModItems.QUICKSAND.get());
                 out.accept(ModItems.MAGNET.get());
                 out.accept(ModItems.PORTABLE_MAGNET.get());

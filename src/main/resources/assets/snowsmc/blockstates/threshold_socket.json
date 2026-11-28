@@ -1,0 +1,40 @@
+{
+ "variants": {
+  "filled=false,gem=ember": {
+   "model": "snowsmc:block/threshold_socket"
+  },
+  "filled=false,gem=blood": {
+   "model": "snowsmc:block/threshold_socket"
+  },
+  "filled=false,gem=ash": {
+   "model": "snowsmc:block/threshold_socket"
+  },
+  "filled=false,gem=soul": {
+   "model": "snowsmc:block/threshold_socket"
+  },
+  "filled=false,gem=bone": {
+   "model": "snowsmc:block/threshold_socket"
+  },
+  "filled=false,gem=spore": {
+   "model": "snowsmc:block/threshold_socket"
+  },
+  "filled=true,gem=ember": {
+   "model": "snowsmc:block/threshold_socket_ember"
+  },
+  "filled=true,gem=blood": {
+   "model": "snowsmc:block/threshold_socket_blood"
+  },
+  "filled=true,gem=ash": {
+   "model": "snowsmc:block/threshold_socket_ash"
+  },
+  "filled=true,gem=soul": {
+   "model": "snowsmc:block/threshold_socket_soul"
+  },
+  "filled=true,gem=bone": {
+   "model": "snowsmc:block/threshold_socket_bone"
+  },
+  "filled=true,gem=spore": {
+   "model": "snowsmc:block/threshold_socket_spore"
+  }
+ }
+}

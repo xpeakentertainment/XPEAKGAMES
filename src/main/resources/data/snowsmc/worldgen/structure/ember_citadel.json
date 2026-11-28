@@ -1,0 +1,8 @@
+{
+ "type": "snowsmc:code",
+ "kind": "ember_citadel",
+ "biomes": "#snowsmc:has_structure/ember_citadel",
+ "step": "surface_structures",
+ "spawn_overrides": {},
+ "terrain_adaptation": "none"
+}

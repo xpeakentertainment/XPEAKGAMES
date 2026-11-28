@@ -1,0 +1,17 @@
+{
+ "type": "snowsmc:surface_layer",
+ "config": {
+  "top": {
+   "Name": "minecraft:snow_block"
+  },
+  "under": {
+   "Name": "minecraft:packed_ice"
+  },
+  "depth": 3,
+  "biome": "snowsmc:glacier",
+  "alt": {
+   "Name": "minecraft:blue_ice"
+  },
+  "alt_chance": 0.04
+ }
+}

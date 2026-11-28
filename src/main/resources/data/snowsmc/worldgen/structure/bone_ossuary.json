@@ -1,0 +1,8 @@
+{
+ "type": "snowsmc:code",
+ "kind": "bone_ossuary",
+ "biomes": "#snowsmc:has_structure/bone_ossuary",
+ "step": "surface_structures",
+ "spawn_overrides": {},
+ "terrain_adaptation": "none"
+}

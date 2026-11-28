@@ -27,13 +27,18 @@ public class RobotArmModel {
     public static final ModelLayerLocation EXTRA_LEFT = new ModelLayerLocation(new ResourceLocation(SnowsMod.MODID, "robot_arm_extra"), "left");
     public static final ResourceLocation TEXTURE = new ResourceLocation(SnowsMod.MODID, "textures/entity/robot_arms.png");
     public static final ResourceLocation EXTRA_TEXTURE = new ResourceLocation(SnowsMod.MODID, "textures/entity/robot_arms_extra.png");
+    public static final ModelLayerLocation V2_RIGHT = new ModelLayerLocation(new ResourceLocation(SnowsMod.MODID, "robot_arm_v2"), "right");
+    public static final ModelLayerLocation V2_LEFT = new ModelLayerLocation(new ResourceLocation(SnowsMod.MODID, "robot_arm_v2"), "left");
+    public static final ResourceLocation V2_TEXTURE = new ResourceLocation(SnowsMod.MODID, "textures/entity/robot_arms_v2.png");
     private static final int FULL_BRIGHT = 0xF000F0;
 
     private final ModelPart sleeve, shoulder, motor, bar, chain, rocketBody, barrels;
     private final ModelPart harpoonTube, harpoonTip, harpoonSpool, flameBody, flameNozzle, flameTank, portalBody, portalProngs, portalCore,
             exoBody, exoBarrel, exoCoils, exoCore, illusionBody, illusionCrystal, catapultPalm, catapultFingers, gasBody, gasNozzle, gasTank;
+    private final ModelPart teslaBody, teslaCoil, teslaProngs, teslaOrb, cryoBody, cryoNozzle, cryoTank, cryoFins, drillMotor, drillBit,
+            gravRing, gravCore, gravClaws, shieldBody, shieldEmitter, shieldPanel;
 
-    public RobotArmModel(ModelPart root, ModelPart extra) {
+    public RobotArmModel(ModelPart root, ModelPart extra, ModelPart v2) {
         sleeve = root.getChild("sleeve");
         shoulder = root.getChild("shoulder");
         motor = root.getChild("motor");
@@ -61,6 +66,63 @@ public class RobotArmModel {
         gasBody = extra.getChild("gas_body");
         gasNozzle = extra.getChild("gas_nozzle");
         gasTank = extra.getChild("gas_tank");
+        teslaBody = v2.getChild("tesla_body");
+        teslaCoil = v2.getChild("tesla_coil");
+        teslaProngs = v2.getChild("tesla_prongs");
+        teslaOrb = v2.getChild("tesla_orb");
+        cryoBody = v2.getChild("cryo_body");
+        cryoNozzle = v2.getChild("cryo_nozzle");
+        cryoTank = v2.getChild("cryo_tank");
+        cryoFins = v2.getChild("cryo_fins");
+        drillMotor = v2.getChild("drill_motor");
+        drillBit = v2.getChild("drill_bit");
+        gravRing = v2.getChild("grav_ring");
+        gravCore = v2.getChild("grav_core");
+        gravClaws = v2.getChild("grav_claws");
+        shieldBody = v2.getChild("shield_body");
+        shieldEmitter = v2.getChild("shield_emitter");
+        shieldPanel = v2.getChild("shield_panel");
+    }
+
+    /** Piezas de los brazos de la version 2 (Tesla, criogenico, taladro, gravitatorio, escudo). Textura robot_arms_v2.png. */
+    public static LayerDefinition createV2(boolean right) {
+        float cx = right ? -1.0F : 1.0F;
+        float outer = right ? cx - 4.0F : cx + 3.0F;
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        // Tesla: cuerpo de cobre, bobina, dos puntas y una esfera de energia
+        root.addOrReplaceChild("tesla_body", CubeListBuilder.create().texOffs(0, 0).addBox(cx - 2.5F, 7.0F, -2.5F, 5, 5, 5), PartPose.ZERO);
+        root.addOrReplaceChild("tesla_coil", CubeListBuilder.create().texOffs(20, 0).addBox(cx - 2.0F, 12.0F, -2.0F, 4, 3, 4), PartPose.ZERO);
+        root.addOrReplaceChild("tesla_prongs", CubeListBuilder.create()
+                .texOffs(36, 0).addBox(cx - 2.0F, 15.0F, -0.5F, 1, 3, 1)
+                .texOffs(36, 0).addBox(cx + 1.0F, 15.0F, -0.5F, 1, 3, 1), PartPose.ZERO);
+        root.addOrReplaceChild("tesla_orb", CubeListBuilder.create().texOffs(40, 0).addBox(cx - 1.0F, 15.5F, -1.0F, 2, 2, 2), PartPose.ZERO);
+        // Criogenico: cuerpo azul, boquilla ancha, deposito y aletas de refrigeracion
+        root.addOrReplaceChild("cryo_body", CubeListBuilder.create().texOffs(0, 12).addBox(cx - 2.5F, 8.0F, -2.5F, 5, 5, 5), PartPose.ZERO);
+        root.addOrReplaceChild("cryo_nozzle", CubeListBuilder.create().texOffs(20, 12).addBox(cx - 1.5F, 13.0F, -1.5F, 3, 3, 3), PartPose.ZERO);
+        root.addOrReplaceChild("cryo_tank", CubeListBuilder.create().texOffs(32, 12).addBox(cx - 1.5F, 1.0F, 2.5F, 3, 7, 3), PartPose.ZERO);
+        root.addOrReplaceChild("cryo_fins", CubeListBuilder.create().texOffs(44, 12).addBox(outer, 5.0F, -2.0F, 1, 6, 4), PartPose.ZERO);
+        // Taladro: motor y broca conica (gira)
+        root.addOrReplaceChild("drill_motor", CubeListBuilder.create().texOffs(0, 24).addBox(cx - 3.0F, 7.0F, -3.0F, 6, 5, 6), PartPose.ZERO);
+        PartDefinition bit = root.addOrReplaceChild("drill_bit", CubeListBuilder.create(), PartPose.offset(cx, 12.0F, 0.0F));
+        bit.addOrReplaceChild("cone", CubeListBuilder.create()
+                .texOffs(24, 24).addBox(-2.0F, 0.0F, -2.0F, 4, 3, 4)
+                .texOffs(40, 24).addBox(-1.5F, 3.0F, -1.5F, 3, 3, 3)
+                .texOffs(52, 24).addBox(-1.0F, 6.0F, -1.0F, 2, 2, 2)
+                .texOffs(52, 28).addBox(-0.5F, 8.0F, -0.5F, 1, 2, 1), PartPose.ZERO);
+        // Gravitatorio: anillo, nucleo morado y garras
+        root.addOrReplaceChild("grav_ring", CubeListBuilder.create().texOffs(0, 36).addBox(cx - 3.0F, 9.0F, -3.0F, 6, 2, 6), PartPose.ZERO);
+        root.addOrReplaceChild("grav_core", CubeListBuilder.create().texOffs(24, 36).addBox(cx - 1.5F, 11.0F, -1.5F, 3, 3, 3), PartPose.ZERO);
+        root.addOrReplaceChild("grav_claws", CubeListBuilder.create()
+                .texOffs(36, 36).addBox(cx - 3.0F, 11.0F, -0.5F, 1, 5, 1)
+                .texOffs(36, 36).addBox(cx + 2.0F, 11.0F, -0.5F, 1, 5, 1)
+                .texOffs(36, 36).addBox(cx - 0.5F, 11.0F, -3.0F, 1, 5, 1)
+                .texOffs(36, 36).addBox(cx - 0.5F, 11.0F, 2.0F, 1, 5, 1), PartPose.ZERO);
+        // Escudo: cuerpo, emisor y panel de energia en el antebrazo
+        root.addOrReplaceChild("shield_body", CubeListBuilder.create().texOffs(0, 46).addBox(cx - 2.5F, 7.0F, -2.5F, 5, 6, 5), PartPose.ZERO);
+        root.addOrReplaceChild("shield_emitter", CubeListBuilder.create().texOffs(20, 46).addBox(cx - 1.5F, 13.0F, -1.5F, 3, 2, 3), PartPose.ZERO);
+        root.addOrReplaceChild("shield_panel", CubeListBuilder.create().texOffs(32, 46).addBox(outer - (right ? 0.0F : 0.0F), 2.0F, -4.0F, 1, 10, 8), PartPose.ZERO);
+        return LayerDefinition.create(mesh, 64, 64);
     }
 
     public static LayerDefinition create(boolean right) {
@@ -200,6 +262,49 @@ public class RobotArmModel {
                 if (active) pose.translate(((int) (time * 4.0F) % 2 == 0 ? 0.2F : -0.2F) / 16.0F, 0.0D, 0.0D);
                 gasNozzle.render(pose, ex, active ? FULL_BRIGHT : light, ov);
                 pose.popPose();
+            }
+            default -> renderV2(pose, buffers, light, type, active, time);
+        }
+    }
+
+    private void renderV2(PoseStack pose, MultiBufferSource buffers, int light, RobotArmType type, boolean active, float time) {
+        int ov = OverlayTexture.NO_OVERLAY;
+        VertexConsumer v = buffers.getBuffer(RenderType.entityCutoutNoCull(V2_TEXTURE));
+        switch (type) {
+            case TESLA -> {
+                teslaBody.render(pose, v, light, ov);
+                teslaCoil.render(pose, v, active ? FULL_BRIGHT : light, ov);
+                teslaProngs.render(pose, v, light, ov);
+                float pulse = active ? 1.0F : 0.7F + 0.3F * (float) Math.sin(time * 0.4F);
+                teslaOrb.render(pose, v, FULL_BRIGHT, ov, 0.6F * pulse + 0.4F, 0.85F * pulse + 0.15F, 1.0F, 1.0F);
+            }
+            case CRYO -> {
+                cryoTank.render(pose, v, light, ov);
+                cryoFins.render(pose, v, light, ov);
+                cryoBody.render(pose, v, light, ov);
+                pose.pushPose();
+                if (active) pose.translate(((int) (time * 4.0F) % 2 == 0 ? 0.15F : -0.15F) / 16.0F, 0.0D, 0.0D);
+                cryoNozzle.render(pose, v, active ? FULL_BRIGHT : light, ov);
+                pose.popPose();
+            }
+            case DRILL -> {
+                drillMotor.render(pose, v, light, ov);
+                pose.pushPose();
+                if (active) pose.translate(0.0D, 1.5D / 16.0D, 0.0D);
+                drillBit.yRot = time * (active ? 1.6F : 0.0F);
+                drillBit.render(pose, v, light, ov);
+                pose.popPose();
+            }
+            case GRAVITY -> {
+                gravRing.render(pose, v, light, ov);
+                gravClaws.render(pose, v, light, ov);
+                float pulse = 0.75F + 0.25F * (float) Math.sin(time * (active ? 0.8F : 0.2F));
+                gravCore.render(pose, v, FULL_BRIGHT, ov, 0.75F * pulse, 0.35F * pulse, 1.0F * pulse, 1.0F);
+            }
+            case SHIELD -> {
+                shieldBody.render(pose, v, light, ov);
+                shieldEmitter.render(pose, v, active ? FULL_BRIGHT : light, ov);
+                shieldPanel.render(pose, v, active ? FULL_BRIGHT : light, ov);
             }
             default -> {
             }

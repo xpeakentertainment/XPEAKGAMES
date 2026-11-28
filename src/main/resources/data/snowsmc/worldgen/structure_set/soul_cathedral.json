@@ -1,0 +1,14 @@
+{
+ "structures": [
+  {
+   "structure": "snowsmc:soul_cathedral",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 16,
+  "separation": 5,
+  "salt": 81726304
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "display": {
+  "icon": {
+   "item": "snowsmc:void_blade"
+  },
+  "title": {
+   "translate": "advancements.snowsmc.story.void_heart.title"
+  },
+  "description": {
+   "translate": "advancements.snowsmc.story.void_heart.description"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "heart": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "snowsmc:void_heart"
+      ]
+     }
+    ]
+   }
+  },
+  "blade": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "snowsmc:void_blade"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "parent": "snowsmc:story/voidborn",
+ "requirements": [
+  [
+   "heart",
+   "blade"
+  ]
+ ]
+}

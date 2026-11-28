@@ -1,0 +1,102 @@
+{
+ "display": {
+  "icon": {
+   "item": "snowsmc:blood_gem"
+  },
+  "title": {
+   "translate": "advancements.snowsmc.story.first_gem.title"
+  },
+  "description": {
+   "translate": "advancements.snowsmc.story.first_gem.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "ember": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "snowsmc:ember_gem"
+      ]
+     }
+    ]
+   }
+  },
+  "blood": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "snowsmc:blood_gem"
+      ]
+     }
+    ]
+   }
+  },
+  "ash": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "snowsmc:ash_gem"
+      ]
+     }
+    ]
+   }
+  },
+  "soul": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "snowsmc:soul_gem"
+      ]
+     }
+    ]
+   }
+  },
+  "bone": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "snowsmc:bone_gem"
+      ]
+     }
+    ]
+   }
+  },
+  "spore": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "snowsmc:spore_gem"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "parent": "snowsmc:story/first_boss",
+ "requirements": [
+  [
+   "ember",
+   "blood",
+   "ash",
+   "soul",
+   "bone",
+   "spore"
+  ]
+ ]
+}

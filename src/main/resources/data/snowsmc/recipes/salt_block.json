@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "SS",
+  "SS"
+ ],
+ "key": {
+  "S": {
+   "item": "snowsmc:salt"
+  }
+ },
+ "result": {
+  "item": "snowsmc:salt_block"
+ }
+}

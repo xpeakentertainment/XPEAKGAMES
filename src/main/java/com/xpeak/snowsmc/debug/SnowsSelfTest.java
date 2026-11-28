@@ -86,7 +86,7 @@ public final class SnowsSelfTest {
     private static final int ZX = 2000, ZZ = 2000;
     private static final Map<String, Mob> zoo = new LinkedHashMap<>();
     private static FakePlayer keeper;
-    private static final List<String> KINDS = StructureBuilds.KINDS;
+    private static final List<String> KINDS = StructureBuilds.KINDS.subList(0, 11); // las de la version 1 (las nuevas, en SnowsV2Test)
     private static final Map<String, BlockPos> builtAt = new HashMap<>();
     private static final Map<String, Builder> builders = new HashMap<>();
     private static final String[] NATURAL = {"gem_mine", "swamp_village", "onyx_forge", "star_ruins"};

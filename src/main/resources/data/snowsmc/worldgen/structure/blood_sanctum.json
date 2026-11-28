@@ -1,0 +1,8 @@
+{
+ "type": "snowsmc:code",
+ "kind": "blood_sanctum",
+ "biomes": "#snowsmc:has_structure/blood_sanctum",
+ "step": "surface_structures",
+ "spawn_overrides": {},
+ "terrain_adaptation": "none"
+}

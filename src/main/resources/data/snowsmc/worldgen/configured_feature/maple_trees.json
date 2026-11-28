@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:random_selector",
+ "config": {
+  "features": [
+   {
+    "chance": 0.4,
+    "feature": "snowsmc:maple_golden_checked"
+   }
+  ],
+  "default": "snowsmc:maple_red_checked"
+ }
+}

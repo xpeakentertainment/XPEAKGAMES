@@ -56,7 +56,17 @@ public final class EngineeringRecipes {
             // 16..17: brazo de gas toxico y su municion
             new Part(ModItems.ROBOT_ARM_TOXIC, List.of(c(Items.IRON_INGOT, 6), c(Items.REDSTONE, 3), c(Items.FERMENTED_SPIDER_EYE, 2),
                     c(Items.CAULDRON, 1))),
-            new Part(ModItems.TOXIC_CANISTER, 1, List.of(c(Items.IRON_INGOT, 1), c(Items.SPIDER_EYE, 2), c(Items.SLIME_BALL, 1))));
+            new Part(ModItems.TOXIC_CANISTER, 1, List.of(c(Items.IRON_INGOT, 1), c(Items.SPIDER_EYE, 2), c(Items.SLIME_BALL, 1))),
+            // 18..26: brazos de la version 2 y su municion
+            new Part(ModItems.ROBOT_ARM_TESLA, List.of(c(Items.IRON_INGOT, 6), c(Items.COPPER_INGOT, 8), c(Items.REDSTONE, 6), c(Items.LIGHTNING_ROD, 2))),
+            new Part(ModItems.ROBOT_ARM_CRYO, List.of(c(Items.IRON_INGOT, 6), c(Items.REDSTONE, 3), c(Items.BLUE_ICE, 4), c(Items.DIAMOND, 1))),
+            new Part(ModItems.ROBOT_ARM_DRILL, List.of(c(Items.IRON_INGOT, 8), c(Items.REDSTONE, 4), c(Items.DIAMOND_PICKAXE, 1), c(Items.PISTON, 1))),
+            new Part(ModItems.ROBOT_ARM_GRAVITY, List.of(c(Items.IRON_INGOT, 6), c(Items.REDSTONE, 4), c(Items.ENDER_PEARL, 4), c(Items.AMETHYST_SHARD, 4))),
+            new Part(ModItems.ROBOT_ARM_SHIELD, List.of(c(Items.IRON_INGOT, 8), c(Items.REDSTONE, 4), c(Items.SHIELD, 1), c(Items.PRISMARINE_CRYSTALS, 4))),
+            new Part(ModItems.TESLA_CELL, 2, List.of(c(Items.COPPER_INGOT, 2), c(Items.REDSTONE, 2))),
+            new Part(ModItems.CRYO_CANISTER, 1, List.of(c(Items.IRON_INGOT, 1), c(Items.PACKED_ICE, 2), c(Items.SNOWBALL, 2))),
+            new Part(ModItems.GRAVITY_CORE, 2, List.of(c(Items.ENDER_PEARL, 1), c(Items.AMETHYST_SHARD, 1))),
+            new Part(ModItems.SHIELD_CELL, 1, List.of(c(Items.IRON_INGOT, 1), c(Items.REDSTONE, 3), c(Items.PRISMARINE_SHARD, 2))));
 
     public static int count(Inventory inv, Item item) {
         int n = 0;

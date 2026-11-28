@@ -1,0 +1,11 @@
+{
+ "replace": false,
+ "values": [
+  "snowsmc:ember_gem",
+  "snowsmc:blood_gem",
+  "snowsmc:ash_gem",
+  "snowsmc:soul_gem",
+  "snowsmc:bone_gem",
+  "snowsmc:spore_gem"
+ ]
+}

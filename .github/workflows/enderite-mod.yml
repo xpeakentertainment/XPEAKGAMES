@@ -15,7 +15,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 95
     steps:
       - uses: actions/checkout@v4
 
@@ -59,7 +59,7 @@ jobs:
       - name: Client test (Xvfb)
         if: steps.build.outcome == 'success' && hashFiles('ci/run-tests') != ''
         continue-on-error: true
-        timeout-minutes: 36
+        timeout-minutes: 48
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq xvfb mesa-utils libgl1-mesa-dri imagemagick x11-apps > /dev/null
@@ -73,7 +73,7 @@ jobs:
           sleep 2
           glxinfo -B > out/logs/glxinfo.txt 2>&1 || true
           ( ENDERITE_CLIENTTEST=1 gradle runClient --no-daemon > out/logs/client.log 2>&1; echo done > /tmp/client_done ) &
-          for i in $(seq 1 170); do
+          for i in $(seq 1 250); do
             sleep 10
             if [ -f /tmp/client_done ]; then echo "cliente terminado tras $i x10s"; break; fi
             if [ $((i % 9)) -eq 0 ]; then import -window root "out/screenshots/xvfb_$(printf %03d $i).png" || true; fi

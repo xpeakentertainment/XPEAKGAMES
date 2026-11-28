@@ -34,6 +34,11 @@
   "snowsmc:star_moss",
   "snowsmc:void_crystal",
   "snowsmc:mineralogist_table",
-  "snowsmc:herbalist_cauldron"
+  "snowsmc:herbalist_cauldron",
+  "snowsmc:blood_stone",
+  "snowsmc:abyss_stone",
+  "snowsmc:abyss_bricks",
+  "snowsmc:salt_block",
+  "snowsmc:spore_moss"
  ]
 }

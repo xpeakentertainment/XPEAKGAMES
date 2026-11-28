@@ -1,0 +1,11 @@
+{
+ "replace": false,
+ "values": [
+  "snowsmc:ember_citadel",
+  "snowsmc:blood_sanctum",
+  "snowsmc:ash_ruins",
+  "snowsmc:soul_cathedral",
+  "snowsmc:bone_ossuary",
+  "snowsmc:spore_hive"
+ ]
+}

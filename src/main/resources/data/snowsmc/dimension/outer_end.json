@@ -1,0 +1,13 @@
+{
+ "type": "snowsmc:outer_end",
+ "generator": {
+  "type": "minecraft:flat",
+  "settings": {
+   "biome": "snowsmc:outer_end",
+   "layers": [],
+   "lakes": false,
+   "features": false,
+   "structure_overrides": []
+  }
+ }
+}

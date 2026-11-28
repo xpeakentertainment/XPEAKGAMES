@@ -1,6 +1,8 @@
 {
  "replace": false,
  "values": [
-  "snowsmc:star_leaves"
+  "snowsmc:star_leaves",
+  "snowsmc:red_maple_leaves",
+  "snowsmc:golden_maple_leaves"
  ]
 }

@@ -44,9 +44,9 @@ public final class ClientSetup {
     @SubscribeEvent
     public static void addLayers(EntityRenderersEvent.AddLayers event) {
         RobotClient.rightModel = new RobotArmModel(event.getEntityModels().bakeLayer(RobotArmModel.RIGHT),
-                event.getEntityModels().bakeLayer(RobotArmModel.EXTRA_RIGHT));
+                event.getEntityModels().bakeLayer(RobotArmModel.EXTRA_RIGHT), event.getEntityModels().bakeLayer(RobotArmModel.V2_RIGHT));
         RobotClient.leftModel = new RobotArmModel(event.getEntityModels().bakeLayer(RobotArmModel.LEFT),
-                event.getEntityModels().bakeLayer(RobotArmModel.EXTRA_LEFT));
+                event.getEntityModels().bakeLayer(RobotArmModel.EXTRA_LEFT), event.getEntityModels().bakeLayer(RobotArmModel.V2_LEFT));
         for (String skin : event.getSkins()) {
             if (event.getSkin(skin) instanceof net.minecraft.client.renderer.entity.player.PlayerRenderer pr) {
                 pr.addLayer(new RobotClient.ArmsLayer(pr));
@@ -85,6 +85,8 @@ public final class ClientSetup {
         event.registerLayerDefinition(RobotArmModel.LEFT, () -> RobotArmModel.create(false));
         event.registerLayerDefinition(RobotArmModel.EXTRA_RIGHT, () -> RobotArmModel.createExtra(true));
         event.registerLayerDefinition(RobotArmModel.EXTRA_LEFT, () -> RobotArmModel.createExtra(false));
+        event.registerLayerDefinition(RobotArmModel.V2_RIGHT, () -> RobotArmModel.createV2(true));
+        event.registerLayerDefinition(RobotArmModel.V2_LEFT, () -> RobotArmModel.createV2(false));
         event.registerLayerDefinition(HarpoonRenderer.LAYER, HarpoonRenderer::createLayer);
         for (String id : com.xpeak.snowsmc.animal.ModAnimals.SPECS.keySet())
             event.registerLayerDefinition(com.xpeak.snowsmc.client.animal.AnimalModelLoader.layer(id), () -> com.xpeak.snowsmc.client.animal.AnimalModelLoader.load(id));

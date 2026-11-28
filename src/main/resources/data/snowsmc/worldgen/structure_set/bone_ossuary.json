@@ -1,0 +1,14 @@
+{
+ "structures": [
+  {
+   "structure": "snowsmc:bone_ossuary",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 16,
+  "separation": 5,
+  "salt": 81726305
+ }
+}

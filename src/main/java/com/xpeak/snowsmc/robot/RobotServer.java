@@ -113,6 +113,7 @@ public final class RobotServer {
             leftActive = tickArm(player, torso, HumanoidArm.LEFT, s.leftDown, s.leftPrev, s, true);
             rightActive = tickArm(player, torso, HumanoidArm.RIGHT, s.rightDown, s.rightPrev, s, false);
         }
+        RobotArmsV2.tickHeld(player);
         s.leftPrev = s.leftDown;
         s.rightPrev = s.rightDown;
         if (s.leftCooldown > 0) s.leftCooldown--;
@@ -248,6 +249,70 @@ public final class RobotServer {
                 if (!toxicGas(player, side, mult)) return false;
                 if (player.tickCount % 5 == 0) {
                     useAmmo(player, arm, 5);
+                    if (player.tickCount % 20 == 0) RobotHelper.wear(arm, 1);
+                    RobotHelper.setArm(torso, side, arm);
+                }
+                return true;
+            }
+            case TESLA -> {
+                if (prev || cd > 0) return false;
+                if (!hasAmmo(player, arm, 1)) {
+                    noAmmo(player, type);
+                    return false;
+                }
+                RobotArmsV2.tesla(player, side, mult);
+                useAmmo(player, arm, 1);
+                RobotHelper.wear(arm, 1);
+                RobotHelper.setArm(torso, side, arm);
+                setCooldown(s, left, 14);
+                return true;
+            }
+            case CRYO -> {
+                if (!hasAmmo(player, arm, 1)) {
+                    if (!prev) noAmmo(player, type);
+                    return false;
+                }
+                if (!RobotArmsV2.cryo(player, side, mult)) return false;
+                if (player.tickCount % 5 == 0) {
+                    useAmmo(player, arm, 5);
+                    if (player.tickCount % 20 == 0) RobotHelper.wear(arm, 1);
+                    RobotHelper.setArm(torso, side, arm);
+                }
+                return true;
+            }
+            case DRILL -> {
+                if (RobotArmsV2.drill(player, side, mult) > 0) {
+                    RobotHelper.wear(arm, 1);
+                    RobotHelper.setArm(torso, side, arm);
+                }
+                return true;
+            }
+            case GRAVITY -> {
+                if (prev || cd > 0) return false;
+                setCooldown(s, left, 8);
+                if (RobotArmsV2.held(player, side) != null) {
+                    RobotArmsV2.throwHeld(player, side, mult);
+                    RobotHelper.wear(arm, 1);
+                    RobotHelper.setArm(torso, side, arm);
+                    return true;
+                }
+                if (!hasAmmo(player, arm, 1)) {
+                    noAmmo(player, type);
+                    return false;
+                }
+                if (RobotArmsV2.grab(player, side) == null) return false;
+                useAmmo(player, arm, 1);
+                RobotHelper.setArm(torso, side, arm);
+                return true;
+            }
+            case SHIELD -> {
+                if (!hasAmmo(player, arm, 1)) {
+                    if (!prev) noAmmo(player, type);
+                    return false;
+                }
+                RobotArmsV2.shield(player, side, mult);
+                if (player.tickCount % 5 == 0) {
+                    useAmmo(player, arm, 4);
                     if (player.tickCount % 20 == 0) RobotHelper.wear(arm, 1);
                     RobotHelper.setArm(torso, side, arm);
                 }
@@ -538,6 +603,7 @@ public final class RobotServer {
             Vec3 v = last == null ? Vec3.ZERO : now.subtract(last);
             VELOCITY.put(p.getUUID(), v.lengthSqr() > 64.0D ? Vec3.ZERO : v); // un teletransporte no cuenta como velocidad
         }
+        RobotArmsV2.tickThrown(server);
     }
 
     /** Lo que se ha movido el jugador en el ultimo tick (el servidor no conoce su velocidad de verdad). */
@@ -657,6 +723,7 @@ public final class RobotServer {
         STATES.remove(event.getEntity().getUUID());
         LAST_POS.remove(event.getEntity().getUUID());
         VELOCITY.remove(event.getEntity().getUUID());
+        RobotArmsV2.release(event.getEntity());
     }
 
     private RobotServer() {}

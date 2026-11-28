@@ -1,0 +1,10 @@
+{
+ "replace": false,
+ "values": [
+  "snowsmc:autumn_forest",
+  "snowsmc:salt_flats",
+  "snowsmc:fungal_grove",
+  "snowsmc:glacier",
+  "snowsmc:volcanic_highlands"
+ ]
+}
