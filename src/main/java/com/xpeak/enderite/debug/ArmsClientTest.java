@@ -133,6 +133,8 @@ final class ArmsClientTest {
                 if (!after(12)) return;
                 shot("28_exobrazo");
                 mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+                mc.player.setYRot(-62.0F); // de lado, para que el rayo no quede tapado por el propio jugador
+                mc.player.setXRot(12.0F);
                 next();
             }
             case 57 -> {

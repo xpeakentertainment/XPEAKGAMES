@@ -27,7 +27,7 @@ import java.util.List;
  * boton "Generar" debajo. Al pulsarlo, el brazo queda preparado y el siguiente clic crea ese bloque en version no-clip.
  */
 public class IllusionScreen extends Screen {
-    private static final int COLS = 6, ROWS = 3, CELL_W = 46, CELL_H = 42;
+    private static final int COLS = 6, ROWS = 3, CELL_W = 52, CELL_H = 42;
     private final boolean left;
     private final List<Item> blocks = new ArrayList<>();
     private int page;

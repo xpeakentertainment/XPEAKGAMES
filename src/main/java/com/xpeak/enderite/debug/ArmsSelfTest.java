@@ -240,8 +240,9 @@ final class ArmsSelfTest {
         Vec3 end = ExoBeam.trace(ow, fire.getEyePosition(), fire.getLookAngle(), fire);
         check("exobrazo: el rayo llega hasta chocar con un bloque", Math.abs(end.x - (bx + 25.0D)) < 0.05D,
                 String.format("fin del rayo x=%.2f (pared en %d)", end.x, bx + 25));
-        Vec3 sky = ExoBeam.trace(ow, fire.getEyePosition(), new Vec3(1, 0.2, 0.3), fire);
-        check("exobrazo: alcance infinito (mas de 100 bloques si no choca)", sky.distanceTo(fire.getEyePosition()) > 100.0D,
+        // hacia el cielo no choca con nada: sigue (el servidor de pruebas solo tiene cargada esta zona; en una partida, todo lo que ves)
+        Vec3 sky = ExoBeam.trace(ow, fire.getEyePosition(), new Vec3(0.1, 1.0, 0.05), fire);
+        check("exobrazo: alcance infinito (sigue hasta chocar o salir del mundo cargado)", sky.distanceTo(fire.getEyePosition()) > 300.0D,
                 String.format("%.0f bloques", sky.distanceTo(fire.getEyePosition())));
         RobotServer.setInput(fire, false, true);
         for (int i = 0; i < 20; i++) {
