@@ -239,25 +239,26 @@ final class SnowsV2ClientTest {
                             // un suelo con hueco encima: la camara 5 bloques por encima y 7 hacia atras, mirando al suelo
                             BlockPos pick = null;
                             outer:
-                            for (int d = 0; d <= 24; d += 3)
-                                for (int ox = -d; ox <= d; ox += 3)
-                                    for (int yy = 100; yy > 34; yy--) {
-                                        BlockPos f = new BlockPos(hit.getX() + ox, yy, hit.getZ() + d);
-                                        if (l.getBlockState(f.below()).isAir() || !l.getFluidState(f.below()).isEmpty()) continue;
-                                        if (!l.getBiome(f).is(key)) continue;
-                                        boolean open = true;
-                                        for (int k = 0; k < 9 && open; k++) {
-                                            if (!l.getBlockState(f.above(k)).isAir()) open = false;
-                                            if (!l.getBlockState(f.offset(0, k, -7)).isAir()) open = false;
+                            for (int d = 0; d <= 72; d += 4)
+                                for (int ox = -d; ox <= d; ox += 4)
+                                    for (int oz : new int[]{-d, d})
+                                        for (int yy = 100; yy > 34; yy--) {
+                                            BlockPos f = new BlockPos(hit.getX() + ox, yy, hit.getZ() + oz);
+                                            if (l.getBlockState(f.below()).isAir() || !l.getFluidState(f.below()).isEmpty()) continue;
+                                            if (!l.getBiome(f).is(key)) continue;
+                                            boolean open = true;
+                                            for (int k = 0; k < 7 && open; k++) {
+                                                if (!l.getBlockState(f.above(k)).isAir()) open = false;
+                                                if (!l.getBlockState(f.offset(0, k, -6)).isAir()) open = false;
+                                            }
+                                            if (open) {
+                                                pick = f;
+                                                break outer;
+                                            }
                                         }
-                                        if (open) {
-                                            pick = f;
-                                            break outer;
-                                        }
-                                    }
                             if (pick == null) pick = new BlockPos(hit.getX(), 70, hit.getZ());
-                            c = pick.offset(0, 5, -7);
-                            pitch = 30F;
+                            c = pick.offset(0, 4, -6);
+                            pitch = 32F;
                         } else {
                             c = new BlockPos(hit.getX(), l.getHeight(Heightmap.Types.MOTION_BLOCKING, hit.getX(), hit.getZ() - 14) + 14, hit.getZ() - 18);
                             pitch = 28F;
@@ -267,7 +268,7 @@ final class SnowsV2ClientTest {
                         if (nether) sp.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NIGHT_VISION, 20 * 600, 0, false, false));
                         else sp.removeEffect(net.minecraft.world.effect.MobEffects.NIGHT_VISION);
                         sp.teleportTo(l, c.getX() + 0.5, c.getY(), c.getZ() + 0.5, 0F, pitch);
-                        seen = nether ? c.offset(0, -5, 7) : c.offset(0, 0, 18);
+                        seen = nether ? c.offset(0, -4, 6) : c.offset(0, 0, 18);
                         cam = new Vec3(c.getX() + 0.5, c.getY(), c.getZ() + 0.5);
                         camPitch = pitch;
                         info = hit.toShortString() + " -> " + l.getBiome(hit).unwrapKey().map(k -> k.location().toString()).orElse("?");
@@ -348,7 +349,7 @@ final class SnowsV2ClientTest {
                 next();
             }
             case 211 -> {
-                if (!after(110)) return;
+                if (!after(index == 0 ? 240 : 110)) return;
                 String kind = KINDS.get(index);
                 shot("53_estructura_" + kind);
                 String boss = switch (kind) {
@@ -432,7 +433,6 @@ final class SnowsV2ClientTest {
                     fly(sp);
                     OuterEnd.enter(sp);
                     fly(sp);
-                    sp.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NIGHT_VISION, 20 * 600, 0, false, false));
                 });
                 next();
             }
