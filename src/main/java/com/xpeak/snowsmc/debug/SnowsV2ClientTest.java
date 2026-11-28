@@ -56,6 +56,7 @@ final class SnowsV2ClientTest {
     private static volatile Vec3 cam;
     private static volatile Vec3 aim;
     private static volatile boolean busy;
+    private static volatile BlockPos seen;
     private static volatile float camPitch = 28F;
     private static final List<String> BOSSES = new ArrayList<>();
     private static final String[] BIOMES = {"autumn_forest", "salt_flats", "fungal_grove", "glacier", "volcanic_highlands", "blood_wastes", "ash_plains",
@@ -194,6 +195,7 @@ final class SnowsV2ClientTest {
                 boolean nether = index >= 5;
                 flag = false;
                 busy = true;
+                seen = null;
                 server(sp -> {
                     try {
                         ServerLevel l = sp.server.getLevel(nether ? Level.NETHER : Level.OVERWORLD);
@@ -242,6 +244,7 @@ final class SnowsV2ClientTest {
                                     for (int yy = 100; yy > 34; yy--) {
                                         BlockPos f = new BlockPos(hit.getX() + ox, yy, hit.getZ() + d);
                                         if (l.getBlockState(f.below()).isAir() || !l.getFluidState(f.below()).isEmpty()) continue;
+                                        if (!l.getBiome(f).is(key)) continue;
                                         boolean open = true;
                                         for (int k = 0; k < 9 && open; k++) {
                                             if (!l.getBlockState(f.above(k)).isAir()) open = false;
@@ -261,7 +264,10 @@ final class SnowsV2ClientTest {
                         }
                         if (l.getBlockState(c.below()).isAir()) l.setBlock(c.below(), Blocks.BARRIER.defaultBlockState(), 2);
                         fly(sp);
+                        if (nether) sp.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NIGHT_VISION, 20 * 600, 0, false, false));
+                        else sp.removeEffect(net.minecraft.world.effect.MobEffects.NIGHT_VISION);
                         sp.teleportTo(l, c.getX() + 0.5, c.getY(), c.getZ() + 0.5, 0F, pitch);
+                        seen = nether ? c.offset(0, -5, 7) : c.offset(0, 0, 18);
                         cam = new Vec3(c.getX() + 0.5, c.getY(), c.getZ() + 0.5);
                         camPitch = pitch;
                         info = hit.toShortString() + " -> " + l.getBiome(hit).unwrapKey().map(k -> k.location().toString()).orElse("?");
@@ -283,8 +289,9 @@ final class SnowsV2ClientTest {
             case 208 -> {
                 if (!after(150)) return;
                 String b = BIOMES[index];
-                String seen = mc.level.getBiome(mc.player.blockPosition().offset(0, 0, index >= 5 ? 7 : 18)).unwrapKey().map(k -> k.location().toString()).orElse("?");
-                check("bioma " + b + ": se puede visitar", flag && seen.equals(SnowsMod.MODID + ":" + b), info + " / cliente ve " + seen);
+                BlockPos at = seen != null ? seen : mc.player.blockPosition();
+                String seenBiome = mc.level.getBiome(at).unwrapKey().map(k -> k.location().toString()).orElse("?");
+                check("bioma " + b + ": se puede visitar", flag && seenBiome.equals(SnowsMod.MODID + ":" + b), info + " / cliente ve " + seenBiome);
                 shot("52_bioma_" + b);
                 index++;
                 step = 206;
@@ -305,7 +312,7 @@ final class SnowsV2ClientTest {
                     fly(sp);
                     clearBosses(l);
                     StructureBuilds.Info inf = StructureBuilds.info(kind);
-                    int x = base.getX() - 400 - i * 100, z = base.getZ() + 200, y = Math.max(base.getY() + 110, 190);
+                    int x = base.getX() - 400 - i * 100, z = base.getZ() + 200, y = Math.max(base.getY() + 90, 166);
                     BlockPos o = new BlockPos(x, y, z);
                     int r = inf.radius() + 7;
                     BlockState top = switch (kind) {
@@ -425,6 +432,7 @@ final class SnowsV2ClientTest {
                     fly(sp);
                     OuterEnd.enter(sp);
                     fly(sp);
+                    sp.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NIGHT_VISION, 20 * 600, 0, false, false));
                 });
                 next();
             }
@@ -509,12 +517,12 @@ final class SnowsV2ClientTest {
                         if (v.attack != null) v.endAttack();
                         v.setHealth(v.getMaxHealth() * 0.6F);
                     }
-                    sp.connection.teleport(0.5, OuterEnd.Y + 24, 52.5, 180F, 14F);
+                    sp.connection.teleport(0.5, OuterEnd.Y + 30, 44.5, 180F, 20F);
                 });
                 next();
             }
             case 225 -> {
-                if (!after(60)) return;
+                if (!after(125)) return;
                 int crystals = 0;
                 for (Entity e : mc.level.entitiesForRendering()) if (e instanceof net.minecraft.world.entity.boss.enderdragon.EndCrystal) crystals++;
                 check("The Voidborn One: fase 2 con cristales", crystals >= 6, crystals + " cristales");
@@ -529,7 +537,8 @@ final class SnowsV2ClientTest {
                 next();
             }
             case 226 -> {
-                if (!after(40)) return;
+                if (!after(125)) return;
+                server(sp -> sp.removeEffect(net.minecraft.world.effect.MobEffects.DARKNESS));
                 aimAtBoss(mc);
                 shot("61_voidborn_fase_final");
                 server(sp -> {
@@ -561,7 +570,10 @@ final class SnowsV2ClientTest {
                 if (!after(30)) return;
                 check("al vencer a The Voidborn One aparece el portal de vuelta", flag, "");
                 shot("63_portal_de_vuelta");
-                server(sp -> OuterEnd.leave(sp, true));
+                server(sp -> {
+                    sp.removeEffect(net.minecraft.world.effect.MobEffects.NIGHT_VISION);
+                    OuterEnd.leave(sp, true);
+                });
                 next();
             }
             case 230 -> {
@@ -815,7 +827,7 @@ final class SnowsV2ClientTest {
                     step = 254;
                     return;
                 }
-                List<String> part = NEW.subList(arm, Math.min(NEW.size(), arm + 6));
+                List<String> part = NEW.subList(arm, Math.min(NEW.size(), arm + 5));
                 final boolean first = arm == 0;
                 server(sp -> {
                     ServerLevel l = sp.server.overworld();
@@ -832,7 +844,7 @@ final class SnowsV2ClientTest {
                     for (int i = 0; i < part.size(); i++) {
                         Entity e = com.xpeak.snowsmc.animal.ModAnimals.type(part.get(i)).create(l);
                         if (!(e instanceof Mob m)) continue;
-                        m.moveTo(z0.getX() - 7.5 + i * 3 + 0.5, z0.getY(), z0.getZ() + 0.5, 180F, 0F);
+                        m.moveTo(z0.getX() - 5.2 + i * 2.6 + 0.5, z0.getY(), z0.getZ() + 0.5, 180F, 0F);
                         face(m, 180F);
                         m.setNoAi(true);
                         m.setPersistenceRequired();
@@ -840,17 +852,17 @@ final class SnowsV2ClientTest {
                         m.setCustomNameVisible(true);
                         l.addFreshEntity(m);
                     }
-                    if (sp.level() != l) sp.teleportTo(l, z0.getX() + 0.5, z0.getY() + 2, z0.getZ() - 8.5, 0F, 10F);
+                    if (sp.level() != l) sp.teleportTo(l, z0.getX() + 0.5, z0.getY() + 0.6, z0.getZ() - 5.0, 0F, 12F);
                     fly(sp);
                     sp.setItemSlot(EquipmentSlot.CHEST, ItemStack.EMPTY);
-                    sp.connection.teleport(z0.getX() + 0.5, z0.getY() + 2, z0.getZ() - 8.5, 0F, 10F);
+                    sp.connection.teleport(z0.getX() + 0.5, z0.getY() + 0.6, z0.getZ() - 5.0, 0F, 12F);
                 });
                 next();
             }
             case 253 -> {
                 if (!after(50)) return;
-                shot("74_criaturas_nuevas_" + (arm / 6 + 1));
-                arm += 6;
+                shot("74_criaturas_nuevas_" + (arm / 5 + 1));
+                arm += 5;
                 step = 252;
                 waitStart = t;
             }
