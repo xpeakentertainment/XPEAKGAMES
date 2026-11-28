@@ -67,7 +67,6 @@ public final class ClientTest {
     private static BlockPos bed;
     private static double quickY, hangY;
     private static volatile int serverPhase = -99;
-    private static int chaseStart = -1;
     private static volatile boolean chaseDone;
 
     static void check(String name, boolean ok, String detail) {
@@ -175,6 +174,12 @@ public final class ClientTest {
     }
 
     private static void run(Minecraft mc) {
+        if (step >= 23 && step <= 27 && t % 5 == 0) {
+            // red de seguridad: el Crawler no puede matar al jugador durante la prueba de persecucion
+            server(sp -> {
+                if (sp.isAlive() && sp.getHealth() < 12.0F) sp.setHealth(20.0F);
+            });
+        }
         switch (step) {
             case 0 -> {
                 if (!after(60)) return;
@@ -460,6 +465,9 @@ public final class ClientTest {
                     check("no puedes correr", !sp.isSprinting(), "");
                     // A la puerta de casa: abrir hueco para que el crawler entre
                     LimboManager.spawnCrawlerNow(sp, 9.0D, 13.0D);
+                    // que no te mate mientras se comprueba que te persigue (la muerte en el Limbo se prueba despues)
+                    sp.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE,
+                            20 * 60, 3, false, false));
                 });
                 next();
             }
@@ -485,22 +493,17 @@ public final class ClientTest {
                 next();
             }
             case 26 -> {
-                // 10 s y captura; despues se le dan hasta 20 s mas para llegar (el jugador esta dentro de una casa cerrada)
-                if (chaseStart < 0) {
-                    if (!after(200)) return;
+                // Se vigila desde el principio: en cuanto el Crawler te alcanza (o te hiere) la prueba pasa y te cura,
+                // para que el jugador no muera aqui (la muerte en el Limbo se prueba aparte). Maximo 30 s.
+                if (chaseDone) {
                     shot("13_limbo_crawler_tercera");
                     mc.options.setCameraType(CameraType.FIRST_PERSON);
-                    chaseStart = t;
-                }
-                if (chaseDone) {
-                    chaseStart = -1;
                     chaseDone = false;
-                    waitStart = t;
                     next();
                     return;
                 }
-                if (t % 10 != 0) return;
-                final int elapsed = t - chaseStart;
+                if (t % 5 != 0) return;
+                final int elapsed = t - waitStart;
                 server(sp -> {
                     if (chaseDone) return;
                     CrawlerEntity c = null;
@@ -508,21 +511,23 @@ public final class ClientTest {
                     float d = c == null ? -1.0F : c.distanceTo(sp);
                     boolean caught = c != null && (d < 4.0F || sp.getHealth() < 20.0F);
                     if (elapsed % 40 == 0 || caught) {
-                        note(String.format("a los %d s: crawler a %.1f bloques%s, vida jugador=%.1f", 10 + elapsed / 20, d,
+                        note(String.format("a los %.1f s: crawler a %.1f bloques%s, vida jugador=%.1f", elapsed / 20.0F, d,
                                 c == null ? "" : String.format(" (pos %.1f %.1f %.1f, escalando=%s, rompiendo=%s)",
                                         c.getX(), c.getY(), c.getZ(), c.isClimbing(), c.isDigging()), sp.getHealth()));
                     }
-                    if (caught || elapsed >= 400) {
+                    if (caught || elapsed >= 600) {
                         chaseDone = true;
                         check("el Crawler persigue al jugador y entra en la casa", caught,
-                                c == null ? "sin crawler" : String.format("%.1f bloques a los %d s", d, 10 + elapsed / 20));
-                        sp.setHealth(20.0F);
+                                c == null ? "sin crawler" : String.format("%.1f bloques a los %.1f s", d, elapsed / 20.0F));
                     }
+                    if (sp.getHealth() < 20.0F) sp.setHealth(20.0F);
                 });
             }
             case 27 -> {
                 if (!after(20)) return;
                 server(sp -> {
+                    sp.removeEffect(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE);
+                    sp.setHealth(20.0F);
                     int before = NightmareData.get(sp.server).getLevel();
                     LimboManager.leaveLimbo(sp, true);
                     check("al amanecer vuelves a tu cama real", !Limbo.isLimbo(sp.level())
