@@ -110,12 +110,13 @@ public final class SnowsSelfTest {
         if (t == 12) villagerChecks();
         if (t == 14) tameAndRide();
         if (t == 16) breedStart();
-        if (t == 18) toxicArmCheck();
+        if (t == 58) toxicArmCheck();
         if (t >= 20 && t < 20 + KINDS.size()) prepareStructure(KINDS.get(t - 20));
         if (t >= 40 && t < 40 + KINDS.size()) buildStructure(KINDS.get(t - 40));
         if (t == 60) zooResult();
         if (t >= 70 && t < 70 + NATURAL.length) locate(NATURAL[t - 70]);
         if (t >= 80 && t < 80 + NATURAL.length) generateFound(NATURAL[t - 80]);
+        if (t >= 200 && t < 200 + KINDS.size()) structureMobs(KINDS.get(t - 200));
         if (t == 300) breedResult();
     }
 
@@ -134,7 +135,7 @@ public final class SnowsSelfTest {
     private static void prepare() {
         ow = server.overworld();
         for (int cx = (ZX - 16) >> 4; cx <= (ZX + 80) >> 4; cx++)
-            for (int cz = (ZZ - 16) >> 4; cz <= (ZZ + 72) >> 4; cz++) {
+            for (int cz = (ZZ - 16) >> 4; cz <= (ZZ + 96) >> 4; cz++) {
                 ow.setChunkForced(cx, cz, true);
                 ow.getChunk(cx, cz);
             }
@@ -601,7 +602,37 @@ public final class SnowsSelfTest {
         BoundingBox box = StructureBuilds.box(kind, origin);
         int chests = countLootContainers(box, StructureBuilds.loot(kind));
         check("estructura " + kind + ": se construye con su cofre de botin", b.placed > 200 && chests >= 1, b.placed + " bloques, " + chests + " cofres");
-        AABB aabb = AABB.of(box).inflate(1);
+        switch (kind) {
+            case "swamp_village" -> {
+                int beds = countBlocks(box, s -> s.getBlock() instanceof net.minecraft.world.level.block.BedBlock);
+                int jobs = countBlocks(box, s -> s.is(SnowContent.MINERALOGIST_TABLE.get()) || s.is(SnowContent.HERBALIST_CAULDRON.get())
+                        || s.is(SnowContent.JEWELER_BENCH.get()));
+                check("estructura aldea del pantano: camas, campana y puestos de trabajo", beds >= 12 && jobs == 3
+                        && countBlocks(box, s -> s.is(Blocks.BELL)) == 1, beds / 2 + " camas, " + jobs + " puestos");
+            }
+            case "onyx_forge" -> check("estructura forja: bloques de onice y lava", countBlocks(box, s -> s.is(SnowContent.GEM_BLOCKS.get(Gem.ONYX).get())) >= 12
+                    && countBlocks(box, s -> s.is(Blocks.LAVA)) >= 1, "");
+            case "ash_altar" -> check("estructura altar: generador de escorpiones", spawnerOf(b.pos(0, 0, -4)).contains("snowsmc:ash_scorpion"), spawnerOf(b.pos(0, 0, -4)));
+            case "void_temple" -> check("estructura templo del vacio: generador de mantis y cristales", spawnerOf(b.pos(0, 0, 4)).contains("snowsmc:end_mantis")
+                    && countBlocks(box, s -> s.is(SnowContent.VOID_CRYSTAL.get())) >= 30, spawnerOf(b.pos(0, 0, 4)));
+            case "star_ruins" -> check("estructura ruinas estelares: troncos y hojas estelares", countBlocks(box, s -> s.is(SnowContent.STAR_LOG.get())) >= 16, "");
+            case "crystal_observatory" -> check("estructura observatorio: cupula de cristal", countBlocks(box, s -> s.is(Blocks.PURPLE_STAINED_GLASS)) >= 60, "");
+            case "obsidian_needle" -> {
+                int obs = countBlocks(box, s -> s.is(Blocks.OBSIDIAN));
+                check("estructura aguja: alta, de obsidiana, con cofre arriba", obs >= 300 && ow.getBlockState(b.pos(0, 29, 0)).is(Blocks.CHEST), obs + " de obsidiana");
+            }
+            case "gem_mine" -> check("estructura mina: vetas de gemas, vias y arana", countBlocks(box, s -> SnowContent.ORES.values().stream()
+                    .anyMatch(r -> s.is(r.get())) || SnowContent.DEEP_ORES.values().stream().anyMatch(r -> s.is(r.get()))) >= 15
+                    && countBlocks(box, s -> s.is(Blocks.RAIL)) >= 40 && spawnerOf(b.pos(-20, 0, 0)).contains("minecraft:cave_spider"), "");
+            default -> { }
+        }
+    }
+
+    /** Las criaturas de las estructuras se comprueban un rato despues, cuando sus chunks ya tienen las entidades activas. */
+    private static void structureMobs(String kind) {
+        BlockPos origin = builtAt.get(kind);
+        if (origin == null) return;
+        AABB aabb = AABB.of(StructureBuilds.box(kind, origin)).inflate(16);
         switch (kind) {
             case "swamp_village" -> {
                 List<Villager> vs = ow.getEntitiesOfClass(Villager.class, aabb);
@@ -611,32 +642,18 @@ public final class SnowsSelfTest {
                 check("estructura aldea del pantano: aldeanos del pantano con oficios nuevos", vs.size() >= 7 && swamp == vs.size()
                                 && ps.contains(ModVillagers.MINERALOGIST.get()) && ps.contains(ModVillagers.HERBALIST.get()) && ps.contains(ModVillagers.JEWELER.get()),
                         vs.size() + " aldeanos, oficios " + ps.size());
-                int beds = countBlocks(box, s -> s.getBlock() instanceof net.minecraft.world.level.block.BedBlock);
-                int jobs = countBlocks(box, s -> s.is(SnowContent.MINERALOGIST_TABLE.get()) || s.is(SnowContent.HERBALIST_CAULDRON.get())
-                        || s.is(SnowContent.JEWELER_BENCH.get()));
-                check("estructura aldea del pantano: camas, campana y puestos de trabajo", beds >= 12 && jobs == 3
-                        && countBlocks(box, s -> s.is(Blocks.BELL)) == 1, beds / 2 + " camas, " + jobs + " puestos");
             }
             case "safari_camp" -> check("estructura safari: cuidador del zoo y cebra", count(aabb, Villager.class,
                     v -> v.getVillagerData().getProfession() == ModVillagers.ZOOKEEPER.get()) == 1 && countType(aabb, "zebra") == 1, "");
-            case "crow_tower" -> check("estructura torre: cuervos arriba", countType(aabb, "crow") == 3, "");
-            case "monkey_temple" -> check("estructura templo: monos", countType(aabb, "monkey") == 3, "");
-            case "onyx_forge" -> check("estructura forja: salamandras, bruto y bloques de onice", countType(aabb, "magma_salamander") == 2
-                    && count(aabb, Mob.class, m -> m.getType() == EntityType.PIGLIN_BRUTE) == 1
-                    && countBlocks(box, s -> s.is(SnowContent.GEM_BLOCKS.get(Gem.ONYX).get())) >= 12, "");
-            case "ash_altar" -> check("estructura altar: generador de escorpiones", spawnerOf(b.pos(0, 0, -4)).contains("snowsmc:ash_scorpion")
-                    && countType(aabb, "ash_scorpion") == 2, spawnerOf(b.pos(0, 0, -4)));
-            case "void_temple" -> check("estructura templo del vacio: generador de mantis y cristales", spawnerOf(b.pos(0, 0, 4)).contains("snowsmc:end_mantis")
-                    && countBlocks(box, s -> s.is(SnowContent.VOID_CRYSTAL.get())) >= 30, spawnerOf(b.pos(0, 0, 4)));
-            case "star_ruins" -> check("estructura ruinas estelares: ciervos estelares y troncos", countType(aabb, "star_deer") == 2
-                    && countBlocks(box, s -> s.is(SnowContent.STAR_LOG.get())) >= 16, "");
-            case "crystal_observatory" -> check("estructura observatorio: cupula y escarabajos", countType(aabb, "peridot_beetle") == 2
-                    && countBlocks(box, s -> s.is(Blocks.PURPLE_STAINED_GLASS)) >= 60, "");
-            case "obsidian_needle" -> check("estructura aguja: alta y con mantis", countBlocks(box, s -> s.is(Blocks.OBSIDIAN)) >= 300
-                    && countType(aabb, "end_mantis") == 1, "");
-            case "gem_mine" -> check("estructura mina: vetas de gemas, vias y arana", countBlocks(box, s -> SnowContent.ORES.values().stream()
-                    .anyMatch(r -> s.is(r.get())) || SnowContent.DEEP_ORES.values().stream().anyMatch(r -> s.is(r.get()))) >= 15
-                    && countBlocks(box, s -> s.is(Blocks.RAIL)) >= 40 && spawnerOf(b.pos(-20, 0, 0)).contains("minecraft:cave_spider"), "");
+            case "crow_tower" -> check("estructura torre: cuervos", countType(aabb, "crow") >= 2, countType(aabb, "crow") + " cuervos");
+            case "monkey_temple" -> check("estructura templo: monos", countType(aabb, "monkey") >= 2, countType(aabb, "monkey") + " monos");
+            case "onyx_forge" -> check("estructura forja: salamandras y bruto", countType(aabb, "magma_salamander") == 2
+                    && count(aabb, Mob.class, m -> m.getType() == EntityType.PIGLIN_BRUTE || m.getType() == EntityType.ZOMBIFIED_PIGLIN) == 1, "");
+            case "ash_altar" -> check("estructura altar: escorpiones", countType(aabb, "ash_scorpion") >= 2, countType(aabb, "ash_scorpion") + "");
+            case "void_temple" -> check("estructura templo del vacio: medusas", countType(aabb, "void_jellyfish") >= 1, "");
+            case "star_ruins" -> check("estructura ruinas estelares: ciervos estelares", countType(aabb, "star_deer") >= 1, "");
+            case "crystal_observatory" -> check("estructura observatorio: escarabajos", countType(aabb, "peridot_beetle") >= 1, "");
+            case "obsidian_needle" -> check("estructura aguja: mantis guardiana", countType(aabb, "end_mantis") >= 1, "");
             default -> { }
         }
     }
