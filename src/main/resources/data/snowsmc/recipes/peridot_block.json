@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "XXX",
+  "XXX",
+  "XXX"
+ ],
+ "key": {
+  "X": {
+   "item": "snowsmc:peridot"
+  }
+ },
+ "result": {
+  "item": "snowsmc:peridot_block"
+ }
+}

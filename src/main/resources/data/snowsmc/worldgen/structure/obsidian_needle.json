@@ -1,0 +1,8 @@
+{
+ "type": "snowsmc:code",
+ "kind": "obsidian_needle",
+ "biomes": "#snowsmc:has_structure/obsidian_needle",
+ "step": "surface_structures",
+ "spawn_overrides": {},
+ "terrain_adaptation": "none"
+}

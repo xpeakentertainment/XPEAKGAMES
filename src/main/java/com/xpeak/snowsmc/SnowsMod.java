@@ -20,6 +20,9 @@ public class SnowsMod {
 
     public SnowsMod() {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
+        // Snow's MC+: el contenido nuevo se apunta en los registros antes de registrarlos
+        SnowContent.init();
+        com.xpeak.snowsmc.animal.ModAnimals.init();
         ModBlocks.BLOCKS.register(bus);
         ModItems.ITEMS.register(bus);
         ModEntities.ENTITIES.register(bus);
@@ -28,6 +31,14 @@ public class SnowsMod {
         ModSounds.SOUNDS.register(bus);
         ModCreativeTabs.TABS.register(bus);
         ModLootModifiers.SERIALIZERS.register(bus);
+        com.xpeak.snowsmc.village.ModVillagers.POI.register(bus);
+        com.xpeak.snowsmc.village.ModVillagers.PROFESSIONS.register(bus);
+        com.xpeak.snowsmc.world.CodeStructure.TYPES.register(bus);
+        com.xpeak.snowsmc.world.CodeStructure.PIECES.register(bus);
+        com.xpeak.snowsmc.world.SnowFeatures.FEATURES.register(bus);
+        com.xpeak.snowsmc.world.SnowEndBiomeSource.SOURCES.register(bus);
+        bus.addListener(com.xpeak.snowsmc.animal.ModAnimals::attributes);
+        bus.addListener(com.xpeak.snowsmc.animal.ModAnimals::spawnPlacements);
         bus.addListener(this::commonSetup);
         bus.addListener(ModEntities::registerAttributes);
         bus.addListener(ModCreativeTabs::addToVanillaTabs);
@@ -41,6 +52,6 @@ public class SnowsMod {
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
-        LOGGER.info("Enderite: El Limbo cargado");
+        LOGGER.info("Snow's MC+ cargado: {} animales, {} estructuras", com.xpeak.snowsmc.animal.ModAnimals.SPECS.size(), com.xpeak.snowsmc.world.StructureBuilds.KINDS.size());
     }
 }

@@ -154,3 +154,17 @@ com.mojang.blaze3d.vertex.VertexConsumer
 net.minecraftforge.client.event.RenderLevelStageEvent$Stage
 net.minecraft.world.phys.AABB
 net.minecraft.world.phys.Vec3
+net.minecraft.world.level.levelgen.structure.Structure
+net.minecraft.world.level.levelgen.structure.StructurePiece
+net.minecraft.world.level.levelgen.structure.StructureStart
+net.minecraft.world.level.biome.BiomeSource
+net.minecraft.world.level.biome.TheEndBiomeSource
+net.minecraft.resources.RegistryOps
+net.minecraft.world.entity.npc.Villager
+net.minecraft.world.entity.npc.VillagerData
+net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity
+net.minecraft.world.level.block.entity.SpawnerBlockEntity
+net.minecraft.world.entity.TamableAnimal
+net.minecraft.world.entity.animal.AbstractHorse
+net.minecraft.world.level.chunk.ChunkGenerator
+net.minecraft.server.commands.PlaceCommand

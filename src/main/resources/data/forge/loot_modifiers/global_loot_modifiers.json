@@ -1,6 +1,14 @@
 {
-  "replace": false,
-  "entries": [
-    "snowsmc:template_in_end_city"
-  ]
+ "replace": false,
+ "entries": [
+  "snowsmc:template_in_end_city",
+  "snowsmc:banana_from_jungle_leaves",
+  "snowsmc:mango_from_jungle_leaves",
+  "snowsmc:coconut_from_jungle_leaves",
+  "snowsmc:mango_from_acacia_leaves",
+  "snowsmc:blueberries_from_spruce_leaves",
+  "snowsmc:peanut_from_grass",
+  "snowsmc:corn_from_grass",
+  "snowsmc:corn_from_tall_grass"
+ ]
 }

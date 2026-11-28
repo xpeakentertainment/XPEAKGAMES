@@ -1,0 +1,17 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": [
+  "minecraft:snowy_plains",
+  "minecraft:ice_spikes",
+  "minecraft:snowy_taiga",
+  "minecraft:snowy_beach",
+  "minecraft:frozen_river",
+  "minecraft:grove"
+ ],
+ "spawners": {
+  "type": "snowsmc:penguin",
+  "weight": 6,
+  "minCount": 3,
+  "maxCount": 5
+ }
+}

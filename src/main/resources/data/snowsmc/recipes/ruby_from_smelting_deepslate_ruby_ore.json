@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:smelting",
+ "category": "misc",
+ "ingredient": {
+  "item": "snowsmc:deepslate_ruby_ore"
+ },
+ "result": "snowsmc:ruby",
+ "experience": 1.0,
+ "cookingtime": 200
+}

@@ -1,0 +1,13 @@
+{
+ "type": "snowsmc:surface_layer",
+ "config": {
+  "top": {
+   "Name": "snowsmc:void_mud"
+  },
+  "under": {
+   "Name": "snowsmc:void_mud"
+  },
+  "depth": 3,
+  "biome": "snowsmc:void_swamp"
+ }
+}

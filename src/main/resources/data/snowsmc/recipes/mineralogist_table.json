@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GIG",
+  "SSS",
+  "S S"
+ ],
+ "key": {
+  "G": {
+   "tag": "snowsmc:gems"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "S": {
+   "item": "minecraft:stone_bricks"
+  }
+ },
+ "result": {
+  "item": "snowsmc:mineralogist_table"
+ }
+}

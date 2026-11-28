@@ -1,0 +1,11 @@
+{
+ "type": "snowsmc:add_item",
+ "conditions": [
+  {
+   "condition": "forge:loot_table_id",
+   "loot_table_id": "minecraft:blocks/tall_grass"
+  }
+ ],
+ "item": "snowsmc:corn",
+ "chance": 0.03
+}

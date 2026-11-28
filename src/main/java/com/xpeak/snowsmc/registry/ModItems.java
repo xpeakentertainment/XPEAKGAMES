@@ -75,12 +75,14 @@ public final class ModItems {
     public static final RegistryObject<Item> ROBOT_ARM_EXO = arm("robot_arm_exo", com.xpeak.snowsmc.robot.RobotArmType.EXO);
     public static final RegistryObject<Item> ROBOT_ARM_ILLUSION = arm("robot_arm_illusion", com.xpeak.snowsmc.robot.RobotArmType.ILLUSION);
     public static final RegistryObject<Item> ROBOT_ARM_CATAPULT = arm("robot_arm_catapult", com.xpeak.snowsmc.robot.RobotArmType.CATAPULT);
+    public static final RegistryObject<Item> ROBOT_ARM_TOXIC = arm("robot_arm_toxic", com.xpeak.snowsmc.robot.RobotArmType.TOXIC);
     // Municion propia de cada brazo
     public static final RegistryObject<Item> FUEL_CANISTER = ammo("fuel_canister", "flamethrower");
     public static final RegistryObject<Item> PORTAL_CELL = ammo("portal_cell", "portal");
     public static final RegistryObject<Item> EXO_BATTERY = ammo("exo_battery", "exo");
     public static final RegistryObject<Item> ILLUSION_CARTRIDGE = ammo("illusion_cartridge", "illusion");
     public static final RegistryObject<Item> CATAPULT_SPRING = ammo("catapult_spring", "catapult");
+    public static final RegistryObject<Item> TOXIC_CANISTER = ammo("toxic_canister", "toxic");
     public static final RegistryObject<Item> ENGINEERING_TABLE = block(ModBlocks.ENGINEERING_TABLE, false);
 
     // Utilidades

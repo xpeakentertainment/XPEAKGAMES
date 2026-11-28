@@ -48,7 +48,7 @@ public final class ModCreativeTabs {
                 out.accept(full);
                 out.accept(ModItems.ROBOT_ARM_HARPOON.get());
                 for (var arm : java.util.List.of(ModItems.ROBOT_ARM_FLAMETHROWER, ModItems.ROBOT_ARM_PORTAL, ModItems.ROBOT_ARM_EXO,
-                        ModItems.ROBOT_ARM_ILLUSION, ModItems.ROBOT_ARM_CATAPULT)) {
+                        ModItems.ROBOT_ARM_ILLUSION, ModItems.ROBOT_ARM_CATAPULT, ModItems.ROBOT_ARM_TOXIC)) {
                     out.accept(new ItemStack(arm.get()));
                     ItemStack charged = new ItemStack(arm.get());
                     com.xpeak.snowsmc.robot.RobotHelper.setAmmo(charged, Integer.MAX_VALUE);
@@ -59,15 +59,53 @@ public final class ModCreativeTabs {
                 out.accept(ModItems.EXO_BATTERY.get());
                 out.accept(ModItems.ILLUSION_CARTRIDGE.get());
                 out.accept(ModItems.CATAPULT_SPRING.get());
+                out.accept(ModItems.TOXIC_CANISTER.get());
                 out.accept(ModItems.QUICKSAND.get());
                 out.accept(ModItems.MAGNET.get());
                 out.accept(ModItems.PORTABLE_MAGNET.get());
             })
             .build());
 
+    public static final RegistryObject<CreativeModeTab> ANIMALS = TABS.register("animals", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.snowsmc.animals"))
+            .withTabsBefore(MAIN.getId())
+            .icon(() -> new ItemStack(SnowContent.BANANA.get()))
+            .displayItems((params, out) -> {
+                for (var egg : com.xpeak.snowsmc.animal.ModAnimals.EGGS.values()) out.accept(egg.get());
+                for (var food : java.util.List.of(SnowContent.BANANA, SnowContent.COCONUT, SnowContent.MANGO, SnowContent.PEANUT, SnowContent.CORN,
+                        SnowContent.BLUEBERRIES, SnowContent.RAW_VENISON, SnowContent.COOKED_VENISON, SnowContent.BANANA_BREAD,
+                        SnowContent.FRUIT_SALAD, SnowContent.VOID_JELLY)) out.accept(food.get());
+                out.accept(SnowContent.BLOCK_ITEMS.get("zookeeper_trough").get());
+            })
+            .build());
+
+    public static final RegistryObject<CreativeModeTab> GEAR = TABS.register("gear", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.snowsmc.gear"))
+            .withTabsBefore(ANIMALS.getId())
+            .icon(() -> new ItemStack(SnowContent.GEMS.get(com.xpeak.snowsmc.gear.Gem.RUBY).get()))
+            .displayItems((params, out) -> {
+                for (var m : SnowContent.GEAR.values()) for (var it : m.values()) out.accept(it.get());
+                for (var g : com.xpeak.snowsmc.gear.Gem.values()) {
+                    out.accept(SnowContent.GEMS.get(g).get());
+                    out.accept(SnowContent.AMULETS.get(g).get());
+                }
+                out.accept(SnowContent.GUIDE_BOOK.get());
+            })
+            .build());
+
+    public static final RegistryObject<CreativeModeTab> BLOCKS = TABS.register("blocks", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.snowsmc.blocks"))
+            .withTabsBefore(GEAR.getId())
+            .icon(() -> new ItemStack(SnowContent.BLOCK_ITEMS.get("star_log").get()))
+            .displayItems((params, out) -> {
+                for (var it : SnowContent.BLOCK_ITEMS.values()) out.accept(it.get());
+            })
+            .build());
+
     public static void addToVanillaTabs(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             event.accept(ModItems.CRAWLER_SPAWN_EGG);
+            for (var egg : com.xpeak.snowsmc.animal.ModAnimals.EGGS.values()) event.accept(egg);
         }
     }
 

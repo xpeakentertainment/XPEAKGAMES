@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:smelting",
+ "category": "misc",
+ "ingredient": {
+  "item": "snowsmc:sapphire_ore"
+ },
+ "result": "snowsmc:sapphire",
+ "experience": 1.0,
+ "cookingtime": 200
+}

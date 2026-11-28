@@ -1,0 +1,8 @@
+{
+ "replace": false,
+ "values": [
+  "snowsmc:copper_hoe",
+  "snowsmc:amethyst_hoe",
+  "snowsmc:emerald_hoe"
+ ]
+}

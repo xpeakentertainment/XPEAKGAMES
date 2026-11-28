@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "XXX",
+  "XXX",
+  "XXX"
+ ],
+ "key": {
+  "X": {
+   "item": "snowsmc:jade"
+  }
+ },
+ "result": {
+  "item": "snowsmc:jade_block"
+ }
+}

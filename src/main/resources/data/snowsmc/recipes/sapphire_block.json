@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "XXX",
+  "XXX",
+  "XXX"
+ ],
+ "key": {
+  "X": {
+   "item": "snowsmc:sapphire"
+  }
+ },
+ "result": {
+  "item": "snowsmc:sapphire_block"
+ }
+}

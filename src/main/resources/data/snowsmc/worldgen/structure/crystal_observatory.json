@@ -1,0 +1,8 @@
+{
+ "type": "snowsmc:code",
+ "kind": "crystal_observatory",
+ "biomes": "#snowsmc:has_structure/crystal_observatory",
+ "step": "surface_structures",
+ "spawn_overrides": {},
+ "terrain_adaptation": "none"
+}

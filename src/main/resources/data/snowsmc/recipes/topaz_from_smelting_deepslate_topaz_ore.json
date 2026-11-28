@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:smelting",
+ "category": "misc",
+ "ingredient": {
+  "item": "snowsmc:deepslate_topaz_ore"
+ },
+ "result": "snowsmc:topaz",
+ "experience": 1.0,
+ "cookingtime": 200
+}

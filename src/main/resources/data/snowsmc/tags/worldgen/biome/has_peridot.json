@@ -1,0 +1,12 @@
+{
+ "replace": false,
+ "values": [
+  "minecraft:end_highlands",
+  "minecraft:end_midlands",
+  "minecraft:end_barrens",
+  "snowsmc:crystal_forest",
+  "snowsmc:void_swamp",
+  "snowsmc:end_gardens",
+  "snowsmc:obsidian_peaks"
+ ]
+}

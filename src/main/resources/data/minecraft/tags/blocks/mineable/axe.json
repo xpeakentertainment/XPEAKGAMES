@@ -1,0 +1,9 @@
+{
+ "replace": false,
+ "values": [
+  "snowsmc:star_log",
+  "snowsmc:star_planks",
+  "snowsmc:jeweler_bench",
+  "snowsmc:zookeeper_trough"
+ ]
+}

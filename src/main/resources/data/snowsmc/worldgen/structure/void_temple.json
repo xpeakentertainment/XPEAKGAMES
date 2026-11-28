@@ -1,0 +1,8 @@
+{
+ "type": "snowsmc:code",
+ "kind": "void_temple",
+ "biomes": "#snowsmc:has_structure/void_temple",
+ "step": "surface_structures",
+ "spawn_overrides": {},
+ "terrain_adaptation": "none"
+}

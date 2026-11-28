@@ -1,6 +1,14 @@
 {
-  "replace": false,
-  "values": [
-    "snowsmc:enderite_block"
-  ]
+ "replace": false,
+ "values": [
+  "snowsmc:enderite_block",
+  "snowsmc:ruby_block",
+  "snowsmc:sapphire_block",
+  "snowsmc:topaz_block",
+  "snowsmc:jade_block",
+  "snowsmc:opal_block",
+  "snowsmc:onyx_block",
+  "snowsmc:citrine_block",
+  "snowsmc:peridot_block"
+ ]
 }

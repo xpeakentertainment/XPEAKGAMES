@@ -1,0 +1,12 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": [
+  "minecraft:desert"
+ ],
+ "spawners": {
+  "type": "snowsmc:ant",
+  "weight": 4,
+  "minCount": 3,
+  "maxCount": 5
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "type": "snowsmc:surface_layer",
+ "config": {
+  "top": {
+   "Name": "snowsmc:star_moss"
+  },
+  "under": {
+   "Name": "minecraft:end_stone"
+  },
+  "depth": 1,
+  "biome": "snowsmc:crystal_forest"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "snowsmc:block/star_log"
+  },
+  "axis=z": {
+   "model": "snowsmc:block/star_log_horizontal",
+   "x": 90
+  },
+  "axis=x": {
+   "model": "snowsmc:block/star_log_horizontal",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

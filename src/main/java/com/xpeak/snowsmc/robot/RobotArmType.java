@@ -20,7 +20,8 @@ public enum RobotArmType {
     PORTAL("portales", 300, () -> ModItems.PORTAL_CELL.get(), 1, 32),
     EXO("exobrazo", 350, () -> ModItems.EXO_BATTERY.get(), 100, 600),
     ILLUSION("ilusiones", 300, () -> ModItems.ILLUSION_CARTRIDGE.get(), 1, 64),
-    CATAPULT("catapulta", 400, () -> ModItems.CATAPULT_SPRING.get(), 1, 32);
+    CATAPULT("catapulta", 400, () -> ModItems.CATAPULT_SPRING.get(), 1, 32),
+    TOXIC("gas", 400, () -> ModItems.TOXIC_CANISTER.get(), 100, 400);
 
     public final String id;
     public final int durability;
@@ -48,7 +49,7 @@ public enum RobotArmType {
 
     /** Brazos que funcionan mientras mantienes el clic (los demas, un uso por clic). */
     public boolean continuous() {
-        return this == CHAINSAW || this == FLAMETHROWER || this == EXO;
+        return this == CHAINSAW || this == FLAMETHROWER || this == EXO || this == TOXIC;
     }
 
     @Nullable

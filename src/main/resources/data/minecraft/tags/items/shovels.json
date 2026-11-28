@@ -1,0 +1,8 @@
+{
+ "replace": false,
+ "values": [
+  "snowsmc:copper_shovel",
+  "snowsmc:amethyst_shovel",
+  "snowsmc:emerald_shovel"
+ ]
+}

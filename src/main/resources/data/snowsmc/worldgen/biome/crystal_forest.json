@@ -1,0 +1,74 @@
+{
+ "has_precipitation": false,
+ "temperature": 0.5,
+ "downfall": 0.5,
+ "effects": {
+  "fog_color": 6961818,
+  "sky_color": 0,
+  "water_color": 4159204,
+  "water_fog_color": 329011,
+  "particle": {
+   "options": {
+    "type": "minecraft:end_rod"
+   },
+   "probability": 0.004
+  },
+  "mood_sound": {
+   "sound": "minecraft:ambient.cave",
+   "tick_delay": 6000,
+   "block_search_extent": 8,
+   "offset": 2.0
+  }
+ },
+ "spawners": {
+  "monster": [
+   {
+    "type": "minecraft:enderman",
+    "weight": 10,
+    "minCount": 4,
+    "maxCount": 4
+   }
+  ],
+  "creature": [
+   {
+    "type": "snowsmc:star_deer",
+    "weight": 8,
+    "minCount": 2,
+    "maxCount": 3
+   },
+   {
+    "type": "snowsmc:peridot_beetle",
+    "weight": 10,
+    "minCount": 2,
+    "maxCount": 4
+   }
+  ],
+  "ambient": [],
+  "axolotls": [],
+  "underground_water_creature": [],
+  "water_creature": [],
+  "water_ambient": [],
+  "misc": []
+ },
+ "spawn_costs": {},
+ "carvers": {},
+ "features": [
+  [
+   "snowsmc:surface_crystal_forest"
+  ],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [
+   "snowsmc:crystal_spike_dense",
+   "snowsmc:star_tree_sparse",
+   "snowsmc:star_flower_patch_sparse"
+  ],
+  []
+ ]
+}

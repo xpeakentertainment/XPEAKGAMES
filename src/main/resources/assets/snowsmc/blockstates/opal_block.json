@@ -1,0 +1,7 @@
+{
+ "variants": {
+  "": {
+   "model": "snowsmc:block/opal_block"
+  }
+ }
+}

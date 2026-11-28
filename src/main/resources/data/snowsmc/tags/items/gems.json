@@ -1,0 +1,13 @@
+{
+ "replace": false,
+ "values": [
+  "snowsmc:ruby",
+  "snowsmc:sapphire",
+  "snowsmc:topaz",
+  "snowsmc:jade",
+  "snowsmc:opal",
+  "snowsmc:onyx",
+  "snowsmc:citrine",
+  "snowsmc:peridot"
+ ]
+}

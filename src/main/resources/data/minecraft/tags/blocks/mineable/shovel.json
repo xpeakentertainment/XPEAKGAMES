@@ -1,6 +1,7 @@
 {
-  "replace": false,
-  "values": [
-    "snowsmc:quicksand"
-  ]
+ "replace": false,
+ "values": [
+  "snowsmc:quicksand",
+  "snowsmc:void_mud"
+ ]
 }

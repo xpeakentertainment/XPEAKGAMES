@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column",
+ "textures": {
+  "side": "snowsmc:block/star_log",
+  "end": "snowsmc:block/star_log_top"
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "snowsmc:onyx_block"
+  }
+ ],
+ "result": {
+  "item": "snowsmc:onyx",
+  "count": 9
+ }
+}

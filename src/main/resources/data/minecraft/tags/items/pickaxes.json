@@ -1,0 +1,8 @@
+{
+ "replace": false,
+ "values": [
+  "snowsmc:copper_pickaxe",
+  "snowsmc:amethyst_pickaxe",
+  "snowsmc:emerald_pickaxe"
+ ]
+}

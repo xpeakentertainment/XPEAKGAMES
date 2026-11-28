@@ -52,7 +52,11 @@ public final class EngineeringRecipes {
             new Part(ModItems.PORTAL_CELL, 2, List.of(c(Items.ENDER_PEARL, 1), c(Items.REDSTONE, 2))),
             new Part(ModItems.EXO_BATTERY, 1, List.of(c(Items.IRON_INGOT, 1), c(Items.REDSTONE, 4), c(Items.LAPIS_LAZULI, 2))),
             new Part(ModItems.ILLUSION_CARTRIDGE, 4, List.of(c(Items.AMETHYST_SHARD, 2), c(Items.GLASS, 1), c(Items.REDSTONE, 1))),
-            new Part(ModItems.CATAPULT_SPRING, 4, List.of(c(Items.IRON_INGOT, 2), c(Items.SLIME_BALL, 1))));
+            new Part(ModItems.CATAPULT_SPRING, 4, List.of(c(Items.IRON_INGOT, 2), c(Items.SLIME_BALL, 1))),
+            // 16..17: brazo de gas toxico y su municion
+            new Part(ModItems.ROBOT_ARM_TOXIC, List.of(c(Items.IRON_INGOT, 6), c(Items.REDSTONE, 3), c(Items.FERMENTED_SPIDER_EYE, 2),
+                    c(Items.CAULDRON, 1))),
+            new Part(ModItems.TOXIC_CANISTER, 1, List.of(c(Items.IRON_INGOT, 1), c(Items.SPIDER_EYE, 2), c(Items.SLIME_BALL, 1))));
 
     public static int count(Inventory inv, Item item) {
         int n = 0;

@@ -1,0 +1,6 @@
+{
+ "type": "forge:add_features",
+ "biomes": "#snowsmc:has_peridot",
+ "features": "snowsmc:ore_peridot",
+ "step": "underground_ores"
+}

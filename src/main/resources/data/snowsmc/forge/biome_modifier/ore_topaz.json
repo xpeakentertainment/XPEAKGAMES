@@ -1,0 +1,6 @@
+{
+ "type": "forge:add_features",
+ "biomes": "#snowsmc:has_topaz",
+ "features": "snowsmc:ore_topaz",
+ "step": "underground_ores"
+}

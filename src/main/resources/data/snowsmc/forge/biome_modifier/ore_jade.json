@@ -1,0 +1,6 @@
+{
+ "type": "forge:add_features",
+ "biomes": "#snowsmc:has_jade",
+ "features": "snowsmc:ore_jade",
+ "step": "underground_ores"
+}

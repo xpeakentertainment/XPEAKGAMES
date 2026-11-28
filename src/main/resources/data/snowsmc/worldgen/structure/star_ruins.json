@@ -1,0 +1,8 @@
+{
+ "type": "snowsmc:code",
+ "kind": "star_ruins",
+ "biomes": "#snowsmc:has_structure/star_ruins",
+ "step": "surface_structures",
+ "spawn_overrides": {},
+ "terrain_adaptation": "none"
+}

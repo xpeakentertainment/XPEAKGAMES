@@ -1,0 +1,8 @@
+{
+ "type": "snowsmc:code",
+ "kind": "crow_tower",
+ "biomes": "#snowsmc:has_structure/crow_tower",
+ "step": "surface_structures",
+ "spawn_overrides": {},
+ "terrain_adaptation": "beard_thin"
+}

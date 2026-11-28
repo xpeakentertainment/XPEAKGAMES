@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "snowsmc:opal_block"
+  }
+ ],
+ "result": {
+  "item": "snowsmc:opal",
+  "count": 9
+ }
+}

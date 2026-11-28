@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "snowsmc:topaz_block"
+  }
+ ],
+ "result": {
+  "item": "snowsmc:topaz",
+  "count": 9
+ }
+}

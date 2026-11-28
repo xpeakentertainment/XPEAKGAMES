@@ -1,0 +1,6 @@
+{
+ "type": "forge:add_features",
+ "biomes": "#snowsmc:has_citrine",
+ "features": "snowsmc:ore_citrine",
+ "step": "underground_ores"
+}

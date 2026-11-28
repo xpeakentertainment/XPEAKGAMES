@@ -1,0 +1,14 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": [
+  "minecraft:plains",
+  "minecraft:sunflower_plains",
+  "minecraft:meadow"
+ ],
+ "spawners": {
+  "type": "snowsmc:bison",
+  "weight": 4,
+  "minCount": 2,
+  "maxCount": 4
+ }
+}

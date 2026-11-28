@@ -63,6 +63,12 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModEntities.ROBOT_PORTAL.get(), PortalRenderer::new);
         event.registerEntityRenderer(ModEntities.THROWN_BLOCK.get(), ThrownBlockRenderer::new);
         event.registerBlockEntityRenderer(com.xpeak.snowsmc.registry.ModBlockEntities.ILLUSION.get(), IllusionBlockRenderer::new);
+        for (var spec : com.xpeak.snowsmc.animal.ModAnimals.SPECS.values()) {
+            @SuppressWarnings("unchecked")
+            net.minecraft.world.entity.EntityType<net.minecraft.world.entity.Mob> type =
+                    (net.minecraft.world.entity.EntityType<net.minecraft.world.entity.Mob>) com.xpeak.snowsmc.animal.ModAnimals.type(spec.id());
+            event.registerEntityRenderer(type, ctx -> new com.xpeak.snowsmc.client.animal.AnimalRenderer(ctx, spec.id(), spec.modelScale(), spec.width(), spec.glow()));
+        }
     }
 
     @SubscribeEvent
@@ -73,6 +79,8 @@ public final class ClientSetup {
         event.registerLayerDefinition(RobotArmModel.EXTRA_RIGHT, () -> RobotArmModel.createExtra(true));
         event.registerLayerDefinition(RobotArmModel.EXTRA_LEFT, () -> RobotArmModel.createExtra(false));
         event.registerLayerDefinition(HarpoonRenderer.LAYER, HarpoonRenderer::createLayer);
+        for (String id : com.xpeak.snowsmc.animal.ModAnimals.SPECS.keySet())
+            event.registerLayerDefinition(com.xpeak.snowsmc.client.animal.AnimalModelLoader.layer(id), () -> com.xpeak.snowsmc.client.animal.AnimalModelLoader.load(id));
     }
 
     @SubscribeEvent

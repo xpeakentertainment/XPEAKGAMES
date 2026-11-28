@@ -1,0 +1,6 @@
+{
+ "type": "forge:add_features",
+ "biomes": "#snowsmc:has_opal",
+ "features": "snowsmc:ore_opal",
+ "step": "underground_ores"
+}

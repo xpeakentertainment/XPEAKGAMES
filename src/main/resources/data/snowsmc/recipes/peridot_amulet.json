@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  " S ",
+  "XGX",
+  " X "
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:string"
+  },
+  "X": {
+   "item": "snowsmc:peridot"
+  },
+  "G": {
+   "item": "minecraft:gold_ingot"
+  }
+ },
+ "result": {
+  "item": "snowsmc:peridot_amulet"
+ }
+}

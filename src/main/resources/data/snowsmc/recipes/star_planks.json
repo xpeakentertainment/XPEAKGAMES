@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "group": "planks",
+ "ingredients": [
+  {
+   "item": "snowsmc:star_log"
+  }
+ ],
+ "result": {
+  "item": "snowsmc:star_planks",
+  "count": 4
+ }
+}

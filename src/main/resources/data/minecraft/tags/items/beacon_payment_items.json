@@ -1,6 +1,14 @@
 {
-  "replace": false,
-  "values": [
-    "snowsmc:enderite_ingot"
-  ]
+ "replace": false,
+ "values": [
+  "snowsmc:enderite_ingot",
+  "snowsmc:ruby",
+  "snowsmc:sapphire",
+  "snowsmc:topaz",
+  "snowsmc:jade",
+  "snowsmc:opal",
+  "snowsmc:onyx",
+  "snowsmc:citrine",
+  "snowsmc:peridot"
+ ]
 }

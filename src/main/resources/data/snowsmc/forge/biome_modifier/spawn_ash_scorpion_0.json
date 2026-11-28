@@ -1,0 +1,14 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": [
+  "minecraft:nether_wastes",
+  "minecraft:soul_sand_valley",
+  "minecraft:basalt_deltas"
+ ],
+ "spawners": {
+  "type": "snowsmc:ash_scorpion",
+  "weight": 40,
+  "minCount": 1,
+  "maxCount": 2
+ }
+}

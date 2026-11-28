@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:bowl"
+  },
+  {
+   "item": "snowsmc:banana"
+  },
+  {
+   "item": "snowsmc:mango"
+  },
+  {
+   "item": "snowsmc:blueberries"
+  }
+ ],
+ "result": {
+  "item": "snowsmc:fruit_salad"
+ }
+}

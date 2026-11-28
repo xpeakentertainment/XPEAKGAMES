@@ -31,7 +31,7 @@ public class RobotArmModel {
 
     private final ModelPart sleeve, shoulder, motor, bar, chain, rocketBody, barrels;
     private final ModelPart harpoonTube, harpoonTip, harpoonSpool, flameBody, flameNozzle, flameTank, portalBody, portalProngs, portalCore,
-            exoBody, exoBarrel, exoCoils, exoCore, illusionBody, illusionCrystal, catapultPalm, catapultFingers;
+            exoBody, exoBarrel, exoCoils, exoCore, illusionBody, illusionCrystal, catapultPalm, catapultFingers, gasBody, gasNozzle, gasTank;
 
     public RobotArmModel(ModelPart root, ModelPart extra) {
         sleeve = root.getChild("sleeve");
@@ -58,6 +58,9 @@ public class RobotArmModel {
         illusionCrystal = extra.getChild("illusion_crystal");
         catapultPalm = extra.getChild("catapult_palm");
         catapultFingers = extra.getChild("catapult_fingers");
+        gasBody = extra.getChild("gas_body");
+        gasNozzle = extra.getChild("gas_nozzle");
+        gasTank = extra.getChild("gas_tank");
     }
 
     public static LayerDefinition create(boolean right) {
@@ -113,6 +116,9 @@ public class RobotArmModel {
                 .texOffs(52, 44).addBox(cx + 2.0F, 12.5F, -3.0F, 1, 4, 1)
                 .texOffs(52, 44).addBox(cx - 3.0F, 12.5F, 2.0F, 1, 4, 1)
                 .texOffs(52, 44).addBox(cx + 2.0F, 12.5F, 2.0F, 1, 4, 1), PartPose.ZERO);
+        root.addOrReplaceChild("gas_body", CubeListBuilder.create().texOffs(44, 31).addBox(cx - 2.5F, 8.0F, -2.5F, 5, 5, 5), PartPose.ZERO);
+        root.addOrReplaceChild("gas_nozzle", CubeListBuilder.create().texOffs(56, 44).addBox(cx - 1.0F, 13.0F, -1.0F, 2, 4, 2), PartPose.ZERO);
+        root.addOrReplaceChild("gas_tank", CubeListBuilder.create().texOffs(0, 54).addBox(cx - 1.5F, 1.0F, 2.5F, 3, 7, 3), PartPose.ZERO);
         return LayerDefinition.create(mesh, 64, 64);
     }
 
@@ -186,6 +192,14 @@ public class RobotArmModel {
             case CATAPULT -> {
                 catapultPalm.render(pose, ex, light, ov);
                 catapultFingers.render(pose, ex, light, ov);
+            }
+            case TOXIC -> {
+                gasTank.render(pose, ex, light, ov);
+                gasBody.render(pose, ex, light, ov);
+                pose.pushPose();
+                if (active) pose.translate(((int) (time * 4.0F) % 2 == 0 ? 0.2F : -0.2F) / 16.0F, 0.0D, 0.0D);
+                gasNozzle.render(pose, ex, active ? FULL_BRIGHT : light, ov);
+                pose.popPose();
             }
             default -> {
             }

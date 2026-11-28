@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "top": "snowsmc:block/mineralogist_table_top",
+  "side": "snowsmc:block/mineralogist_table_side",
+  "bottom": "minecraft:block/smooth_stone"
+ }
+}

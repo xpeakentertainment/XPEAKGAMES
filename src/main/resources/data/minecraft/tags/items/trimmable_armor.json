@@ -1,9 +1,21 @@
 {
-  "replace": false,
-  "values": [
-    "snowsmc:enderite_helmet",
-    "snowsmc:enderite_chestplate",
-    "snowsmc:enderite_leggings",
-    "snowsmc:enderite_boots"
-  ]
+ "replace": false,
+ "values": [
+  "snowsmc:enderite_helmet",
+  "snowsmc:enderite_chestplate",
+  "snowsmc:enderite_leggings",
+  "snowsmc:enderite_boots",
+  "snowsmc:copper_helmet",
+  "snowsmc:copper_chestplate",
+  "snowsmc:copper_leggings",
+  "snowsmc:copper_boots",
+  "snowsmc:amethyst_helmet",
+  "snowsmc:amethyst_chestplate",
+  "snowsmc:amethyst_leggings",
+  "snowsmc:amethyst_boots",
+  "snowsmc:emerald_helmet",
+  "snowsmc:emerald_chestplate",
+  "snowsmc:emerald_leggings",
+  "snowsmc:emerald_boots"
+ ]
 }

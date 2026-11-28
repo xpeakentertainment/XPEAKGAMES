@@ -1,0 +1,8 @@
+{
+ "type": "snowsmc:code",
+ "kind": "onyx_forge",
+ "biomes": "#snowsmc:has_structure/onyx_forge",
+ "step": "surface_structures",
+ "spawn_overrides": {},
+ "terrain_adaptation": "none"
+}

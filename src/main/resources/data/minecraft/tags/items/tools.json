@@ -1,0 +1,20 @@
+{
+ "replace": false,
+ "values": [
+  "snowsmc:copper_sword",
+  "snowsmc:copper_pickaxe",
+  "snowsmc:copper_axe",
+  "snowsmc:copper_shovel",
+  "snowsmc:copper_hoe",
+  "snowsmc:amethyst_sword",
+  "snowsmc:amethyst_pickaxe",
+  "snowsmc:amethyst_axe",
+  "snowsmc:amethyst_shovel",
+  "snowsmc:amethyst_hoe",
+  "snowsmc:emerald_sword",
+  "snowsmc:emerald_pickaxe",
+  "snowsmc:emerald_axe",
+  "snowsmc:emerald_shovel",
+  "snowsmc:emerald_hoe"
+ ]
+}

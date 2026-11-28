@@ -1,0 +1,8 @@
+{
+ "type": "snowsmc:code",
+ "kind": "safari_camp",
+ "biomes": "#snowsmc:has_structure/safari_camp",
+ "step": "surface_structures",
+ "spawn_overrides": {},
+ "terrain_adaptation": "beard_thin"
+}

@@ -1,0 +1,18 @@
+{
+ "replace": false,
+ "values": [
+  "snowsmc:ruby_ore",
+  "snowsmc:sapphire_ore",
+  "snowsmc:topaz_ore",
+  "snowsmc:jade_ore",
+  "snowsmc:opal_ore",
+  "snowsmc:onyx_ore",
+  "snowsmc:citrine_ore",
+  "snowsmc:peridot_ore",
+  "snowsmc:deepslate_ruby_ore",
+  "snowsmc:deepslate_sapphire_ore",
+  "snowsmc:deepslate_topaz_ore",
+  "snowsmc:deepslate_jade_ore",
+  "snowsmc:deepslate_opal_ore"
+ ]
+}

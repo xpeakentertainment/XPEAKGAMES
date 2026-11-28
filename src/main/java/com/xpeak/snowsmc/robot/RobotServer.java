@@ -240,6 +240,19 @@ public final class RobotServer {
                 }
                 return true;
             }
+            case TOXIC -> {
+                if (!hasAmmo(player, arm, 1)) {
+                    if (!prev) noAmmo(player, type);
+                    return false;
+                }
+                if (!toxicGas(player, side, mult)) return false;
+                if (player.tickCount % 5 == 0) {
+                    useAmmo(player, arm, 5);
+                    if (player.tickCount % 20 == 0) RobotHelper.wear(arm, 1);
+                    RobotHelper.setArm(torso, side, arm);
+                }
+                return true;
+            }
             case CATAPULT -> {
                 if (prev || cd > 0) return false;
                 setCooldown(s, left, 8);
@@ -338,6 +351,64 @@ public final class RobotServer {
                     }
                 }
             }
+        }
+        return true;
+    }
+
+    // ------------------------------------------------------------------ gas toxico
+
+    public static final double GAS_RANGE = 5.0D;
+    private static final net.minecraft.core.particles.DustParticleOptions GAS_DUST =
+            new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(0.35F, 0.85F, 0.2F), 1.6F);
+
+    /** Nube de gas verde de 5 bloques: envenena y dana a lo que toca, y deja un rastro toxico en el suelo. */
+    public static boolean toxicGas(ServerPlayer player, HumanoidArm side, float mult) {
+        ServerLevel level = player.serverLevel();
+        Vec3 origin = armOrigin(player, side);
+        if (player.isUnderWater()) {
+            level.sendParticles(ParticleTypes.BUBBLE, origin.x, origin.y, origin.z, 4, 0.1D, 0.1D, 0.1D, 0.05D);
+            return false;
+        }
+        Vec3 eye = player.getEyePosition();
+        Vec3 look = player.getLookAngle();
+        var rnd = player.getRandom();
+        for (int i = 0; i < 5; i++) {
+            Vec3 d = look.add((rnd.nextDouble() - 0.5D) * 0.3D, (rnd.nextDouble() - 0.5D) * 0.3D, (rnd.nextDouble() - 0.5D) * 0.3D).normalize();
+            level.sendParticles(ParticleTypes.SNEEZE, origin.x, origin.y, origin.z, 0, d.x, d.y, d.z, 0.35D + rnd.nextDouble() * 0.1D);
+        }
+        double along = 1.0D + rnd.nextDouble() * (GAS_RANGE - 1.0D);
+        Vec3 puff = origin.add(look.scale(along));
+        level.sendParticles(GAS_DUST, puff.x, puff.y, puff.z, 3, 0.35D, 0.35D, 0.35D, 0.0D);
+        if (player.tickCount % 6 == 0) {
+            level.playSound(null, origin.x, origin.y, origin.z, ModSounds.TOXIC_GAS.get(), SoundSource.PLAYERS, 0.8F, 0.9F + rnd.nextFloat() * 0.2F);
+        }
+        if (player.tickCount % 4 == 0) {
+            AABB box = player.getBoundingBox().expandTowards(look.scale(GAS_RANGE)).inflate(1.5D);
+            for (Entity e : level.getEntities(player, box, e -> e instanceof LivingEntity && e.isAlive())) {
+                Vec3 to = e.position().add(0.0D, e.getBbHeight() * 0.5D, 0.0D).subtract(eye);
+                double dist = to.length();
+                if (dist > GAS_RANGE + e.getBbWidth() * 0.5D) continue;
+                if (dist > 1.5D && to.normalize().dot(look) < 0.8D) continue;
+                if (!player.hasLineOfSight(e)) continue;
+                LivingEntity le = (LivingEntity) e;
+                le.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON, 120, 1), player);
+                int invul = le.invulnerableTime;
+                le.invulnerableTime = 0;
+                if (!le.hurt(player.damageSources().indirectMagic(player, player), 1.5F * mult)) le.invulnerableTime = invul;
+            }
+        }
+        if (player.tickCount % 15 == 0) {
+            BlockHitResult hit = level.clip(new ClipContext(eye, eye.add(look.scale(GAS_RANGE)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
+            Vec3 at = hit.getLocation();
+            net.minecraft.world.entity.AreaEffectCloud cloud = new net.minecraft.world.entity.AreaEffectCloud(level, at.x, at.y - 0.3D, at.z);
+            cloud.setOwner(player);
+            cloud.setRadius(1.6F);
+            cloud.setDuration(60);
+            cloud.setWaitTime(5);
+            cloud.setRadiusPerTick(-1.6F / 60.0F);
+            cloud.setFixedColor(0x5AD832);
+            cloud.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON, 100, 0));
+            level.addFreshEntity(cloud);
         }
         return true;
     }

@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:smelting",
+ "category": "misc",
+ "ingredient": {
+  "item": "snowsmc:peridot_ore"
+ },
+ "result": "snowsmc:peridot",
+ "experience": 1.0,
+ "cookingtime": 200
+}

@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:campfire_cooking",
+ "category": "food",
+ "ingredient": {
+  "item": "snowsmc:raw_venison"
+ },
+ "result": "snowsmc:cooked_venison",
+ "experience": 0.35,
+ "cookingtime": 600
+}
