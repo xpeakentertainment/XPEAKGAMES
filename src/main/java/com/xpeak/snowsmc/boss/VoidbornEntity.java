@@ -45,6 +45,8 @@ public class VoidbornEntity extends SnowBoss {
     /** Ataques que solo tienen sentido pegado al suelo: antes baja (dive). */
     static final Set<String> GROUND = Set.of("grab_throw", "tentacle_sweep", "quake", "fire_ring", "spin", "fangs");
 
+    /** 1024 (tope de Minecraft) / 1600 (vida del jefe): el dano que recibe se reduce en esa proporcion. */
+    public static final float EFFECTIVE_HEALTH_SCALE = 1024.0F / 1600.0F;
     public int intro;
     public int phase = 1;
     public int low;
@@ -140,7 +142,8 @@ public class VoidbornEntity extends SnowBoss {
         float hp = getHealth() / getMaxHealth();
         if (phase == 1 && hp <= 0.66F) {
             phase = 2;
-            spawnCrystals();
+            if (crystals().isEmpty()) spawnCrystals();
+            crystalsCalled = true;
             broadcast(Component.translatable("snowsmc.voidborn.phase2").withStyle(ChatFormatting.DARK_PURPLE),
                     Component.translatable("snowsmc.voidborn.phase2_sub").withStyle(ChatFormatting.LIGHT_PURPLE));
             sl.playSound(null, getX(), getY(), getZ(), SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 20.0F, 0.5F);
@@ -191,6 +194,8 @@ public class VoidbornEntity extends SnowBoss {
     @Override
     public boolean hurt(DamageSource source, float amount) {
         if (intro > 0 && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
+        // Minecraft no deja pasar de 1024 de vida maxima: con este blindaje aguanta lo mismo que 1600
+        if (!source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) amount *= EFFECTIVE_HEALTH_SCALE;
         if (phase >= 2 && !crystals().isEmpty() && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             amount *= 0.35F;
             if (level() instanceof ServerLevel sl)

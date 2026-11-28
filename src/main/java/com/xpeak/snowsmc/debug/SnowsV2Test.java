@@ -738,20 +738,34 @@ public final class SnowsV2Test {
             voidbornKilledAt = t;
             return;
         }
-        // fase 2: cristales del End que curan al jefe
+        // fase 2: cristales del End que curan al jefe (se quitan antes los que pudo llamar en la prueba de ataques)
+        voidborn.crystals().forEach(Entity::discard);
+        if (voidborn.attack != null) voidborn.endAttack();
         voidborn.setHealth(voidborn.getMaxHealth() * 0.6F);
         voidborn.hurt(oe.damageSources().magic(), 1.0F);
-        for (int i = 0; i < 25; i++) voidborn.tick();
+        for (int i = 0; i < 25; i++) {
+            voidborn.tickCount++;
+            voidborn.tick();
+        }
         int crystals = voidborn.crystals().size();
         check("The Voidborn One: en la fase 2 llama a los cristales del End", voidborn.phase >= 2 && crystals == OuterEnd.PILLARS, "fase " + voidborn.phase + ", "
                 + crystals + " cristales");
         float before = voidborn.getHealth();
-        for (int i = 0; i < 25; i++) voidborn.tick();
+        for (int i = 0; i < 25; i++) {
+            voidborn.tickCount++;
+            voidborn.tick();
+        }
         check("The Voidborn One: los cristales lo curan", voidborn.getHealth() > before, before + " -> " + voidborn.getHealth());
         voidborn.crystals().forEach(Entity::discard);
         voidborn.setHealth(voidborn.getMaxHealth() * 0.3F);
         voidborn.hurt(oe.damageSources().magic(), 1.0F);
+        voidborn.tickCount++;
         voidborn.tick();
+        // aguanta como si tuviera 1600 de vida
+        float h0 = voidborn.getHealth();
+        voidborn.hurt(oe.damageSources().magic(), 100.0F);
+        check("The Voidborn One: aguanta como 1600 de vida (el dano se reduce)", h0 - voidborn.getHealth() <= 100.0F * VoidbornEntity.EFFECTIVE_HEALTH_SCALE + 0.01F
+                && h0 - voidborn.getHealth() > 30.0F, String.format("100 de dano -> %.1f", h0 - voidborn.getHealth()));
         check("The Voidborn One: fase final", voidborn.phase == 3, "fase " + voidborn.phase);
         voidborn.hurt(oe.damageSources().fellOutOfWorld(), 100000F);
         check("The Voidborn One: se le puede vencer", voidborn.isDeadOrDying(), "vida " + voidborn.getHealth());

@@ -253,12 +253,12 @@ final class StructureBuilds2 {
             int r = 15 - y;
             b.fill(-r, y, -r, r, y, r, y % 3 == 2 ? sand : salt);
         }
-        b.air(-9, 0, -9, 9, 7, 9);
+        b.air(-9, 0, -9, 9, 5, 9);
         b.fill(-9, -1, -9, 9, -1, 9, s(Blocks.CHISELED_SANDSTONE));
         b.air(-1, 0, -15, 1, 3, -10);
         for (int x = -8; x <= 8; x += 8) {
-            b.fill(x, 0, 8, x, 6, 8, s(Blocks.CUT_SANDSTONE));
-            b.set(x, 7, 8, s(Blocks.LANTERN));
+            b.fill(x, 0, 8, x, 4, 8, s(Blocks.CUT_SANDSTONE));
+            b.set(x, 5, 8, s(Blocks.LANTERN));
         }
         b.fill(-2, 0, 6, 2, 1, 8, s(Blocks.GOLD_BLOCK));
         loot(b, 0, 2, 7, Direction.NORTH, "salt_pyramid");

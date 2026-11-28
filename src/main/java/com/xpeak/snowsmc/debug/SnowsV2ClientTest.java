@@ -55,12 +55,20 @@ final class SnowsV2ClientTest {
     private static volatile String info = "";
     private static volatile Vec3 cam;
     private static volatile Vec3 aim;
+    private static volatile boolean busy;
+    private static volatile float camPitch = 28F;
     private static final List<String> BOSSES = new ArrayList<>();
     private static final String[] BIOMES = {"autumn_forest", "salt_flats", "fungal_grove", "glacier", "volcanic_highlands", "blood_wastes", "ash_plains",
             "spore_jungle"};
     private static final List<String> KINDS = StructureBuilds.KINDS.subList(11, StructureBuilds.KINDS.size());
     private static volatile BlockPos citadel;
     private static int arm;
+
+    /** Mira hacia The Voidborn One (en el cliente) antes de una captura. */
+    private static void aimAtBoss(Minecraft mc) {
+        Entity e = mc.level.getEntity(entityId);
+        if (e != null) look(e.position().add(0, e.getBbHeight() * 0.45D, 0));
+    }
 
     private static void fly(ServerPlayer sp) {
         sp.setGameMode(GameType.CREATIVE);
@@ -82,6 +90,7 @@ final class SnowsV2ClientTest {
     }
 
     static void run(Minecraft mc) {
+        if (step >= 221 && step <= 227 && mc.level != null) aimAtBoss(mc); // la camara sigue al jefe
         switch (step) {
             // ---------------- jefes en fila (5 y 5)
             case 200 -> {
@@ -91,10 +100,12 @@ final class SnowsV2ClientTest {
                 for (BossDef d : ModBosses.DEFS.values()) if (!d.id().equals("voidborn_one")) BOSSES.add(d.id());
                 index = 0;
                 server(sp -> {
-                    ServerLevel l = sp.serverLevel();
+                    ServerLevel l = sp.server.overworld();
+                    if (sp.level() != l) sp.teleportTo(l, stage.getX() + 0.5, stage.getY() + 6, stage.getZ() - 14.5, 0F, 12F);
                     fly(sp);
                     sp.setItemSlot(EquipmentSlot.CHEST, ItemStack.EMPTY);
                     l.setDayTime(6000);
+                    l.setWeatherParameters(6000, 0, false, false);
                     for (int dx = -30; dx <= 30; dx++)
                         for (int dz = -12; dz <= 14; dz++) {
                             l.setBlock(stage.offset(dx, -1, dz), (dx + dz & 1) == 0 ? Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState()
@@ -113,12 +124,12 @@ final class SnowsV2ClientTest {
                     for (int i = 0; i < 5 && from + i < BOSSES.size(); i++) {
                         Entity e = ModBosses.type(BOSSES.get(from + i)).create(l);
                         if (!(e instanceof SnowBoss b)) continue;
-                        b.moveTo(stage.getX() - 20 + i * 10 + 0.5, stage.getY(), stage.getZ() + 4.5, 180F, 0F);
+                        b.moveTo(stage.getX() - 16 + i * 8 + 0.5, stage.getY(), stage.getZ() + 4.5, 180F, 0F);
                         face(b, 180F);
                         b.setNoAi(true);
                         l.addFreshEntity(b);
                     }
-                    sp.connection.teleport(stage.getX() + 0.5, stage.getY() + 7, stage.getZ() - 22.5, 0F, 12F);
+                    sp.connection.teleport(stage.getX() + 0.5, stage.getY() + 5, stage.getZ() - 13.5, 0F, 10F);
                 });
                 next();
             }
@@ -156,7 +167,7 @@ final class SnowsV2ClientTest {
                     b.setTarget(g);
                     b.startAttack(s[1]);
                     entityId = b.getId();
-                    sp.connection.teleport(stage.getX() + 0.5, stage.getY() + 6, stage.getZ() - 17.5, 0F, 14F);
+                    sp.connection.teleport(stage.getX() + 0.5, stage.getY() + 5, stage.getZ() - 11.5, 0F, 14F);
                 });
                 next();
             }
@@ -179,71 +190,97 @@ final class SnowsV2ClientTest {
                 String b = BIOMES[index];
                 boolean nether = index >= 5;
                 flag = false;
+                busy = true;
                 server(sp -> {
-                    ServerLevel l = sp.server.getLevel(nether ? Level.NETHER : Level.OVERWORLD);
-                    ResourceKey<Biome> key = ResourceKey.create(Registries.BIOME, new ResourceLocation(SnowsMod.MODID, b));
-                    var src = l.getChunkSource().getGenerator().getBiomeSource();
-                    var sampler = l.getChunkSource().randomState().sampler();
-                    int qy = QuartPos.fromBlock(nether ? 64 : 80);
-                    BlockPos hit = null;
-                    search:
-                    for (int r = 300; r <= 9000; r += 48)
-                        for (int i = -r; i <= r; i += 48)
-                            for (int[] xz : new int[][]{{i, -r}, {i, r}, {-r, i}, {r, i}})
-                                if (src.getNoiseBiome(QuartPos.fromBlock(xz[0]), qy, QuartPos.fromBlock(xz[1]), sampler).is(key)) {
-                                    // un poco hacia dentro del bioma
-                                    BlockPos c = new BlockPos(xz[0], 64, xz[1]);
-                                    int in = 0;
-                                    for (int k = 0; k < 4; k++) {
-                                        int ox = (k % 2 == 0 ? 1 : -1) * 64, oz = (k < 2 ? 1 : -1) * 64;
-                                        if (src.getNoiseBiome(QuartPos.fromBlock(xz[0] + ox), qy, QuartPos.fromBlock(xz[1] + oz), sampler).is(key)) in++;
+                    try {
+                        ServerLevel l = sp.server.getLevel(nether ? Level.NETHER : Level.OVERWORLD);
+                        ResourceKey<Biome> key = ResourceKey.create(Registries.BIOME, new ResourceLocation(SnowsMod.MODID, b));
+                        var src = l.getChunkSource().getGenerator().getBiomeSource();
+                        var sampler = l.getChunkSource().randomState().sampler();
+                        int qy = QuartPos.fromBlock(nether ? 64 : 80);
+                        BlockPos hit = null;
+                        search:
+                        for (int r = 0; r <= 8000; r += 48)
+                            for (int i = -r; i <= r; i += 48)
+                                for (int[] xz : new int[][]{{i, -r}, {i, r}, {-r, i}, {r, i}})
+                                    if (src.getNoiseBiome(QuartPos.fromBlock(xz[0]), qy, QuartPos.fromBlock(xz[1]), sampler).is(key)) {
+                                        hit = new BlockPos(xz[0], 64, xz[1]);
+                                        break search;
                                     }
-                                    if (in < 3) continue;
-                                    hit = c;
-                                    break search;
-                                }
-                    if (hit == null) {
-                        info = "no encontrado";
-                        return;
-                    }
-                    for (int cx = (hit.getX() >> 4) - 3; cx <= (hit.getX() >> 4) + 3; cx++)
-                        for (int cz = (hit.getZ() >> 4) - 3; cz <= (hit.getZ() >> 4) + 3; cz++) l.getChunk(cx, cz);
-                    int y;
-                    if (nether) {
-                        y = 70;
-                        for (int yy = 100; yy > 34; yy--) {
-                            BlockPos p = new BlockPos(hit.getX(), yy, hit.getZ() - 14);
-                            boolean open = true;
-                            for (int k = 0; k < 6 && open; k++) if (!l.getBlockState(p.above(k)).isAir()) open = false;
-                            if (open && !l.getBlockState(p.below()).isAir()) {
-                                y = yy + 5;
-                                break;
-                            }
+                        if (hit == null) {
+                            info = "no encontrado";
+                            return;
                         }
-                    } else y = l.getHeight(Heightmap.Types.MOTION_BLOCKING, hit.getX(), hit.getZ() - 14) + 14;
-                    BlockPos c = new BlockPos(hit.getX(), y, hit.getZ() - 18);
-                    if (l.getBlockState(c.below()).isAir()) l.setBlock(c.below(), Blocks.BARRIER.defaultBlockState(), 2);
-                    fly(sp);
-                    sp.teleportTo(l, c.getX() + 0.5, c.getY(), c.getZ() + 0.5, 0F, nether ? 18F : 28F);
-                    cam = new Vec3(c.getX() + 0.5, c.getY(), c.getZ() + 0.5);
-                    info = hit.toShortString() + " -> " + l.getBiome(hit).unwrapKey().map(k -> k.location().toString()).orElse("?");
-                    flag = true;
+                        // el punto con mas bioma alrededor (rejilla de 7x7 cada 16 bloques)
+                        BlockPos best = hit;
+                        int bestScore = -1;
+                        for (int gx = -3; gx <= 3; gx++)
+                            for (int gz = -3; gz <= 3; gz++) {
+                                int x0 = hit.getX() + gx * 16, z0 = hit.getZ() + gz * 16, score = 0;
+                                for (int k = -2; k <= 2; k++)
+                                    for (int m = -2; m <= 2; m++)
+                                        if (src.getNoiseBiome(QuartPos.fromBlock(x0 + k * 12), qy, QuartPos.fromBlock(z0 + m * 12), sampler).is(key)) score++;
+                                if (score > bestScore) {
+                                    bestScore = score;
+                                    best = new BlockPos(x0, 64, z0);
+                                }
+                            }
+                        hit = best;
+                        for (int cx = (hit.getX() >> 4) - 3; cx <= (hit.getX() >> 4) + 3; cx++)
+                            for (int cz = (hit.getZ() >> 4) - 3; cz <= (hit.getZ() >> 4) + 3; cz++) l.getChunk(cx, cz);
+                        BlockPos c;
+                        float pitch;
+                        if (nether) {
+                            // un suelo con hueco encima: la camara 5 bloques por encima y 7 hacia atras, mirando al suelo
+                            BlockPos pick = null;
+                            outer:
+                            for (int d = 0; d <= 24; d += 3)
+                                for (int ox = -d; ox <= d; ox += 3)
+                                    for (int yy = 100; yy > 34; yy--) {
+                                        BlockPos f = new BlockPos(hit.getX() + ox, yy, hit.getZ() + d);
+                                        if (l.getBlockState(f.below()).isAir() || !l.getFluidState(f.below()).isEmpty()) continue;
+                                        boolean open = true;
+                                        for (int k = 0; k < 9 && open; k++) {
+                                            if (!l.getBlockState(f.above(k)).isAir()) open = false;
+                                            if (!l.getBlockState(f.offset(0, k, -7)).isAir()) open = false;
+                                        }
+                                        if (open) {
+                                            pick = f;
+                                            break outer;
+                                        }
+                                    }
+                            if (pick == null) pick = new BlockPos(hit.getX(), 70, hit.getZ());
+                            c = pick.offset(0, 5, -7);
+                            pitch = 30F;
+                        } else {
+                            c = new BlockPos(hit.getX(), l.getHeight(Heightmap.Types.MOTION_BLOCKING, hit.getX(), hit.getZ() - 14) + 14, hit.getZ() - 18);
+                            pitch = 28F;
+                        }
+                        if (l.getBlockState(c.below()).isAir()) l.setBlock(c.below(), Blocks.BARRIER.defaultBlockState(), 2);
+                        fly(sp);
+                        sp.teleportTo(l, c.getX() + 0.5, c.getY(), c.getZ() + 0.5, 0F, pitch);
+                        cam = new Vec3(c.getX() + 0.5, c.getY(), c.getZ() + 0.5);
+                        camPitch = pitch;
+                        info = hit.toShortString() + " -> " + l.getBiome(hit).unwrapKey().map(k -> k.location().toString()).orElse("?");
+                        flag = true;
+                    } finally {
+                        busy = false;
+                    }
                 });
                 next();
             }
             case 207 -> {
-                if (!after(40)) return;
-                boolean nether = index >= 5;
+                if (busy || !after(40)) return;
                 server(sp -> {
                     fly(sp);
-                    if (cam != null) sp.connection.teleport(cam.x, cam.y, cam.z, 0F, nether ? 18F : 28F);
+                    if (cam != null) sp.connection.teleport(cam.x, cam.y, cam.z, 0F, camPitch);
                 });
                 next();
             }
             case 208 -> {
                 if (!after(150)) return;
                 String b = BIOMES[index];
-                String seen = mc.level.getBiome(mc.player.blockPosition().offset(0, 0, 18)).unwrapKey().map(k -> k.location().toString()).orElse("?");
+                String seen = mc.level.getBiome(mc.player.blockPosition().offset(0, 0, index >= 5 ? 7 : 18)).unwrapKey().map(k -> k.location().toString()).orElse("?");
                 check("bioma " + b + ": se puede visitar", flag && seen.equals(SnowsMod.MODID + ":" + b), info + " / cliente ve " + seen);
                 shot("52_bioma_" + b);
                 index++;
@@ -265,7 +302,7 @@ final class SnowsV2ClientTest {
                     fly(sp);
                     clearBosses(l);
                     StructureBuilds.Info inf = StructureBuilds.info(kind);
-                    int x = base.getX() - 400 - i * 100, z = base.getZ() + 200, y = base.getY() + 50;
+                    int x = base.getX() - 400 - i * 100, z = base.getZ() + 200, y = Math.max(base.getY() + 110, 190);
                     BlockPos o = new BlockPos(x, y, z);
                     int r = inf.radius() + 7;
                     BlockState top = switch (kind) {
@@ -432,6 +469,7 @@ final class SnowsV2ClientTest {
             case 221 -> {
                 if (!after(30)) return;
                 check("The Voidborn One aparece en la isla", flag, "");
+                aimAtBoss(mc);
                 shot("58_voidborn");
                 arm = 0;
                 next();
@@ -455,6 +493,7 @@ final class SnowsV2ClientTest {
             case 223 -> {
                 if (!after(arm == 3 ? 50 : 24)) return;
                 String[] names = {"lluvia_del_vacio", "barrido_de_rayos", "agujero_negro", "nova_del_vacio"};
+                aimAtBoss(mc);
                 shot("59_voidborn_ataque_" + names[arm]);
                 arm++;
                 step = 222;
@@ -476,6 +515,7 @@ final class SnowsV2ClientTest {
                 int crystals = 0;
                 for (Entity e : mc.level.entitiesForRendering()) if (e instanceof net.minecraft.world.entity.boss.enderdragon.EndCrystal) crystals++;
                 check("The Voidborn One: fase 2 con cristales", crystals >= 6, crystals + " cristales");
+                aimAtBoss(mc);
                 shot("60_voidborn_fase2_cristales");
                 server(sp -> {
                     if (sp.serverLevel().getEntity(entityId) instanceof VoidbornEntity v) {
@@ -487,6 +527,7 @@ final class SnowsV2ClientTest {
             }
             case 226 -> {
                 if (!after(40)) return;
+                aimAtBoss(mc);
                 shot("61_voidborn_fase_final");
                 server(sp -> {
                     if (sp.serverLevel().getEntity(entityId) instanceof VoidbornEntity v) {
@@ -499,6 +540,7 @@ final class SnowsV2ClientTest {
             }
             case 227 -> {
                 if (!after(60)) return;
+                aimAtBoss(mc);
                 shot("62_voidborn_muere");
                 next();
             }
