@@ -61,7 +61,9 @@ final class SnowsClientTest {
     private static volatile String info = "";
     private static Vec3 rideStart;
     private static int structure;
-    private static final String[] SHOW = {"swamp_village", "monkey_temple", "void_temple", "crystal_observatory", "safari_camp", "onyx_forge"};
+    private static final String[] SHOW = {"swamp_village", "monkey_temple", "safari_camp", "crow_tower", "onyx_forge", "ash_altar", "void_temple",
+            "obsidian_needle"};
+    private static volatile Vec3 endTarget;
     private static final String[] END_SHOW = {"star_ruins", "crystal_observatory"};
     private static int endShot;
 
@@ -75,7 +77,7 @@ final class SnowsClientTest {
             for (Entity e : l.getAllEntities()) if (e instanceof Mob m && ModAnimals.SPECS.containsKey(id(m))) m.discard();
             for (int i = 0; i < ids.size(); i++) {
                 int row = i / 6, col = i % 6;
-                double x = zoo.getX() - 12.5 + col * 5, z = zoo.getZ() - 8 + row * 5.5;
+                double x = zoo.getX() - 9.5 + col * 4, z = zoo.getZ() - 3.5 + row * 4.5;
                 Entity e = ModAnimals.type(ids.get(i)).create(l);
                 if (!(e instanceof Mob m)) continue;
                 m.moveTo(x, zoo.getY(), z, 0F, 0F);
@@ -102,8 +104,8 @@ final class SnowsClientTest {
                 zoo = base.offset(0, 30, -40);
                 // tallest at the back
                 List<AnimalSpec> specs = new ArrayList<>(ModAnimals.SPECS.values());
-                for (int i = 0; i < specs.size(); i += 18) {
-                    List<AnimalSpec> part = new ArrayList<>(specs.subList(i, Math.min(specs.size(), i + 18)));
+                for (int i = 0; i < specs.size(); i += 12) {
+                    List<AnimalSpec> part = new ArrayList<>(specs.subList(i, Math.min(specs.size(), i + 12)));
                     part.sort(Comparator.comparingDouble(s -> -s.height() * s.modelScale()));
                     List<String> ids = new ArrayList<>();
                     for (AnimalSpec s : part) ids.add(s.id());
@@ -138,7 +140,7 @@ final class SnowsClientTest {
                     return;
                 }
                 spawnBatch(BATCHES.get(batch));
-                tp(new Vec3(zoo.getX() + 0.5, zoo.getY() + 5, zoo.getZ() + 15), 180F, 18F);
+                tp(new Vec3(zoo.getX() + 0.5, zoo.getY() + 2.5, zoo.getZ() + 10.5), 180F, 8F);
                 next();
             }
             case 102 -> {
@@ -176,7 +178,7 @@ final class SnowsClientTest {
                 check("inventario: equipo y gemas nuevos", mc.player.getInventory().countItem(SnowContent.GEMS.get(Gem.RUBY).get()) == 1
                         && mc.player.getInventory().countItem(SnowContent.GEAR.get("emerald").get("sword").get()) == 1, "");
                 shot("41_inventario_equipo");
-                mc.setScreen(null);
+                mc.player.closeContainer();
                 server(sp -> {
                     sp.getInventory().clearContent();
                     int slot = 0;
@@ -198,7 +200,7 @@ final class SnowsClientTest {
             case 107 -> {
                 if (!after(10)) return;
                 shot("42_inventario_amuletos_comida_bloques");
-                mc.setScreen(null);
+                mc.player.closeContainer();
                 next();
             }
             // ---------------- armaduras puestas (tercera persona)
@@ -262,7 +264,7 @@ final class SnowsClientTest {
                 int offers = open ? ((MerchantScreen) mc.screen).getMenu().getOffers().size() : 0;
                 check("mineralogo: se abre su ventana de tratos", open && offers >= 2, "tratos=" + offers);
                 shot("44_tratos_mineralogo");
-                mc.setScreen(null);
+                mc.player.closeContainer();
                 server(sp -> {
                     ServerLevel l = sp.serverLevel();
                     Entity v = l.getEntity(entityId);
@@ -375,15 +377,26 @@ final class SnowsClientTest {
                 int i = structure;
                 server(sp -> {
                     ServerLevel l = sp.serverLevel();
-                    int x = base.getX() + 120 + i * 70, z = base.getZ() + 60;
-                    l.getChunk(x >> 4, z >> 4);
-                    int y = l.getHeight(Heightmap.Types.WORLD_SURFACE, x, z);
+                    StructureBuilds.Info inf = StructureBuilds.info(kind);
+                    int x = base.getX() + 160 + i * 90, z = base.getZ() + 160, y = base.getY() + 45;
                     BlockPos o = new BlockPos(x, y, z);
-                    int r = StructureBuilds.info(kind).radius();
+                    int r = inf.radius() + 7;
+                    boolean end = kind.contains("void") || kind.contains("obsidian") || kind.contains("star") || kind.contains("crystal");
+                    boolean nether = kind.equals("onyx_forge") || kind.equals("ash_altar");
+                    var top = end ? Blocks.END_STONE.defaultBlockState() : nether ? Blocks.NETHERRACK.defaultBlockState() : Blocks.GRASS_BLOCK.defaultBlockState();
+                    var under = end ? Blocks.END_STONE.defaultBlockState() : nether ? Blocks.NETHERRACK.defaultBlockState() : Blocks.DIRT.defaultBlockState();
+                    RandomSource rnd = RandomSource.create(5L + i);
                     for (int cx = (x - r) >> 4; cx <= (x + r) >> 4; cx++) for (int cz = (z - r) >> 4; cz <= (z + r) >> 4; cz++) l.getChunk(cx, cz);
+                    for (int dx = -r; dx <= r; dx++)
+                        for (int dz = -r; dz <= r; dz++) {
+                            for (int dy = -5; dy <= -2; dy++) l.setBlock(o.offset(dx, dy, dz), under, 2);
+                            boolean pond = kind.equals("swamp_village") && (Math.abs(dx) > 5 || Math.abs(dz) > 5) && rnd.nextInt(3) > 0;
+                            l.setBlock(o.offset(dx, -1, dz), pond ? Blocks.WATER.defaultBlockState() : top, 2);
+                            for (int dy = 0; dy <= inf.up() + 3; dy++) l.setBlock(o.offset(dx, dy, dz), Blocks.AIR.defaultBlockState(), 2);
+                        }
                     StructureBuilds.build(kind, new Builder(l, StructureBuilds.box(kind, o), o, 0, RandomSource.create(99L + i)));
-                    double back = r + 10;
-                    sp.connection.teleport(x + 0.5, y + back * 0.6, z - back, 0F, 28F);
+                    double back = inf.radius() + 9 + inf.up() * 0.45;
+                    sp.connection.teleport(x + 0.5, y + back * 0.55 + 2, z - back, 0F, 27F);
                     info = o.toShortString();
                 });
                 next();
@@ -422,23 +435,34 @@ final class SnowsClientTest {
                     sp.getAbilities().flying = true;
                     sp.onUpdateAbilities();
                     sp.teleportTo(end, c.getX() + 0.5, y + 12, c.getZ() - 22.5, 0F, 25F);
+                    endTarget = new Vec3(c.getX() + 0.5, y + 12, c.getZ() - 22.5);
                     info = c.toShortString() + " bioma " + end.getBiome(c).unwrapKey().map(k -> k.location().toString()).orElse("?");
                     flag = true;
                 });
                 next();
             }
             case 123 -> {
-                if (!after(200)) return;
+                if (!after(30)) return;
+                server(sp -> {
+                    sp.setGameMode(GameType.CREATIVE);
+                    sp.getAbilities().flying = true;
+                    sp.onUpdateAbilities();
+                    if (endTarget != null) sp.connection.teleport(endTarget.x, endTarget.y, endTarget.z, 0F, 25F);
+                });
+                next();
+            }
+            case 124 -> {
+                if (!after(170)) return;
                 String kind = END_SHOW[endShot];
                 boolean inEnd = mc.level.dimension() == Level.END;
                 String biome = mc.level.getBiome(mc.player.blockPosition().offset(0, 0, 22)).unwrapKey().map(k -> k.location().toString()).orElse("?");
                 check("End: " + kind + " en su bioma nuevo", flag && inEnd && biome.startsWith("snowsmc:"), info + " / cliente ve " + biome);
                 shot("48_end_" + kind);
                 endShot++;
-                step = endShot < END_SHOW.length ? 122 : 124;
+                step = endShot < END_SHOW.length ? 122 : 125;
                 waitStart = t;
             }
-            case 124 -> {
+            case 125 -> {
                 if (!after(20)) return;
                 finish(mc);
             }

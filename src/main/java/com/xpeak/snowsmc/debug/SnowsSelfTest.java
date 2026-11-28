@@ -245,6 +245,15 @@ public final class SnowsSelfTest {
             i++;
         }
         check("snow: aparecen todos los animales", zoo.size() == ModAnimals.SPECS.size(), zoo.size() + "/" + ModAnimals.SPECS.size());
+        int sx = ZX - 8, sz = ZZ - 8, sy = groundY(sx, sz);
+        ow.setBlock(new BlockPos(sx, sy - 1, sz), Blocks.GRASS_BLOCK.defaultBlockState(), 2);
+        for (int dy = 0; dy < 3; dy++) ow.setBlock(new BlockPos(sx, sy + dy, sz), Blocks.AIR.defaultBlockState(), 2);
+        boolean canMonkey = net.minecraft.world.entity.SpawnPlacements.checkSpawnRules(ModAnimals.type("monkey"), ow,
+                net.minecraft.world.entity.MobSpawnType.NATURAL, new BlockPos(sx, sy, sz), ow.getRandom());
+        ow.setBlock(new BlockPos(sx, sy - 1, sz), Blocks.GLASS.defaultBlockState(), 2);
+        boolean onGlass = net.minecraft.world.entity.SpawnPlacements.checkSpawnRules(ModAnimals.type("monkey"), ow,
+                net.minecraft.world.entity.MobSpawnType.NATURAL, new BlockPos(sx, sy, sz), ow.getRandom());
+        check("snow: reglas de aparicion natural (mono sobre hierba con luz)", canMonkey, "luz=" + ow.getRawBrightness(new BlockPos(sx, sy, sz), 0));
     }
 
     private static void zooResult() {
@@ -533,6 +542,17 @@ public final class SnowsSelfTest {
         gas.tickCount = 5030;
         RobotServer.tick(gas);
         int ammo = RobotHelper.getAmmo(RobotHelper.getArm(RobotHelper.getTorso(gas), HumanoidArm.LEFT));
+        if (!near.hasEffect(MobEffects.POISON)) {
+            var look = gas.getLookAngle();
+            var box = gas.getBoundingBox().expandTowards(look.scale(RobotServer.GAS_RANGE)).inflate(1.5D);
+            var found = ow.getEntities(gas, box, e -> e instanceof LivingEntity);
+            SelfTest.note(String.format("gas debug: jugador %s nivel %s mira %s; cerdo %s nivel %s vivo=%s; en la caja: %s; vista=%s",
+                    gas.position(), gas.level().dimension().location(), look, near.position(), near.level().dimension().location(), near.isAlive(),
+                    found, gas.hasLineOfSight(near)));
+            gas.tickCount = 6000;
+            boolean r = RobotServer.toxicGas(gas, HumanoidArm.LEFT, 1.0F);
+            SelfTest.note("gas debug: llamada directa=" + r + " veneno=" + near.hasEffect(MobEffects.POISON) + " vida=" + near.getHealth());
+        }
         check("gas toxico: envenena lo que tiene delante", near.hasEffect(MobEffects.POISON) && near.getHealth() < hpNear,
                 String.format("vida %.1f -> %.1f, veneno=%s", hpNear, near.getHealth(), near.hasEffect(MobEffects.POISON)));
         check("gas toxico: no llega a 10 bloques", !far.hasEffect(MobEffects.POISON) && far.getHealth() >= hpFar, "");

@@ -175,6 +175,12 @@ public class SnowAnimal extends TamableAnimal implements SnowCreature {
         return super.mobInteract(player, hand);
     }
 
+    /** Dueno por UUID (asi tambien funciona con jugadores que el mundo aun no tiene en su lista). */
+    @Override
+    public boolean isOwnedBy(LivingEntity entity) {
+        return entity != null && entity.getUUID().equals(this.getOwnerUUID());
+    }
+
     @Override
     public boolean sittingPose() {
         return this.isInSittingPose();
