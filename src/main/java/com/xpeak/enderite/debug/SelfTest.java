@@ -70,7 +70,7 @@ public final class SelfTest {
     private static int wallBlocksBefore;
     private static FakePlayer digTarget;
 
-    private static void check(String name, boolean ok, String detail) {
+    static void check(String name, boolean ok, String detail) {
         if (ok) passed++;
         else failed++;
         String line = (ok ? "PASS " : "FAIL ") + name + (detail.isEmpty() ? "" : " -> " + detail);
@@ -78,7 +78,7 @@ public final class SelfTest {
         EnderiteMod.LOGGER.info("[SELFTEST] {}", line);
     }
 
-    private static void note(String s) {
+    static void note(String s) {
         LOG.add("INFO " + s);
         EnderiteMod.LOGGER.info("[SELFTEST] {}", s);
     }
@@ -113,6 +113,7 @@ public final class SelfTest {
             if (tick == 90) startRocketCheck();
             if (tick == 90 + 60) endRocketCheck();
             if (portableTicks > 0) tickPortable();
+            ArmsSelfTest.onTick(server, tick);
             if (tick == 80 + 1000) endDigCheck();
             if (tick == 80 + 1020 && portableTicks <= 0) finish();
             if (tick > 80 + 1020 && portableTicks <= 0 && tick < 80 + 1200) finish();

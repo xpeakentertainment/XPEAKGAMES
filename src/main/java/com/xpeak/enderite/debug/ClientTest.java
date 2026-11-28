@@ -59,18 +59,18 @@ public final class ClientTest {
 
     private static final List<String> LOG = new ArrayList<>();
     private static int passed, failed;
-    private static int t = -1;
+    static int t = -1;
     private static int idleTicks;
-    private static int waitStart;
-    private static int step;
-    private static BlockPos base;
+    static int waitStart;
+    static int step;
+    static BlockPos base;
     private static BlockPos bed;
     private static double quickY, hangY;
     private static volatile int serverPhase = -99;
     private static int chaseStart = -1;
     private static volatile boolean chaseDone;
 
-    private static void check(String name, boolean ok, String detail) {
+    static void check(String name, boolean ok, String detail) {
         if (ok) passed++;
         else failed++;
         String line = (ok ? "PASS " : "FAIL ") + name + (detail.isEmpty() ? "" : " -> " + detail);
@@ -78,12 +78,12 @@ public final class ClientTest {
         EnderiteMod.LOGGER.info("[CLIENTTEST] {}", line);
     }
 
-    private static void note(String s) {
+    static void note(String s) {
         LOG.add("INFO " + s);
         EnderiteMod.LOGGER.info("[CLIENTTEST] {}", s);
     }
 
-    private static void server(Consumer<ServerPlayer> action) {
+    static void server(Consumer<ServerPlayer> action) {
         Minecraft mc = Minecraft.getInstance();
         IntegratedServer srv = mc.getSingleplayerServer();
         if (srv == null || mc.player == null) return;
@@ -100,13 +100,13 @@ public final class ClientTest {
         });
     }
 
-    private static void shot(String name) {
+    static void shot(String name) {
         Minecraft mc = Minecraft.getInstance();
         Screenshot.grab(mc.gameDirectory, name + ".png", mc.getMainRenderTarget(), c -> {});
         note("captura " + name);
     }
 
-    private static void look(Vec3 target) {
+    static void look(Vec3 target) {
         Minecraft mc = Minecraft.getInstance();
         Player p = mc.player;
         Vec3 d = target.subtract(p.getEyePosition());
@@ -161,7 +161,7 @@ public final class ClientTest {
         }
     }
 
-    private static boolean after(int ticks) {
+    static boolean after(int ticks) {
         if (t - waitStart >= ticks) {
             waitStart = t;
             return true;
@@ -169,7 +169,7 @@ public final class ClientTest {
         return false;
     }
 
-    private static void next() {
+    static void next() {
         step++;
         waitStart = t;
     }
@@ -784,16 +784,14 @@ public final class ClientTest {
                         String.format("vehiculo=%s y %.2f -> %.2f", mc.player.getVehicle(), hangY, mc.player.getY()));
                 next();
             }
-            case 50 -> {
-                if (!after(30)) return;
-                finish(mc);
-            }
             default -> {
+                // 50..: brazos nuevos (arpon, exobrazo, lanzallamas, catapulta, portales, ilusiones) y la mesa
+                if (step >= 50 && step < 1000) ArmsClientTest.run(mc);
             }
         }
     }
 
-    private static void finish(Minecraft mc) {
+    static void finish(Minecraft mc) {
         if (step >= 1000) return;
         step = 1000;
         LOG.add(0, "RESUMEN: " + passed + " OK, " + failed + " FALLOS");
