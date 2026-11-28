@@ -109,15 +109,20 @@ public final class SelfTest {
             if (tick == 86) robotCheck();
             if (tick == 88) startMagnetCheck();
             if (tick == 98) spawnMagnetItems();
-            if (tick == 98 + 140) endMagnetCheck();
+            // el objeto tiene que haber estado activo 130 ticks (si el servidor va cargado, sus chunks tardan en activarse)
+            if (itemFree != null && !magnetChecked && (itemFree.tickCount >= 130 || tick >= 98 + 700)) {
+                magnetChecked = true;
+                endMagnetCheck();
+            }
             if (tick == 90) startRocketCheck();
             if (tick == 90 + 60) endRocketCheck();
             if (portableTicks > 0) tickPortable();
             ArmsSelfTest.onTick(server, tick);
             SnowsSelfTest.onTick(server, tick);
             if (tick == 80 + 1000) endDigCheck();
-            if (tick == 80 + 1020 && portableTicks <= 0) finish();
-            if (tick > 80 + 1020 && portableTicks <= 0 && tick < 80 + 1200) finish();
+            if (tick == 80 + 1020 && portableTicks <= 0 && magnetChecked) finish();
+            if (tick > 80 + 1020 && portableTicks <= 0 && magnetChecked && tick < 80 + 1200) finish();
+            if (tick == 80 + 1400) finish();
         } catch (Throwable t) {
             check("excepcion en tick " + tick, false, t.toString());
             SnowsMod.LOGGER.error("[SELFTEST] error", t);
@@ -556,11 +561,13 @@ public final class SelfTest {
     private static FakePlayer magnetHolder;
     private static ItemStack magnetStack;
 
+    private static boolean magnetChecked;
+
     private static void startMagnetCheck() {
         ServerLevel ow = server.overworld();
         int bx = 700, bz = 700;
         int maxY = ow.getMinBuildHeight();
-        for (int cx = (bx - 32) >> 4; cx <= (bx + 32) >> 4; cx++) for (int cz = (bz - 32) >> 4; cz <= (bz + 32) >> 4; cz++) {
+        for (int cx = (bx - 48) >> 4; cx <= (bx + 48) >> 4; cx++) for (int cz = (bz - 48) >> 4; cz <= (bz + 48) >> 4; cz++) {
             ow.setChunkForced(cx, cz, true);
             ow.getChunk(cx, cz); // cargarlo ya: sin esto getHeight devuelve el fondo del mundo
         }

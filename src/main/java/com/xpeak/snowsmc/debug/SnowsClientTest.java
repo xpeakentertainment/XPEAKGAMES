@@ -396,7 +396,9 @@ final class SnowsClientTest {
                         }
                     StructureBuilds.build(kind, new Builder(l, StructureBuilds.box(kind, o), o, 0, RandomSource.create(99L + i)));
                     double back = inf.radius() + 9 + inf.up() * 0.45;
-                    sp.connection.teleport(x + 0.5, y + back * 0.55 + 2, z - back, 0F, 27F);
+                    BlockPos cam = BlockPos.containing(x + 0.5, y + back * 0.55 + 2, z - back);
+                    l.setBlock(cam.below(), Blocks.BARRIER.defaultBlockState(), 2);
+                    sp.connection.teleport(cam.getX() + 0.5, cam.getY(), cam.getZ() + 0.5, 0F, 27F);
                     info = o.toShortString();
                 });
                 next();
@@ -434,8 +436,10 @@ final class SnowsClientTest {
                     sp.setGameMode(GameType.CREATIVE);
                     sp.getAbilities().flying = true;
                     sp.onUpdateAbilities();
-                    sp.teleportTo(end, c.getX() + 0.5, y + 12, c.getZ() - 22.5, 0F, 25F);
-                    endTarget = new Vec3(c.getX() + 0.5, y + 12, c.getZ() - 22.5);
+                    BlockPos cam = new BlockPos(c.getX(), y + 12, c.getZ() - 23);
+                    end.setBlock(cam.below(), Blocks.BARRIER.defaultBlockState(), 2);
+                    sp.teleportTo(end, cam.getX() + 0.5, cam.getY(), cam.getZ() + 0.5, 0F, 25F);
+                    endTarget = new Vec3(cam.getX() + 0.5, cam.getY(), cam.getZ() + 0.5);
                     info = c.toShortString() + " bioma " + end.getBiome(c).unwrapKey().map(k -> k.location().toString()).orElse("?");
                     flag = true;
                 });
