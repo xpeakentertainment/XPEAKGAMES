@@ -130,8 +130,13 @@ final class ArmsClientTest {
                 next();
             }
             case 56 -> {
-                if (!after(12)) return;
+                if (!after(25)) return;
                 shot("28_exobrazo");
+                server(sp -> {
+                    Husk h = serverHusk(sp.serverLevel());
+                    float hp = h == null || !h.isAlive() ? 0.0F : h.getHealth();
+                    check("exobrazo (clic izquierdo de verdad): rayo continuo que dana", hp <= huskHp - 5.0F, String.format("vida %.1f -> %.1f", huskHp, hp));
+                });
                 mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
                 mc.player.setYRot(-62.0F); // de lado, para que el rayo no quede tapado por el propio jugador
                 mc.player.setXRot(12.0F);
@@ -143,9 +148,6 @@ final class ArmsClientTest {
                 mc.options.setCameraType(CameraType.FIRST_PERSON);
                 mc.options.keyAttack.setDown(false);
                 server(sp -> {
-                    Husk h = serverHusk(sp.serverLevel());
-                    float hp = h == null || !h.isAlive() ? 0.0F : h.getHealth();
-                    check("exobrazo (clic izquierdo de verdad): rayo continuo que dana", hp <= huskHp - 5.0F, String.format("vida %.1f -> %.1f", huskHp, hp));
                     int energy = RobotHelper.getAmmo(RobotHelper.getArm(RobotHelper.getTorso(sp), HumanoidArm.LEFT));
                     check("exobrazo: gasta energia", energy < 600, "energia=" + energy);
                 });
@@ -259,18 +261,23 @@ final class ArmsClientTest {
                 next();
             }
             case 70 -> {
-                if (!after(14)) return;
+                // primero se gira y despues dispara (como haria una persona)
+                if (!after(4)) return;
                 mc.player.setYRot(-90.0F);
                 mc.player.setXRot(0.0F);
-                mc.options.keyAttack.setDown(true);
                 next();
             }
             case 71 -> {
+                if (!after(10)) return;
+                mc.options.keyAttack.setDown(true);
+                next();
+            }
+            case 72 -> {
                 if (!after(2)) return;
                 mc.options.keyAttack.setDown(false);
                 next();
             }
-            case 72 -> {
+            case 73 -> {
                 if (!after(12)) return;
                 server(sp -> {
                     var reg = PortalRegistry.get(sp.server);
@@ -281,14 +288,14 @@ final class ArmsClientTest {
                 mc.player.setXRot(10.0F);
                 next();
             }
-            case 73 -> {
+            case 74 -> {
                 if (!after(10)) return;
                 shot("33_portales");
                 startX = mc.player.getX();
                 mc.options.keyUp.setDown(true);
                 next();
             }
-            case 74 -> {
+            case 75 -> {
                 // camina hacia el portal de la pared norte: tiene que salir por el de la pared este
                 if (mc.player.getX() > a.getX() + 7.0D || t - waitStart > 80) {
                     mc.options.keyUp.setDown(false);
@@ -297,7 +304,7 @@ final class ArmsClientTest {
                     next();
                 }
             }
-            case 75 -> {
+            case 76 -> {
                 if (!after(8)) return;
                 shot("34_portal_cruzado");
                 // ---------------- distorsionador de ilusiones
@@ -306,20 +313,18 @@ final class ArmsClientTest {
                 mc.options.keyShift.setDown(true);
                 next();
             }
-            case 76 -> {
+            case 77 -> {
                 if (!after(20)) return;
-                mc.player.setYRot(-90.0F);
-                mc.player.setXRot(0.0F);
                 mc.options.keyUse.setDown(true);
                 next();
             }
-            case 77 -> {
+            case 78 -> {
                 if (!after(2)) return;
                 mc.options.keyUse.setDown(false);
                 mc.options.keyShift.setDown(false);
                 next();
             }
-            case 78 -> {
+            case 79 -> {
                 if (!after(12)) return;
                 boolean open = mc.screen instanceof IllusionScreen;
                 check("ilusiones (Mayus + clic de verdad): se abre el menu de bloques", open,
@@ -334,23 +339,16 @@ final class ArmsClientTest {
                 }
                 next();
             }
-            case 79 -> {
+            case 80 -> {
                 if (!after(10)) return;
                 check("ilusiones: el menu se cierra al pulsar Generar", mc.screen == null, "");
                 int px = net.minecraft.util.Mth.floor(mc.player.getX());
                 illusionAt = new BlockPos(px + 2, a.getY(), net.minecraft.util.Mth.floor(mc.player.getZ()));
                 look(new Vec3(illusionAt.getX() + 0.5D, a.getY(), illusionAt.getZ() + 0.5D));
-                mc.options.keyUse.setDown(true);
-                next();
-            }
-            case 80 -> {
-                if (!after(2)) return;
-                mc.options.keyUse.setDown(false);
                 next();
             }
             case 81 -> {
-                if (!after(10)) return;
-                look(new Vec3(illusionAt.getX() + 0.5D, a.getY() + 1.0D, illusionAt.getZ() + 0.5D));
+                if (!after(4)) return;
                 mc.options.keyUse.setDown(true);
                 next();
             }
@@ -360,6 +358,21 @@ final class ArmsClientTest {
                 next();
             }
             case 83 -> {
+                if (!after(10)) return;
+                look(new Vec3(illusionAt.getX() + 0.5D, a.getY() + 1.0D, illusionAt.getZ() + 0.5D));
+                next();
+            }
+            case 84 -> {
+                if (!after(4)) return;
+                mc.options.keyUse.setDown(true);
+                next();
+            }
+            case 85 -> {
+                if (!after(2)) return;
+                mc.options.keyUse.setDown(false);
+                next();
+            }
+            case 86 -> {
                 if (!after(12)) return;
                 BlockPos lo = illusionAt, hi = illusionAt.above();
                 server(sp -> {
@@ -373,14 +386,14 @@ final class ArmsClientTest {
                 mc.player.setXRot(10.0F);
                 next();
             }
-            case 84 -> {
+            case 87 -> {
                 if (!after(8)) return;
                 shot("36_ilusion");
                 startX = mc.player.getX();
                 mc.options.keyUp.setDown(true);
                 next();
             }
-            case 85 -> {
+            case 88 -> {
                 if (!after(30)) return;
                 mc.options.keyUp.setDown(false);
                 check("ilusiones: el bloque ilusorio se atraviesa (no-clip)", mc.player.getX() > illusionAt.getX() + 1.2D,
@@ -392,32 +405,32 @@ final class ArmsClientTest {
                 });
                 next();
             }
-            case 86 -> {
+            case 89 -> {
                 if (!after(25)) return;
                 BlockPos table = base.offset(2, 0, -6);
                 mc.gameMode.useItemOn(mc.player, InteractionHand.MAIN_HAND,
                         new BlockHitResult(Vec3.atCenterOf(table).add(0, 0.5, 0), Direction.UP, table, false));
                 next();
             }
-            case 87 -> {
+            case 90 -> {
                 if (!after(20)) return;
                 if (mc.screen instanceof EngineeringTableScreen es) es.setPage(1);
                 next();
             }
-            case 88 -> {
+            case 91 -> {
                 if (!after(5)) return;
                 check("mesa: pagina de los brazos nuevos", mc.screen instanceof EngineeringTableScreen es && es.getPage() == 1, "");
                 shot("37_mesa_brazos");
                 if (mc.screen instanceof EngineeringTableScreen es) es.setPage(2);
                 next();
             }
-            case 89 -> {
+            case 92 -> {
                 if (!after(5)) return;
                 shot("38_mesa_municion");
                 mc.setScreen(null);
                 next();
             }
-            case 90 -> {
+            case 93 -> {
                 if (!after(20)) return;
                 finish(mc);
             }
