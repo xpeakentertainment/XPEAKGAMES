@@ -187,7 +187,7 @@ public final class SnowTrades {
             Gem[] over = {Gem.RUBY, Gem.SAPPHIRE, Gem.TOPAZ, Gem.JADE, Gem.OPAL};
             return new MerchantOffer(new ItemStack(Items.EMERALD, 5), new ItemStack(SnowContent.GEMS.get(over[r.nextInt(over.length)]).get()), 4, 1, 0.05F);
         });
-        event.getRareTrades().add(sell(8, () -> SnowContent.STAR_SAPLING.get(), 1, 4, 1));
+        event.getRareTrades().add(sell(8, () -> SnowContent.STAR_SAPLING.get().asItem(), 1, 4, 1));
     }
 
     private SnowTrades() {}

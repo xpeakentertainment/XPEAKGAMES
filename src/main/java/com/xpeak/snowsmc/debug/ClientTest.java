@@ -154,7 +154,7 @@ public final class ClientTest {
             SnowsMod.LOGGER.error("[CLIENTTEST]", e);
             finish(mc);
         }
-        if (t > 20 * 60 * 12) {
+        if (t > 20 * 60 * 20) {
             check("tiempo maximo de la prueba", false, "paso " + step);
             finish(mc);
         }
@@ -791,7 +791,8 @@ public final class ClientTest {
             }
             default -> {
                 // 50..: brazos nuevos (arpon, exobrazo, lanzallamas, catapulta, portales, ilusiones) y la mesa
-                if (step >= 50 && step < 1000) ArmsClientTest.run(mc);
+                if (step >= 100 && step < 1000) SnowsClientTest.run(mc);
+                else if (step >= 50 && step < 1000) ArmsClientTest.run(mc);
             }
         }
     }

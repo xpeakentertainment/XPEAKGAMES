@@ -114,6 +114,7 @@ public final class SelfTest {
             if (tick == 90 + 60) endRocketCheck();
             if (portableTicks > 0) tickPortable();
             ArmsSelfTest.onTick(server, tick);
+            SnowsSelfTest.onTick(server, tick);
             if (tick == 80 + 1000) endDigCheck();
             if (tick == 80 + 1020 && portableTicks <= 0) finish();
             if (tick > 80 + 1020 && portableTicks <= 0 && tick < 80 + 1200) finish();

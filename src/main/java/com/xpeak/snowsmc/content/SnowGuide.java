@@ -31,7 +31,7 @@ public final class SnowGuide {
     private static final List<String> PAGES = List.of(
             "§l§2Snow's MC+§r\n\nLa renovación de Minecraft.\n\nEste libro te cuenta todo lo nuevo: animales, gemas, equipo, aldeanos, estructuras y biomas del End.\n\n§8(Pasa la página)",
             "§lAnimales§r\n\nHay más de 70 animales nuevos por todo el mundo: monos, elefantes, rinocerontes, colibríes, cuervos, osos grizzly, hormigas, mosquitos...\n\nAlgunos se domestican con su comida favorita.",
-            "§lDomesticar§r\n\n- Mono, chimpancé, orangután: plátano\n- Oso grizzly: frasco de miel\n- Elefante, cebra, avestruz, reno: se pueden montar (clic con la mano vacía)\n\nClic en tu mascota para que se siente (agachado si se puede montar).",
+            "§lDomesticar§r\n\nMono, chimpancé, orangután: plátano. Oso grizzly: miel. Elefante: cacahuetes. Cebra y avestruz: maíz. Reno: arándanos.\n\nLos que se montan: clic con la mano vacía. Agachado + clic: sentarse.",
             "§lComida nueva§r\n\nPlátanos, mangos y cocos caen de las hojas de la jungla. Cacahuetes y maíz salen de la hierba. Arándanos de las hojas de abeto.\n\nPan de plátano, ensalada de frutas y carne de venado.",
             "§lGemas§r\n\nRubí, zafiro, topacio, jade y ópalo en el mundo normal; ónice y citrino en el Nether; peridoto en el End.\n\nCon 3 gemas, oro y cuerda se hace un amuleto. Llévalo encima y te da su poder.",
             "§lAmuletos§r\n\nRubí: fuerza\nZafiro: respirar bajo el agua\nTopacio: minar rápido\nJade: suerte y curación\nÓpalo: visión nocturna\nÓnice: resistencia al fuego\nCitrino: velocidad\nPeridoto: caída lenta",

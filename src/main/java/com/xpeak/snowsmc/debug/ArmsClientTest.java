@@ -432,7 +432,9 @@ final class ArmsClientTest {
             }
             case 93 -> {
                 if (!after(20)) return;
-                finish(mc);
+                // sigue con la prueba de Snow's MC+
+                step = 100;
+                waitStart = t;
             }
             default -> {
             }
