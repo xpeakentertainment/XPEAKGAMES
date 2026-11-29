@@ -231,7 +231,11 @@ public class DialogueScreen extends Screen {
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partial) {
         Minecraft mc = Minecraft.getInstance();
-        int left = 20, right = width - 20, bottom = height - 12, top = height - 112;
+        int left = 20, right = width - 20, bottom = height - 12;
+        // la caja crece si el texto es largo (el Iron Godlem habla mucho)
+        int textW = right - (left + 8 + 66 + 12) - 12;
+        int lines = wrap(text, textW).size();
+        int top = bottom - Math.min((int) (height * 0.62F), Math.max(100, 24 + lines * 11 + 38));
         // oscurece un poco la parte de abajo
         g.fillGradient(0, top - 40, width, height, 0x00000000, 0xA0000000);
         g.fill(left, top, right, bottom, 0xE6101822);
@@ -261,7 +265,7 @@ public class DialogueScreen extends Screen {
         // se parte el texto completo (para que las palabras no salten de linea mientras aparecen)
         int count = 0;
         for (String line : wrap(text, maxW)) {
-            if (y > bottom - 46 && !buttons.isEmpty() && !replying) break;
+            if (y > bottom - 14) break;
             int n = Math.max(0, Math.min(line.length(), visible.length() - count));
             g.drawString(font, line.substring(0, n), tx, y, 0xFFF4F4F4, false);
             count += line.length() + 1;

@@ -142,12 +142,12 @@ final class StructureBuilds4 {
         }
         // ---- nubes: envuelven la parte de arriba (sin tapar la escalera)
         BlockState cloud = s(SkyContent.CLOUD.get());
-        for (int i = 0; i < 46; i++) {
+        for (int i = 0; i < 30; i++) {
             double ang = b.rnd.nextDouble() * Math.PI * 2;
-            double rad = 8.0 + b.rnd.nextDouble() * 6.5;
+            double rad = 8.5 + b.rnd.nextDouble() * 5.5;
             int cx = (int) Math.round(Math.cos(ang) * rad), cz = (int) Math.round(Math.sin(ang) * rad);
-            int cy = top - 8 - b.rnd.nextInt(Math.max(10, Math.min(80, top - 20)));
-            int r = 2 + b.rnd.nextInt(3);
+            int cy = top - 6 - b.rnd.nextInt(Math.max(8, Math.min(45, top - 20)));
+            int r = 3 + b.rnd.nextInt(3);
             puff(b, cx, cy, cz, r, cloud);
         }
         for (int x = -15; x <= 15; x++)
@@ -168,7 +168,7 @@ final class StructureBuilds4 {
         for (int x = -r - 1; x <= r + 1; x++)
             for (int y = -r / 2 - 1; y <= r / 2 + 1; y++)
                 for (int z = -r - 1; z <= r + 1; z++)
-                    if (x * x + y * y * 3 + z * z <= r * r + 1) setCloud(b, cx + x, cy + y, cz + z, cloud);
+                    if (x * x + y * y * 6 + z * z <= r * r + 1) setCloud(b, cx + x, cy + y, cz + z, cloud);
     }
 
     // ================================================================== aldea de nubes

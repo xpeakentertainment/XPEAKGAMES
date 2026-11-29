@@ -465,7 +465,7 @@ final class SnowsV4ClientTest {
                     for (int cx = (SX - 40) >> 4; cx <= (SX + 40) >> 4; cx++) for (int cz = (SZ - 40) >> 4; cz <= (SZ + 40) >> 4; cz++) ow.getChunk(cx, cz);
                     groundY = ow.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, SX + 14, SZ);
                     creative(sp);
-                    tp(sp, ow, SX + 20.5, groundY + 2, SZ - 16.5, 50F, -35F);
+                    tp(sp, ow, SX + 16.5, groundY + 2, SZ - 13.5, 50F, -35F);
                     // y una Sky Stairway natural (para su escena)
                     var reg = sp.server.registryAccess().registryOrThrow(Registries.STRUCTURE);
                     Structure s = reg.get(Scenes.SKY_STAIRWAY);
@@ -485,27 +485,45 @@ final class SnowsV4ClientTest {
                 next();
             }
             case 419 -> {
-                if (!after(60)) return;
-                shot("122_sky_stairway_desde_abajo");
-                server(sp -> tp(sp, sp.server.overworld(), SX + 58.5, 200, SZ + 0.5, 90F, -8F));
+                if (!after(120)) return;
+                look(new Vec3(SX + 0.5, groundY + 28, SZ + 0.5));
                 next();
             }
             case 420 -> {
-                if (!after(80)) return;
+                if (!after(4)) return;
+                shot("122_sky_stairway_desde_abajo");
+                server(sp -> tp(sp, sp.server.overworld(), SX + 46.5, groundY + 70, SZ + 30.5, 0F, 0F));
+                step = 451;
+                waitStart = t;
+            }
+            case 451 -> {
+                if (!after(140)) return;
+                look(new Vec3(SX + 0.5, groundY + 110, SZ + 0.5));
+                step = 452;
+                waitStart = t;
+            }
+            case 452 -> {
+                if (!after(4)) return;
                 shot("123_sky_stairway_entera");
+                step = 453;
+                waitStart = t;
+            }
+            case 453 -> {
                 server(sp -> tp(sp, sp.server.overworld(), SX + 0.5, 307, SZ + 6.5, 180F, -5F));
-                next();
+                step = 421;
+                waitStart = t;
             }
             case 421 -> {
                 if (!after(60)) return;
                 boolean gate = mc.level.getBlockState(new BlockPos(SX, 307, SZ)).is(SkyContent.SKY_GATE.get());
                 check("Sky Stairway: arriba del todo esta la Puerta del Cielo", gate, "y=307");
                 shot("124_sky_stairway_cima");
-                server(sp -> tp(sp, sp.server.overworld(), SX + 0.5, 307, SZ + 14.5, 0F, 45F));
+                server(sp -> tp(sp, sp.server.overworld(), SX + 5.5, 307, SZ + 5.5, 0F, 45F));
                 next();
             }
             case 422 -> {
                 if (!after(50)) return;
+                look(new Vec3(SX + 15.5, 300, SZ + 15.5));
                 shot("125_sky_stairway_nubes");
                 // cruzar la Puerta del Cielo andando
                 server(sp -> {
@@ -524,11 +542,14 @@ final class SnowsV4ClientTest {
                 next();
             }
             case 424 -> {
-                if (!after(80)) return;
+                if (!after(100)) return;
                 check("en el cielo no llueve", mc.level.getRainLevel(1.0F) == 0.0F, "");
+                check("al llegar al cielo estas en la plataforma de nubes", mc.player.onGround() && Math.abs(mc.player.getY() - SkyRealm.FLOOR) < 1.5,
+                        String.format("y=%.1f", mc.player.getY()));
+                look(mc.player.position().add(21, -6, 0));
                 shot("126_cielo_llegada");
                 mc.player.setYRot(mc.player.getYRot() + 140F);
-                mc.player.setXRot(10F);
+                mc.player.setXRot(8F);
                 next();
             }
             case 425 -> {
@@ -697,13 +718,13 @@ final class SnowsV4ClientTest {
             case 440 -> {
                 if (mc.level.dimension() != Level.OVERWORLD && !after(160)) return;
                 mc.options.keyUp.setDown(false);
-                check("bajando por las escaleras y cruzando la Puerta de Bajada se vuelve a lo alto de la escalera", mc.level.dimension() == Level.OVERWORLD
-                        && mc.player.getY() > 290, mc.level.dimension().location() + String.format(" y=%.0f", mc.player.getY()));
                 waitStart = t;
                 next();
             }
             case 441 -> {
-                if (!after(50)) return;
+                if (!after(60)) return;
+                check("bajando por las escaleras y cruzando la Puerta de Bajada se vuelve a lo alto de la escalera", mc.level.dimension() == Level.OVERWORLD
+                        && mc.player.getY() > 290, mc.level.dimension().location() + String.format(" y=%.0f", mc.player.getY()));
                 shot("136_vuelta_a_la_escalera");
                 // ---- animaciones
                 server(sp -> {

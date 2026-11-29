@@ -48,6 +48,7 @@ import static com.xpeak.snowsmc.debug.ClientTest.*;
 /** Prueba de Snow's MC+ v2 en el cliente (pasos 200 en adelante): fotos de los jefes, biomas, estructuras, el portal del Umbral,
  * The Outer End con The Voidborn One, el final y los brazos nuevos. */
 final class SnowsV2ClientTest {
+    private static int bossWait;
     private static BlockPos stage;
     private static int index;
     private static volatile int entityId = -1;
@@ -355,6 +356,17 @@ final class SnowsV2ClientTest {
             case 211 -> {
                 if (!after(index == 0 ? 240 : 110)) return;
                 String kind = KINDS.get(index);
+                // si el cliente aun no ha cargado la zona (y su jefe), espera un poco mas
+                if (bossWait < 15 && kind.matches("ember_citadel|blood_sanctum|ash_ruins|soul_cathedral|bone_ossuary|spore_hive|frost_fortress|volcano_caldera|ancient_grove|salt_pyramid")) {
+                    boolean any = false;
+                    for (Entity e : mc.level.entitiesForRendering()) if (e instanceof SnowBoss) any = true;
+                    if (!any) {
+                        bossWait++;
+                        waitStart = t - (index == 0 ? 230 : 100);
+                        return;
+                    }
+                }
+                bossWait = 0;
                 shot("53_estructura_" + kind);
                 String boss = switch (kind) {
                     case "ember_citadel" -> "ember_lord";

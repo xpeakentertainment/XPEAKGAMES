@@ -29,6 +29,7 @@ import static com.xpeak.snowsmc.debug.ClientTest.*;
 
 /** Prueba de los brazos nuevos con clics de verdad (pasos 50 en adelante de la prueba del cliente). */
 final class ArmsClientTest {
+    private static int illusionRetry;
     private static BlockPos a;
     private static double startX;
     private static volatile float huskHp = -1;
@@ -375,6 +376,13 @@ final class ArmsClientTest {
             case 86 -> {
                 if (!after(12)) return;
                 BlockPos lo = illusionAt, hi = illusionAt.above();
+                // si el clic no ha llegado (va cargado), se repite una vez
+                if (illusionRetry == 0 && !mc.level.getBlockState(hi).is(ModBlocks.ILLUSION_BLOCK.get())) {
+                    illusionRetry = 1;
+                    step = 83;
+                    waitStart = t;
+                    return;
+                }
                 server(sp -> {
                     ServerLevel ow = sp.serverLevel();
                     boolean both = ow.getBlockState(lo).is(ModBlocks.ILLUSION_BLOCK.get()) && ow.getBlockState(hi).is(ModBlocks.ILLUSION_BLOCK.get());

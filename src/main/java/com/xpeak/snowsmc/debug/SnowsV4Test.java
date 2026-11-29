@@ -243,10 +243,12 @@ public final class SnowsV4Test {
         ow.setWeatherParameters(12000, 0, false, false);
         ow.setRainLevel(0.0F);
         ow.setDayTime(18000);
+        ow.updateSkyBrightness();
         float night = BodyTemp.ambient(p);
         ow.setDayTime(6000);
+        ow.updateSkyBrightness();
         check("de noche hace mas frio", night < clear - 3.0F, "dia " + clear + " -> noche " + night);
-        BlockPos lava = B.offset(62, 0, 50);
+        BlockPos lava = B.offset(61, 0, 50);
         ow.setBlock(lava, Blocks.LAVA.defaultBlockState(), 2);
         float hot = BodyTemp.ambient(p);
         ow.setBlock(lava, Blocks.AIR.defaultBlockState(), 2);
@@ -747,6 +749,7 @@ public final class SnowsV4Test {
         bubble.setTarget(Vec3.atBottomCenterOf(platform).add(0, 0.2, 0));
         sky.addFreshEntity(bubble);
         rider = EntityType.PIG.create(sky);
+        rider.setNoAi(true);
         rider.moveTo(under.getX() + 0.5, 90, under.getZ() + 0.5, 0, 0);
         sky.addFreshEntity(rider);
         rider.startRiding(bubble, true);

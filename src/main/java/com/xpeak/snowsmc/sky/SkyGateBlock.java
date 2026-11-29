@@ -36,8 +36,8 @@ public class SkyGateBlock extends Block {
     public void entityInside(BlockState state, Level level, BlockPos pos, Entity e) {
         if (level.isClientSide || !(e instanceof ServerPlayer p) || p.isPassenger() || p.isVehicle()) return;
         if (!SkyRealm.gateReady(p)) return;
-        if (returning) SkyRealm.leave(p);
-        else SkyRealm.enter(p, pos);
+        // el viaje se hace en el tick del jugador (no a mitad de su movimiento, que lo deshace)
+        SkyRealm.queue(p, pos, returning);
     }
 
     @Override

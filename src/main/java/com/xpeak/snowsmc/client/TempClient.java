@@ -70,10 +70,10 @@ public final class TempClient {
     public static void renderTint(ForgeGui gui, GuiGraphics g, float partial, int width, int height) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.options.hideGui || mc.player.isCreative() || mc.player.isSpectator()) return;
-        if (shown < BodyTemp.HOT + 2.0F) return;
-        float f = Mth.clamp((shown - BodyTemp.HOT - 2.0F) / 9.0F, 0.0F, 1.0F);
+        if (shown < BodyTemp.HOT) return;
+        float f = Mth.clamp((shown - BodyTemp.HOT) / 9.0F, 0.0F, 1.0F);
         float pulse = 0.85F + 0.15F * Mth.sin((mc.player.tickCount + partial) * 0.12F);
-        int a = (int) (110 * f * pulse);
+        int a = (int) (170 * f * pulse);
         int edge = (a << 24) | 0xFF6A10;
         int clear = 0x00FF6A10;
         int band = height / 4;

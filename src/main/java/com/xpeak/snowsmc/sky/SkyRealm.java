@@ -85,6 +85,15 @@ public final class SkyRealm {
 
     // ------------------------------------------------------------------ ir y volver
 
+    private record Trip(BlockPos gate, boolean back) {}
+
+    private static final java.util.Map<java.util.UUID, Trip> TRIPS = new java.util.HashMap<>();
+
+    /** Apunta que el jugador ha cruzado una puerta (se le lleva en su siguiente tick). */
+    public static void queue(ServerPlayer p, BlockPos gate, boolean back) {
+        TRIPS.putIfAbsent(p.getUUID(), new Trip(gate.immutable(), back));
+    }
+
     public static boolean gateReady(ServerPlayer p) {
         return p.level().getGameTime() >= p.getPersistentData().getLong(COOLDOWN);
     }
@@ -313,6 +322,14 @@ public final class SkyRealm {
     @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer p) || p instanceof FakePlayer) return;
+        Trip trip = TRIPS.remove(p.getUUID());
+        if (trip != null && p.isAlive() && gateReady(p)) {
+            if (trip.back()) leave(p);
+            else enter(p, trip.gate());
+            return;
+        }
+        // nada de dano por caida justo despues de cruzar una puerta
+        if (p.level().getGameTime() < p.getPersistentData().getLong(COOLDOWN)) p.resetFallDistance();
         if (p.level().dimension() != LEVEL || p.isSpectator()) return;
         if (p.onGround() && p.getY() > FALL_Y + 4 && p.tickCount % 10 == 0 && !p.isPassenger())
             p.getPersistentData().putLong(SAFE, p.blockPosition().asLong());

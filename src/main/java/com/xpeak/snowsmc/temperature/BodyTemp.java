@@ -165,8 +165,8 @@ public final class BodyTemp {
                     BlockState s = l.getBlockState(m);
                     if (s.isAir()) continue;
                     float d = 1.0F + Mth.sqrt(dx * dx + dy * dy + dz * dz);
-                    if (s.is(Blocks.LAVA)) heat += 6.0F / d;
-                    else if (s.is(BlockTags.FIRE)) heat += 5.0F / d;
+                    if (s.is(Blocks.LAVA)) heat += 8.0F / d;
+                    else if (s.is(BlockTags.FIRE)) heat += 6.0F / d;
                     else if (s.getBlock() instanceof CampfireBlock && s.getValue(CampfireBlock.LIT)) heat += 7.0F / d;
                     else if (s.is(Blocks.MAGMA_BLOCK)) heat += 3.0F / d;
                     else if (s.getBlock() instanceof AbstractFurnaceBlock && s.getValue(AbstractFurnaceBlock.LIT)) heat += 4.0F / d;
