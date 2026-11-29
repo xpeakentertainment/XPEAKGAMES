@@ -35,6 +35,7 @@ import java.util.UUID;
 public final class Scenes {
     public static final String TAG = "SnowsScenes";
     public static final ResourceKey<Structure> TRIAL_CHAMBER = ResourceKey.create(Registries.STRUCTURE, new ResourceLocation(SnowsMod.MODID, "trial_chamber"));
+    public static final ResourceKey<Structure> KEEPER_VAULT = ResourceKey.create(Registries.STRUCTURE, new ResourceLocation(SnowsMod.MODID, "keeper_vault"));
     public static final ResourceKey<Structure> SKY_STAIRWAY = ResourceKey.create(Registries.STRUCTURE, new ResourceLocation(SnowsMod.MODID, "sky_stairway"));
     @SuppressWarnings("unchecked")
     private static final ResourceKey<Structure>[] VILLAGES = new ResourceKey[]{BuiltinStructures.VILLAGE_PLAINS, BuiltinStructures.VILLAGE_DESERT,
@@ -105,6 +106,7 @@ public final class Scenes {
         else if (to == Level.END) request(p, SceneId.END, 50, 0.5, 70, 0.5);
         else if (to == OuterEnd.LEVEL) request(p, SceneId.OUTER_END, 30, 0.5, OuterEnd.Y + 10, 0.5);
         else if (to == com.xpeak.snowsmc.sky.SkyRealm.LEVEL && v4Enabled) request(p, SceneId.SKY_REALM, 30, p.getX(), p.getEyeY() + 2, p.getZ());
+        else if (to == com.xpeak.snowsmc.aqua.AquaRealm.LEVEL && v4Enabled) request(p, SceneId.AQUARIA, 30, p.getX(), p.getEyeY(), p.getZ());
     }
 
     /** Si la posicion esta dentro de una pieza de alguna estructura con escena, cual es. */
@@ -115,6 +117,7 @@ public final class Scenes {
             if (inside(level, pos, reg.get(BuiltinStructures.ANCIENT_CITY))) return SceneId.ANCIENT_CITY;
             if (inside(level, pos, reg.get(TRIAL_CHAMBER))) return SceneId.TRIAL_CHAMBER;
             if (v4Enabled && inside(level, pos, reg.get(SKY_STAIRWAY))) return SceneId.SKY_STAIRWAY;
+            if (v4Enabled && inside(level, pos, reg.get(KEEPER_VAULT))) return SceneId.KEEPER_VAULT;
             if (v4Enabled) for (ResourceKey<Structure> v : VILLAGES) if (inside(level, pos, reg.get(v))) return SceneId.VILLAGE;
         } else if (level.dimension() == Level.NETHER) {
             if (inside(level, pos, reg.get(BuiltinStructures.FORTRESS))) return SceneId.NETHER_FORTRESS;

@@ -44,7 +44,7 @@ public final class SnowGuide {
             "§lJefes§r\n\nCada bioma nuevo esconde una guarida con un jefe: Titán Glacial, Wyrm de Magma, Guardián del Otoño y Faraón de Sal.\n\nTienen barra de vida y 8 ataques cada uno.",
             "§l§4La historia§r\n\nEn el Nether hay 6 santuarios. En cada uno vive un jefe que guarda una §6Gema del Umbral§r: Ascua, Sangre, Ceniza, Alma, Hueso y Espora.",
             "§l§4El Umbral§r\n\nCon un Ojo del Umbral (ojo de Ender + peridoto + polvo de blaze) busca en el End la §5Ciudadela del Umbral§r.\n\nEn ella está el portal de ladrillos rojos con 6 huecos.",
-            "§l§5The Outer End§r\n\nPon las 6 gemas y el portal se abrirá. Al otro lado solo hay una isla... y §4The Voidborn One§r te espera.\n\nPrepárate bien.",
+            "§l§5The Outer End§r\n\nPon las 6 gemas y gira la §dLlave Umbral§r en la cerradura del portal. Al otro lado solo hay una isla... y §4The Voidborn One§r te espera.\n\nPrepárate bien.",
             "§l§9La sed§r\n\nAhora también tienes sed: las gotas encima del hambre. Baja la mitad de rápido que el hambre.\n\nLlena un frasco de agua y bébelo... pero el agua sin purificar puede sentarte mal.",
             "§l§9Agua purificada§r\n\nCocina el frasco de agua en un horno, un ahumador o una hoguera: tendrás agua purificada (6 gotas).\n\n§6Bebida energética§r: agua purificada + azúcar. 10 gotas y velocidad durante un minuto.",
             "§lMás vida§r\n\n- Las antorchas, faroles y lava alumbran si las llevas en la mano.\n- Animaciones nuevas: correr, saltar, comer, mobs y animales.\n- Escenas la primera vez que llegas al Nether, una fortaleza, el End, la Ciudad Antigua, la Cámara de Pruebas y The Outer End.\n\n¡Que lo disfrutes!",
@@ -54,7 +54,13 @@ public final class SnowGuide {
             "§l§6Jetpack§r\n\nSe fabrica en la mesa de ingeniería, pero solo no sirve: fusiónalo con un torso robot en la mesa de crafteo.\n\nMantén el salto en el aire para volar. Dura 5 minutos; recárgalo con combustible de jetpack.",
             "§l§bLa Sky Stairway§r\n\nUna escalera enorme que sube hasta el techo del mundo. Arriba está la Puerta del Cielo.\n\nEn el cielo no llueve. Si te caes de las nubes, una burbuja te salva. Solo se vuelve bajando sus escaleras.",
             "§l§bEl cielo§r\n\nAldeas de nubes con §eangelanos§r, que tienen tratos muy buenos, y el §eIron Godlem§r: tráele cosas de abajo y te dará objetos del cielo.\n\nNo se les puede pegar.",
-            "§lDiálogos§r\n\nAhora los aldeanos, el vendedor ambulante y la gente del cielo te saludan antes de comerciar: elige Comerciar o Nada, gracias.\n\nAgáchate para ir directo a los tratos."
+            "§lDiálogos§r\n\nAhora los aldeanos, el vendedor ambulante y la gente del cielo te saludan antes de comerciar: elige Comerciar o Nada, gracias.\n\nAgáchate para ir directo a los tratos.",
+            "§l§dLa Llave Umbral§r\n\nEl portal de la Ciudadela tiene ahora una §dCerradura del Umbral§r: hacen falta las 6 gemas y la llave.\n\nLa llave está en la §3Bóveda del Guardián§r, en las cuevas profundas (y=-24 a -38) del mundo normal.",
+            "§l§3La Bóveda del Guardián§r\n\nBúscala con la §3Brújula de la Bóveda§r (brújula + pizarra profunda + amatista).\n\nEnciende los 4 braseros (mechero, antorcha o polvo de blaze): el sello cae y despierta el §3Guardián de la Llave§r.",
+            "§l§3El Santuario Hundido§r\n\nEn el fondo del mar hay un pozo de 5 bloques de agua con un portal 3x3 al fondo.\n\nTócalo y llegarás a §3Aquaria§r, la dimensión acuática. Para volver, usa el mismo portal por el que llegaste.",
+            "§l§3Aquaria§r\n\nCuevas inundadas unidas por túneles. En el techo de los túneles hay bolsas de aire para respirar.\n\n§bAlgas de aire§r: respirar y ver bajo el agua 2 minutos.\n§bCasco burbuja§r: respiras mientras lo llevas puesto.",
+            "§l§3Aldeas burbuja§r\n\nCúpulas de membrana: se atraviesan andando, pero el agua no entra. Dentro viven los §bacualdeanos§r (tratos de cosas del mar) y los protege el §dGólem de coral§r.\n\nTambién hay palacios de coral, templos, jardines... y la guarida del §4Kraken§r.",
+            "§l§aMobs nuevos§r\n\nNether: polilla de almas, bruto de basalto y diablillo de ceniza.\nEnd: saltacoros, acechador ender y raya del vacío.\nMar: tiburón, medusa, manta raya, caballito de mar y pulpo.\nAquaria: pez linterna, anguila eléctrica y medusa abisal."
     );
 
     public static ItemStack create() {

@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "awakened=false": {
+   "model": "snowsmc:block/keeper_altar"
+  },
+  "awakened=true": {
+   "model": "snowsmc:block/keeper_altar"
+  }
+ }
+}

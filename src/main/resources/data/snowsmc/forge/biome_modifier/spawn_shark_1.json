@@ -1,0 +1,12 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": [
+  "snowsmc:aquaria"
+ ],
+ "spawners": {
+  "type": "snowsmc:shark",
+  "weight": 3,
+  "minCount": 1,
+  "maxCount": 1
+ }
+}

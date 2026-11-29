@@ -26,6 +26,11 @@ import net.minecraft.world.item.ItemStack;
 public final class AnimModels2 {
     public static int frames;
 
+    /** Devuelve las piezas a su postura original (las animaciones suman giros y desplazamientos sobre ella). */
+    public static void resetAll(java.util.List<ModelPart> parts) {
+        for (ModelPart p : parts) p.resetPose();
+    }
+
     // ------------------------------------------------------------------ personas
 
     /** Vida para cualquier humanoide: respirar, balanceo del cuerpo al andar, trepar, nadar y llevar una luz en alto. */
@@ -122,10 +127,20 @@ public final class AnimModels2 {
     }
 
     public static class WitchAnim<T extends Entity> extends WitchModel<T> {
+        /** Todas las piezas: se vuelven a su postura original al empezar cada fotograma (si no, los "+=" se acumulan). */
+        private java.util.List<ModelPart> allParts = java.util.List.of();
+
+        @Override
+        public void prepareMobModel(T e, float limbSwing, float amount, float partialTick) {
+            AnimModels2.resetAll(allParts);
+            super.prepareMobModel(e, limbSwing, amount, partialTick);
+        }
+
         private final ModelPart headP, bodyP, arms;
 
         public WitchAnim(ModelPart root) {
             super(root);
+            allParts = root.getAllParts().toList();
             headP = root.getChild("head");
             bodyP = root.getChild("body");
             arms = root.getChild("arms");
@@ -142,10 +157,20 @@ public final class AnimModels2 {
     }
 
     public static class VillagerAnim2<T extends Entity> extends VillagerModel<T> {
+        /** Todas las piezas: se vuelven a su postura original al empezar cada fotograma (si no, los "+=" se acumulan). */
+        private java.util.List<ModelPart> allParts = java.util.List.of();
+
+        @Override
+        public void prepareMobModel(T e, float limbSwing, float amount, float partialTick) {
+            AnimModels2.resetAll(allParts);
+            super.prepareMobModel(e, limbSwing, amount, partialTick);
+        }
+
         private final ModelPart headP, bodyP, arms;
 
         public VillagerAnim2(ModelPart root) {
             super(root);
+            allParts = root.getAllParts().toList();
             headP = root.getChild("head");
             bodyP = root.getChild("body");
             arms = root.getChild("arms");
@@ -162,10 +187,20 @@ public final class AnimModels2 {
     }
 
     public static class IllagerAnim<T extends AbstractIllager> extends IllagerModel<T> {
+        /** Todas las piezas: se vuelven a su postura original al empezar cada fotograma (si no, los "+=" se acumulan). */
+        private java.util.List<ModelPart> allParts = java.util.List.of();
+
+        @Override
+        public void prepareMobModel(T e, float limbSwing, float amount, float partialTick) {
+            AnimModels2.resetAll(allParts);
+            super.prepareMobModel(e, limbSwing, amount, partialTick);
+        }
+
         private final ModelPart headP, bodyP, arms, rightArmP, leftArmP;
 
         public IllagerAnim(ModelPart root) {
             super(root);
+            allParts = root.getAllParts().toList();
             headP = root.getChild("head");
             bodyP = root.getChild("body");
             arms = root.getChild("arms");
@@ -193,10 +228,20 @@ public final class AnimModels2 {
     }
 
     public static class PiglinAnim<T extends Mob> extends PiglinModel<T> {
+        /** Todas las piezas: se vuelven a su postura original al empezar cada fotograma (si no, los "+=" se acumulan). */
+        private java.util.List<ModelPart> allParts = java.util.List.of();
+
+        @Override
+        public void prepareMobModel(T e, float limbSwing, float amount, float partialTick) {
+            AnimModels2.resetAll(allParts);
+            super.prepareMobModel(e, limbSwing, amount, partialTick);
+        }
+
         private final ModelPart leftEarP;
 
         public PiglinAnim(ModelPart root) {
             super(root);
+            allParts = root.getAllParts().toList();
             leftEarP = head.getChild("left_ear");
         }
 
@@ -215,8 +260,18 @@ public final class AnimModels2 {
     }
 
     public static class ZombieVillagerAnim<T extends Zombie> extends ZombieVillagerModel<T> {
+        /** Todas las piezas: se vuelven a su postura original al empezar cada fotograma (si no, los "+=" se acumulan). */
+        private java.util.List<ModelPart> allParts = java.util.List.of();
+
+        @Override
+        public void prepareMobModel(T e, float limbSwing, float amount, float partialTick) {
+            AnimModels2.resetAll(allParts);
+            super.prepareMobModel(e, limbSwing, amount, partialTick);
+        }
+
         public ZombieVillagerAnim(ModelPart root) {
             super(root);
+            allParts = root.getAllParts().toList();
         }
 
         @Override
@@ -231,8 +286,18 @@ public final class AnimModels2 {
     }
 
     public static class DrownedAnim<T extends Zombie> extends DrownedModel<T> {
+        /** Todas las piezas: se vuelven a su postura original al empezar cada fotograma (si no, los "+=" se acumulan). */
+        private java.util.List<ModelPart> allParts = java.util.List.of();
+
+        @Override
+        public void prepareMobModel(T e, float limbSwing, float amount, float partialTick) {
+            AnimModels2.resetAll(allParts);
+            super.prepareMobModel(e, limbSwing, amount, partialTick);
+        }
+
         public DrownedAnim(ModelPart root) {
             super(root);
+            allParts = root.getAllParts().toList();
         }
 
         @Override
@@ -249,8 +314,18 @@ public final class AnimModels2 {
     }
 
     public static class EndermanAnim<T extends LivingEntity> extends EndermanModel<T> {
+        /** Todas las piezas: se vuelven a su postura original al empezar cada fotograma (si no, los "+=" se acumulan). */
+        private java.util.List<ModelPart> allParts = java.util.List.of();
+
+        @Override
+        public void prepareMobModel(T e, float limbSwing, float amount, float partialTick) {
+            AnimModels2.resetAll(allParts);
+            super.prepareMobModel(e, limbSwing, amount, partialTick);
+        }
+
         public EndermanAnim(ModelPart root) {
             super(root);
+            allParts = root.getAllParts().toList();
         }
 
         @Override
@@ -271,11 +346,21 @@ public final class AnimModels2 {
     // ------------------------------------------------------------------ animales y bichos
 
     public static class SpiderAnim<T extends Entity> extends SpiderModel<T> {
+        /** Todas las piezas: se vuelven a su postura original al empezar cada fotograma (si no, los "+=" se acumulan). */
+        private java.util.List<ModelPart> allParts = java.util.List.of();
+
+        @Override
+        public void prepareMobModel(T e, float limbSwing, float amount, float partialTick) {
+            AnimModels2.resetAll(allParts);
+            super.prepareMobModel(e, limbSwing, amount, partialTick);
+        }
+
         private final ModelPart headP, body0, body1;
         private final ModelPart[] legs;
 
         public SpiderAnim(ModelPart root) {
             super(root);
+            allParts = root.getAllParts().toList();
             headP = root.getChild("head");
             body0 = root.getChild("body0");
             body1 = root.getChild("body1");
@@ -301,10 +386,20 @@ public final class AnimModels2 {
     }
 
     public static class IronGolemAnim<T extends IronGolem> extends IronGolemModel<T> {
+        /** Todas las piezas: se vuelven a su postura original al empezar cada fotograma (si no, los "+=" se acumulan). */
+        private java.util.List<ModelPart> allParts = java.util.List.of();
+
+        @Override
+        public void prepareMobModel(T e, float limbSwing, float amount, float partialTick) {
+            AnimModels2.resetAll(allParts);
+            super.prepareMobModel(e, limbSwing, amount, partialTick);
+        }
+
         private final ModelPart headP, bodyP;
 
         public IronGolemAnim(ModelPart root) {
             super(root);
+            allParts = root.getAllParts().toList();
             headP = root.getChild("head");
             bodyP = root.getChild("body");
         }
@@ -320,10 +415,20 @@ public final class AnimModels2 {
     }
 
     public static class WolfAnim<T extends Wolf> extends WolfModel<T> {
+        /** Todas las piezas: se vuelven a su postura original al empezar cada fotograma (si no, los "+=" se acumulan). */
+        private java.util.List<ModelPart> allParts = java.util.List.of();
+
+        @Override
+        public void prepareMobModel(T e, float limbSwing, float amount, float partialTick) {
+            AnimModels2.resetAll(allParts);
+            super.prepareMobModel(e, limbSwing, amount, partialTick);
+        }
+
         private final ModelPart headP, realHead, tail;
 
         public WolfAnim(ModelPart root) {
             super(root);
+            allParts = root.getAllParts().toList();
             headP = root.getChild("head");
             realHead = headP.getChild("real_head");
             tail = root.getChild("tail");
@@ -341,8 +446,18 @@ public final class AnimModels2 {
     }
 
     public static class SheepAnim<T extends Sheep> extends SheepModel<T> {
+        /** Todas las piezas: se vuelven a su postura original al empezar cada fotograma (si no, los "+=" se acumulan). */
+        private java.util.List<ModelPart> allParts = java.util.List.of();
+
+        @Override
+        public void prepareMobModel(T e, float limbSwing, float amount, float partialTick) {
+            AnimModels2.resetAll(allParts);
+            super.prepareMobModel(e, limbSwing, amount, partialTick);
+        }
+
         public SheepAnim(ModelPart root) {
             super(root);
+            allParts = root.getAllParts().toList();
         }
 
         @Override
@@ -353,8 +468,18 @@ public final class AnimModels2 {
     }
 
     public static class SheepFurAnim<T extends Sheep> extends SheepFurModel<T> {
+        /** Todas las piezas: se vuelven a su postura original al empezar cada fotograma (si no, los "+=" se acumulan). */
+        private java.util.List<ModelPart> allParts = java.util.List.of();
+
+        @Override
+        public void prepareMobModel(T e, float limbSwing, float amount, float partialTick) {
+            AnimModels2.resetAll(allParts);
+            super.prepareMobModel(e, limbSwing, amount, partialTick);
+        }
+
         public SheepFurAnim(ModelPart root) {
             super(root);
+            allParts = root.getAllParts().toList();
         }
 
         @Override
@@ -371,8 +496,18 @@ public final class AnimModels2 {
     }
 
     public static class PolarBearAnim<T extends PolarBear> extends PolarBearModel<T> {
+        /** Todas las piezas: se vuelven a su postura original al empezar cada fotograma (si no, los "+=" se acumulan). */
+        private java.util.List<ModelPart> allParts = java.util.List.of();
+
+        @Override
+        public void prepareMobModel(T e, float limbSwing, float amount, float partialTick) {
+            AnimModels2.resetAll(allParts);
+            super.prepareMobModel(e, limbSwing, amount, partialTick);
+        }
+
         public PolarBearAnim(ModelPart root) {
             super(root);
+            allParts = root.getAllParts().toList();
         }
 
         @Override
@@ -386,8 +521,18 @@ public final class AnimModels2 {
     }
 
     public static class GoatAnim<T extends Goat> extends GoatModel<T> {
+        /** Todas las piezas: se vuelven a su postura original al empezar cada fotograma (si no, los "+=" se acumulan). */
+        private java.util.List<ModelPart> allParts = java.util.List.of();
+
+        @Override
+        public void prepareMobModel(T e, float limbSwing, float amount, float partialTick) {
+            AnimModels2.resetAll(allParts);
+            super.prepareMobModel(e, limbSwing, amount, partialTick);
+        }
+
         public GoatAnim(ModelPart root) {
             super(root);
+            allParts = root.getAllParts().toList();
         }
 
         @Override
@@ -400,10 +545,20 @@ public final class AnimModels2 {
     }
 
     public static class HorseAnim<T extends AbstractHorse> extends HorseModel<T> {
+        /** Todas las piezas: se vuelven a su postura original al empezar cada fotograma (si no, los "+=" se acumulan). */
+        private java.util.List<ModelPart> allParts = java.util.List.of();
+
+        @Override
+        public void prepareMobModel(T e, float limbSwing, float amount, float partialTick) {
+            AnimModels2.resetAll(allParts);
+            super.prepareMobModel(e, limbSwing, amount, partialTick);
+        }
+
         private final ModelPart tail;
 
         public HorseAnim(ModelPart root) {
             super(root);
+            allParts = root.getAllParts().toList();
             tail = body.getChild("tail");
         }
 

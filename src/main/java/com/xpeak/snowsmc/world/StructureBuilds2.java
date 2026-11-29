@@ -309,6 +309,8 @@ final class StructureBuilds2 {
             b.set(p[0], 1, p[1], StoryContent.THRESHOLD_SOCKET.get().defaultBlockState().setValue(ThresholdSocketBlock.GEM, gems[i]));
         }
         for (int[] p : ThresholdPortal.PLAIN) b.set(p[0], 1, p[1], s(StoryContent.THRESHOLD_BRICKS.get()));
+        // v5: la Cerradura del Umbral (se abre con la Llave Umbral)
+        b.set(ThresholdPortal.LOCK[0], 1, ThresholdPortal.LOCK[1], com.xpeak.snowsmc.story.VaultContent.THRESHOLD_LOCK.get().defaultBlockState());
         b.fill(-1, 0, -5, 1, 0, -5, s(Blocks.PURPUR_STAIRS).setValue(StairBlock.FACING, Direction.SOUTH));
         // biblioteca con el Codice del Umbral
         b.fill(-15, 0, 10, -9, 4, 10, s(Blocks.BOOKSHELF));

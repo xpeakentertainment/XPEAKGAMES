@@ -14,7 +14,10 @@ public enum SceneId {
     DIAMONDS("diamonds"),
     FIRST_BOSS("first_boss"),
     SKY_STAIRWAY("sky_stairway"),
-    SKY_REALM("sky_realm");
+    SKY_REALM("sky_realm"),
+    // v5
+    KEEPER_VAULT("keeper_vault"),
+    AQUARIA("aquaria");
 
     public final String id;
 

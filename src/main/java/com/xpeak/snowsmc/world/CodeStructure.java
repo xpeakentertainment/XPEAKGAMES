@@ -84,6 +84,14 @@ public class CodeStructure extends Structure {
                 y = Math.max(minY + 6, y);
             }
             case SKY -> y = 121; // en el cielo: a la altura de las islas de nubes
+            case AQUA -> y = com.xpeak.snowsmc.aqua.AquaGeometry.FLOOR; // Aquaria: en el suelo de la cueva de la zona
+            case OCEAN_FLOOR -> {
+                // fondo del mar: tiene que haber al menos 6 bloques de agua encima
+                int floor = gen.getFirstOccupiedHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, ctx.heightAccessor(), ctx.randomState());
+                int surface = gen.getFirstOccupiedHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, ctx.heightAccessor(), ctx.randomState());
+                if (surface - floor < 6) return Optional.empty();
+                y = floor + 1; // y=0 es el primer bloque de agua; y=-1 el fondo
+            }
             case END_FLOATING -> {
                 int top = gen.getFirstOccupiedHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, ctx.heightAccessor(), ctx.randomState());
                 y = Math.max(72, top + 6);

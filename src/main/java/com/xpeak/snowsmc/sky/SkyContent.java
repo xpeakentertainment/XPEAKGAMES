@@ -57,8 +57,9 @@ public final class SkyContent {
     public static void init() {
         if (done) return;
         done = true;
-        CLOUD = ModBlocks.BLOCKS.register("cloud", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(0.4F)
-                .sound(SoundType.WOOL)));
+        // en el cielo se pisa; en el mundo normal se atraviesa (ver CloudBlock)
+        CLOUD = ModBlocks.BLOCKS.register("cloud", () -> new CloudBlock(BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(0.4F)
+                .sound(SoundType.WOOL).isSuffocating((st, l, p) -> false).isViewBlocking((st, l, p) -> false)));
         SKY_FLOWER = ModBlocks.BLOCKS.register("sky_flower", () -> new SkyFlower(BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).noCollission()
                 .instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY).lightLevel(s -> 6)));
         SKY_GATE = ModBlocks.BLOCKS.register("sky_gate", () -> new SkyGateBlock(gate(), false));

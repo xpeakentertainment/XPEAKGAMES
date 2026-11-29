@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "unlocked=false": {
+   "model": "snowsmc:block/threshold_lock"
+  },
+  "unlocked=true": {
+   "model": "snowsmc:block/threshold_lock_open"
+  }
+ }
+}

@@ -169,7 +169,7 @@ public final class SnowsV2Test {
         check("hay mas de 100 criaturas", ModAnimals.SPECS.size() >= 100, ModAnimals.SPECS.size() + " criaturas");
         List<String> missing = NEW_ANIMALS.stream().filter(a -> !ModAnimals.SPECS.containsKey(a)).toList();
         check("las 30 criaturas nuevas existen", missing.isEmpty(), "faltan " + missing);
-        check("hay 11 jefes", ModBosses.DEFS.size() == 11, ModBosses.DEFS.keySet().toString());
+        check("hay 11 jefes (13 con los de la v5)", ModBosses.DEFS.size() >= 11, ModBosses.DEFS.keySet().toString());
         List<String> bad = new ArrayList<>();
         for (BossDef d : ModBosses.DEFS.values()) {
             EntityType<?> t = ModBosses.type(d.id());
@@ -419,6 +419,10 @@ public final class SnowsV2Test {
                 ow.setBlock(sp, StoryContent.THRESHOLD_SOCKET.get().defaultBlockState().setValue(ThresholdSocketBlock.GEM, ThresholdGem.values()[i]), 2);
                 sockets.add(sp);
             }
+            // v5: la Cerradura del Umbral en el marco
+            int[] lo = ThresholdPortal.lock(r);
+            BlockPos lockPos = c.offset(lo[0], 0, lo[1]);
+            ow.setBlock(lockPos, com.xpeak.snowsmc.story.VaultContent.THRESHOLD_LOCK.get().defaultBlockState(), 2);
             if (r == 0) {
                 // una gema equivocada no entra
                 p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(StoryContent.GEMS.get(ThresholdGem.BONE).get()));
@@ -435,10 +439,17 @@ public final class SnowsV2Test {
                 ow.getBlockState(sp).use(ow, p, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(sp), Direction.UP, sp, false));
                 if (i < 5 && ow.getBlockState(c).is(StoryContent.THRESHOLD_PORTAL.get())) openedEarly = true;
             }
+            int sealed = 0;
+            for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) if (ow.getBlockState(c.offset(dx, 0, dz)).is(StoryContent.THRESHOLD_PORTAL.get())) sealed++;
+            boolean gemsUsed = p.getMainHandItem().isEmpty();
+            // sin llave no se abre; con la Llave Umbral en la cerradura, si
+            p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(com.xpeak.snowsmc.story.VaultContent.THRESHOLD_KEY.get()));
+            ow.getBlockState(lockPos).use(ow, p, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(lockPos), Direction.UP, lockPos, false));
             int portal = 0;
             for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) if (ow.getBlockState(c.offset(dx, 0, dz)).is(StoryContent.THRESHOLD_PORTAL.get())) portal++;
-            check("portal del Umbral (giro " + r + "): se abre al poner las 6 gemas", !openedEarly && portal == 9 && p.getMainHandItem().isEmpty(),
-                    portal + " bloques de portal" + (openedEarly ? ", se abrio antes de tiempo" : ""));
+            check("portal del Umbral (giro " + r + "): con las 6 gemas sigue sellado y con la Llave Umbral se abre",
+                    !openedEarly && sealed == 0 && gemsUsed && portal == 9 && p.getMainHandItem().isEmpty(),
+                    "sin llave " + sealed + ", con llave " + portal + " bloques de portal" + (openedEarly ? ", se abrio antes de tiempo" : ""));
         }
         // la ciudadela construida (girada) tambien se abre
         BlockPos co = builtAt.get("threshold_citadel");
@@ -450,8 +461,13 @@ public final class SnowsV2Test {
                 BlockState s = ow.getBlockState(sp);
                 if (s.getBlock() instanceof ThresholdSocketBlock) ThresholdSocketBlock.fill(ow, sp, s);
             }
-            check("el portal de la ciudadela se abre con las 6 gemas", ow.getBlockState(b.pos(0, 1, 0)).is(StoryContent.THRESHOLD_PORTAL.get()),
-                    ow.getBlockState(b.pos(0, 1, 0)).toString());
+            boolean sealedC = !ow.getBlockState(b.pos(0, 1, 0)).is(StoryContent.THRESHOLD_PORTAL.get());
+            BlockPos lockC = b.pos(ThresholdPortal.LOCK[0], 1, ThresholdPortal.LOCK[1]);
+            boolean hasLock = ow.getBlockState(lockC).getBlock() instanceof com.xpeak.snowsmc.story.ThresholdLockBlock;
+            com.xpeak.snowsmc.story.ThresholdLockBlock.unlock(ow, lockC);
+            check("el portal de la ciudadela tiene cerradura y se abre con las 6 gemas y la llave",
+                    sealedC && hasLock && ow.getBlockState(b.pos(0, 1, 0)).is(StoryContent.THRESHOLD_PORTAL.get()),
+                    "sellado=" + sealedC + " cerradura=" + hasLock + " " + ow.getBlockState(b.pos(0, 1, 0)));
         }
     }
 

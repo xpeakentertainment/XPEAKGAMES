@@ -17,12 +17,17 @@ public record AnimalSpec(String id, Kind kind, MobCategory category, float width
                          String ambientSound, String hurtSound, String deathSound, float pitch,
                          boolean fireImmune, boolean glow, String spawnRule, String hitEffect, int eggColor1, int eggColor2) {
 
-    public enum Kind {GROUND, FLYING, HOVER}
+    public enum Kind {GROUND, FLYING, HOVER, SWIM}
 
     public enum Behavior {PASSIVE, SKITTISH, NEUTRAL, HOSTILE, HOSTILE_NIGHT}
 
     public boolean flying() {
-        return kind != Kind.GROUND;
+        return kind == Kind.FLYING || kind == Kind.HOVER;
+    }
+
+    /** Criaturas que viven en el agua (peces, medusas, mantas, pulpos...). */
+    public boolean swims() {
+        return kind == Kind.SWIM;
     }
 
     public boolean rideable() {

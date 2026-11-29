@@ -1,0 +1,17 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": [
+  "minecraft:end_highlands",
+  "minecraft:end_midlands",
+  "snowsmc:end_gardens",
+  "snowsmc:crystal_forest",
+  "snowsmc:void_swamp",
+  "snowsmc:obsidian_peaks"
+ ],
+ "spawners": {
+  "type": "snowsmc:chorus_hopper",
+  "weight": 12,
+  "minCount": 2,
+  "maxCount": 3
+ }
+}

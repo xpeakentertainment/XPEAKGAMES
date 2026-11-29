@@ -274,6 +274,10 @@ final class SnowsV4ClientTest {
     }
 
     static void run(Minecraft mc) {
+        if (step >= 500) {
+            SnowsV5ClientTest.run(mc);
+            return;
+        }
         switch (step) {
             // ---------------- escenario: redstone
             case 400 -> {
@@ -838,7 +842,8 @@ final class SnowsV4ClientTest {
             }
             case 461 -> {
                 if (!after(30)) return;
-                finish(mc);
+                step = 500; // v5
+                waitStart = t;
             }
             default -> {
             }

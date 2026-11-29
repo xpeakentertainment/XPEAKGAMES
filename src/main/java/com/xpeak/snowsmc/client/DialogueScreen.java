@@ -273,7 +273,7 @@ public class DialogueScreen extends Screen {
         // oscurece un poco la parte de abajo
         g.fillGradient(0, top - 40, width, height, 0x00000000, 0xA0000000);
         g.fill(left, top, right, bottom, 0xE6101822);
-        int border = npc.equals("angelano") || npc.equals("godlem") ? 0xFFF2D46A : 0xFFB98A4A;
+        int border = npc.equals("angelano") || npc.equals("godlem") ? 0xFFF2D46A : npc.equals("acualdeano") ? 0xFF3AC0D0 : 0xFFB98A4A;
         g.fill(left, top, right, top + 1, border);
         g.fill(left, bottom - 1, right, bottom, border);
         g.fill(left, top, left + 1, bottom, border);

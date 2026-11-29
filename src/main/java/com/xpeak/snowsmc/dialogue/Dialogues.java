@@ -43,7 +43,8 @@ public final class Dialogues {
     public static String lastNpc = "";
 
     public static boolean isNpc(Entity e) {
-        return e instanceof Villager v && !v.isBaby() || e instanceof WanderingTrader || e instanceof Angelano || e instanceof IronGodlem;
+        return e instanceof Villager v && !v.isBaby() || e instanceof WanderingTrader || e instanceof Angelano || e instanceof IronGodlem
+                || e instanceof com.xpeak.snowsmc.aqua.Acualdeano;
     }
 
     /** Si este clic abre un dialogo (mismas reglas en el cliente y en el servidor). */
@@ -73,6 +74,7 @@ public final class Dialogues {
         }
         if (t instanceof WanderingTrader) return "wandering_trader";
         if (t instanceof Angelano) return "angelano";
+        if (t instanceof com.xpeak.snowsmc.aqua.Acualdeano) return "acualdeano";
         if (t instanceof IronGodlem) return "godlem";
         return "villager.none";
     }
@@ -97,7 +99,8 @@ public final class Dialogues {
         }
         int variant = sp.getRandom().nextInt(npc.equals("wandering_trader") ? 1 : VARIANTS);
         if (t instanceof AbstractVillager av) {
-            av.playSound(t instanceof Angelano ? SoundEvents.AMETHYST_BLOCK_CHIME : SoundEvents.VILLAGER_AMBIENT, 1.0F, 1.0F);
+            av.playSound(t instanceof Angelano ? SoundEvents.AMETHYST_BLOCK_CHIME
+                    : t instanceof com.xpeak.snowsmc.aqua.Acualdeano ? SoundEvents.BUBBLE_COLUMN_BUBBLE_POP : SoundEvents.VILLAGER_AMBIENT, 1.0F, 1.0F);
             av.getLookControl().setLookAt(sp, 30.0F, 30.0F);
         }
         V4Network.sendDialogue(sp, t.getId(), npc, variant, canTrade(t) ? 1 : 0, "", 0, 0, 0);

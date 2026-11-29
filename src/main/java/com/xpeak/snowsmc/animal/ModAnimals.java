@@ -53,7 +53,9 @@ public final class ModAnimals {
 
     private static EntityType<?> build(AnimalSpec s) {
         EntityType.Builder<? extends Mob> b;
-        if (s.isMonster() && s.flying()) {
+        if (s.swims()) {
+            b = EntityType.Builder.<SnowSwimmer>of(SnowSwimmer::new, s.category());
+        } else if (s.isMonster() && s.flying()) {
             b = EntityType.Builder.<SnowFlyingMonster>of(SnowFlyingMonster::new, s.category());
         } else if (s.isMonster()) {
             b = EntityType.Builder.<SnowMonster>of(SnowMonster::new, s.category());
@@ -82,7 +84,7 @@ public final class ModAnimals {
     public static void attributes(EntityAttributeCreationEvent event) {
         for (AnimalSpec s : AnimalSpecs.ALL) {
             EntityType<? extends LivingEntity> t = (EntityType<? extends LivingEntity>) type(s.id());
-            event.put(t, s.isMonster() ? SnowMonster.attributes(s).build() : SnowAnimal.attributes(s).build());
+            event.put(t, s.swims() ? SnowSwimmer.attributes(s).build() : s.isMonster() ? SnowMonster.attributes(s).build() : SnowAnimal.attributes(s).build());
         }
     }
 
@@ -90,6 +92,12 @@ public final class ModAnimals {
     public static void spawnPlacements(SpawnPlacementRegisterEvent event) {
         for (AnimalSpec s : AnimalSpecs.ALL) {
             EntityType t = type(s.id());
+            if (s.swims()) {
+                event.register(t, SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                        (SpawnPlacements.SpawnPredicate) (et, level, reason, pos, random) -> SnowSwimmer.canSpawn(level, pos),
+                        SpawnPlacementRegisterEvent.Operation.REPLACE);
+                continue;
+            }
             event.register(t, SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                     (SpawnPlacements.SpawnPredicate) (et, level, reason, pos, random) -> canSpawn(s, (ServerLevelAccessor) level, reason, pos, random),
                     SpawnPlacementRegisterEvent.Operation.REPLACE);

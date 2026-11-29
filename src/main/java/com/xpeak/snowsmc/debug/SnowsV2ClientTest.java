@@ -415,6 +415,7 @@ final class SnowsV2ClientTest {
                             BlockState s = l.getBlockState(sp2);
                             if (s.getBlock() instanceof ThresholdSocketBlock) ThresholdSocketBlock.fill(l, sp2, s);
                         }
+                        com.xpeak.snowsmc.story.ThresholdLockBlock.unlock(l, o.offset(ThresholdPortal.LOCK[0], 1, ThresholdPortal.LOCK[1]));
                         flag = l.getBlockState(o.offset(0, 1, 0)).is(StoryContent.THRESHOLD_PORTAL.get());
                     });
                     index -= 1000;

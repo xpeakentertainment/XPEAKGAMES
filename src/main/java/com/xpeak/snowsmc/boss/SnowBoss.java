@@ -74,6 +74,32 @@ public class SnowBoss extends Monster implements SnowCreature {
         }
     }
 
+    /** Jefes que viven en el agua (el Kraken): respiran bajo el agua y nadan en ella. */
+    public boolean aquatic() {
+        return "kraken".equals(def().id());
+    }
+
+    @Override
+    public boolean canBreatheUnderwater() {
+        return aquatic() || super.canBreatheUnderwater();
+    }
+
+    @Override
+    public boolean isPushedByFluid() {
+        return !aquatic() && super.isPushedByFluid();
+    }
+
+    @Override
+    public void travel(net.minecraft.world.phys.Vec3 input) {
+        if (aquatic() && this.isEffectiveAi() && this.isInWater()) {
+            this.moveRelative(this.getTarget() != null ? 0.05F : 0.03F, input);
+            this.move(net.minecraft.world.entity.MoverType.SELF, this.getDeltaMovement());
+            this.setDeltaMovement(this.getDeltaMovement().scale(0.88D));
+        } else {
+            super.travel(input);
+        }
+    }
+
     public BossDef def() {
         if (def == null) {
             ResourceLocation key = ForgeRegistries.ENTITY_TYPES.getKey(getType());

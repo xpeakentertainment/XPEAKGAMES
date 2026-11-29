@@ -49,6 +49,7 @@
   "snowsmc:block_breaker",
   "snowsmc:block_placer",
   "snowsmc:conveyor_belt",
-  "snowsmc:fan"
+  "snowsmc:fan",
+  "snowsmc:abyssal_rock"
  ]
 }

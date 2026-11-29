@@ -1,0 +1,28 @@
+{
+ "type": "snowsmc:aquaria",
+ "generator": {
+  "type": "minecraft:flat",
+  "settings": {
+   "biome": "snowsmc:aquaria",
+   "layers": [
+    {
+     "block": "minecraft:bedrock",
+     "height": 1
+    },
+    {
+     "block": "snowsmc:abyssal_rock",
+     "height": 158
+    },
+    {
+     "block": "minecraft:bedrock",
+     "height": 1
+    }
+   ],
+   "lakes": false,
+   "features": true,
+   "structure_overrides": [
+    "snowsmc:aquaria_zone"
+   ]
+  }
+ }
+}

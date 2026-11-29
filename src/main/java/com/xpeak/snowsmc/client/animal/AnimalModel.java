@@ -73,7 +73,14 @@ public class AnimalModel<T extends Mob & SnowCreature> extends HierarchicalModel
         }
 
         ModelPart wl = p("wing_l"), wr = p("wing_r");
-        if (wl != null && wr != null) {
+        boolean swims = entity.spec().swims();
+        boolean inWater = entity.isInWater();
+        if (swims && wl != null && wr != null) {
+            // mantas y rayas: las alas ondulan despacio
+            float f = Mth.sin(age * 0.15F) * (inWater ? 0.4F : 0.08F);
+            wl.zRot += f;
+            wr.zRot -= f;
+        } else if (wl != null && wr != null) {
             if (flying) {
                 boolean insect = entity.spec().kind() == com.xpeak.snowsmc.animal.AnimalSpec.Kind.HOVER;
                 float f = Mth.sin(age * (insect ? 2.6F : 0.9F)) * (insect ? 0.6F : 0.9F);
@@ -111,8 +118,21 @@ public class AnimalModel<T extends Mob & SnowCreature> extends HierarchicalModel
             }
         }
         ModelPart body = p("body");
-        if (body != null && entity.spec().id().equals("void_jellyfish")) {
+        String sid = entity.spec().id();
+        if (body != null && (sid.equals("void_jellyfish") || sid.equals("jellyfish") || sid.equals("abyssal_jelly"))) {
             body.y += Mth.sin(age * 0.1F) * 0.6F;
+        }
+        if (swims) {
+            // nadando: el cuerpo sigue la inclinacion, la cola y las aletas se mueven mas; fuera del agua se tumba de lado
+            if (body != null && inWater && p("tentacle1") == null) body.xRot += headPitch * Mth.DEG_TO_RAD;
+            if (tail != null) tail.yRot += Mth.sin(age * 0.45F) * 0.22F * (inWater ? 1.0F : 2.5F);
+            if (tail2 != null) tail2.yRot += Mth.sin(age * 0.45F - 0.9F) * 0.3F * (inWater ? 1.0F : 2.5F);
+            ModelPart fl = p("fin_l"), fr = p("fin_r");
+            if (fl != null) fl.zRot += Mth.sin(age * 0.35F) * 0.3F;
+            if (fr != null) fr.zRot -= Mth.sin(age * 0.35F) * 0.3F;
+            ModelPart lure = p("lure");
+            if (lure != null) lure.xRot += Mth.sin(age * 0.08F) * 0.15F;
+            if (!inWater && body != null) body.zRot += 1.4F;
         }
         if (entity instanceof com.xpeak.snowsmc.boss.SnowBoss boss) bossPose(boss, age);
         // habitantes del cielo: la aureola flota, las alas se mueven al respirar y el Godlem levanta los brazos al dar un regalo
@@ -145,6 +165,12 @@ public class AnimalModel<T extends Mob & SnowCreature> extends HierarchicalModel
             }
             ModelPart cape = p("cape");
             if (cape != null) cape.xRot += 0.08F + Mth.sin(age * 0.06F) * 0.05F + amt * 0.3F;
+        }
+        if (entity instanceof com.xpeak.snowsmc.aqua.CoralGolem g && g.attackTicks() > 0) {
+            ModelPart al = p("arm_l"), ar = p("arm_r");
+            float k = g.attackTicks() / 10.0F;
+            if (al != null) al.xRot = -2.0F + 1.5F * (1.0F - k);
+            if (ar != null) ar.xRot = -2.0F + 1.5F * (1.0F - k);
         }
         if (sitting) {
             this.root.y += 3.0F;

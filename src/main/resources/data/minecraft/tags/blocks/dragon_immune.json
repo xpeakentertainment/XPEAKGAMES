@@ -9,6 +9,13 @@
   "snowsmc:abyss_stone",
   "snowsmc:abyss_bricks",
   "snowsmc:sky_gate",
-  "snowsmc:sky_return_gate"
+  "snowsmc:sky_return_gate",
+  "snowsmc:threshold_lock",
+  "snowsmc:vault_seal",
+  "snowsmc:vault_brazier",
+  "snowsmc:keeper_altar",
+  "snowsmc:bubble_membrane",
+  "snowsmc:aqua_portal",
+  "snowsmc:aqua_return_portal"
  ]
 }

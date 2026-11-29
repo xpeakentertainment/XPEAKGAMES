@@ -30,6 +30,9 @@ public class SnowsMod {
         com.xpeak.snowsmc.redstone.RedstoneContent.init();
         com.xpeak.snowsmc.jetpack.JetpackContent.init();
         com.xpeak.snowsmc.sky.SkyContent.init();
+        // v5: la Llave Umbral y Aquaria (la dimension acuatica)
+        com.xpeak.snowsmc.story.VaultContent.init();
+        com.xpeak.snowsmc.aqua.AquaContent.init();
         ModBlocks.BLOCKS.register(bus);
         ModItems.ITEMS.register(bus);
         ModEntities.ENTITIES.register(bus);
@@ -49,6 +52,7 @@ public class SnowsMod {
         bus.addListener(com.xpeak.snowsmc.boss.ModBosses::attributes);
         bus.addListener(com.xpeak.snowsmc.animal.ModAnimals::attributes);
         bus.addListener(com.xpeak.snowsmc.sky.SkyContent::attributes);
+        bus.addListener(com.xpeak.snowsmc.aqua.AquaContent::attributes);
         bus.addListener(com.xpeak.snowsmc.animal.ModAnimals::spawnPlacements);
         bus.addListener(this::commonSetup);
         bus.addListener(ModEntities::registerAttributes);

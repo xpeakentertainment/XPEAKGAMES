@@ -76,6 +76,13 @@ public final class ClientSetup {
         event.registerEntityRenderer(com.xpeak.snowsmc.sky.SkyContent.GODLEM.get(),
                 ctx -> new com.xpeak.snowsmc.client.animal.AnimalRenderer<>(ctx, god.id(), god.modelScale(), god.width(), god.glow()));
         event.registerEntityRenderer(com.xpeak.snowsmc.sky.SkyContent.BUBBLE.get(), SkyClient.BubbleRenderer::new);
+        // v5: habitantes de Aquaria
+        var acu = com.xpeak.snowsmc.aqua.Acualdeano.SPEC;
+        event.registerEntityRenderer(com.xpeak.snowsmc.aqua.AquaContent.ACUALDEANO.get(),
+                ctx -> new com.xpeak.snowsmc.client.animal.AnimalRenderer<>(ctx, acu.id(), acu.modelScale(), acu.width(), acu.glow()));
+        var cg = com.xpeak.snowsmc.aqua.CoralGolem.SPEC;
+        event.registerEntityRenderer(com.xpeak.snowsmc.aqua.AquaContent.CORAL_GOLEM.get(),
+                ctx -> new com.xpeak.snowsmc.client.animal.AnimalRenderer<>(ctx, cg.id(), cg.modelScale(), cg.width(), cg.glow()));
         for (var spec : com.xpeak.snowsmc.animal.ModAnimals.SPECS.values()) {
             @SuppressWarnings("unchecked")
             net.minecraft.world.entity.EntityType<net.minecraft.world.entity.Mob> type =
@@ -102,7 +109,7 @@ public final class ClientSetup {
         event.registerLayerDefinition(RobotArmModel.V2_LEFT, () -> RobotArmModel.createV2(false));
         event.registerLayerDefinition(HarpoonRenderer.LAYER, HarpoonRenderer::createLayer);
         event.registerLayerDefinition(JetpackClient.LAYER, JetpackClient::createLayer);
-        for (String id : new String[]{"angelano", "iron_godlem"})
+        for (String id : new String[]{"angelano", "iron_godlem", "acualdeano", "coral_golem"})
             event.registerLayerDefinition(com.xpeak.snowsmc.client.animal.AnimalModelLoader.layer(id), () -> com.xpeak.snowsmc.client.animal.AnimalModelLoader.load(id));
         for (String id : com.xpeak.snowsmc.animal.ModAnimals.SPECS.keySet())
             event.registerLayerDefinition(com.xpeak.snowsmc.client.animal.AnimalModelLoader.layer(id), () -> com.xpeak.snowsmc.client.animal.AnimalModelLoader.load(id));

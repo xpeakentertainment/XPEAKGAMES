@@ -1,0 +1,14 @@
+{
+ "structures": [
+  {
+   "structure": "snowsmc:sunken_shrine",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 14,
+  "separation": 5,
+  "salt": 63410227
+ }
+}

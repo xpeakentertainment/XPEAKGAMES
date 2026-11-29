@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "lit=false": {
+   "model": "snowsmc:block/vault_brazier"
+  },
+  "lit=true": {
+   "model": "snowsmc:block/vault_brazier_lit"
+  }
+ }
+}

@@ -155,6 +155,29 @@ public final class ModCreativeTabs {
             })
             .build());
 
+    public static final RegistryObject<CreativeModeTab> AQUA = TABS.register("aquaria", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.snowsmc.aquaria"))
+            .withTabsBefore(SKY.getId())
+            .icon(() -> new ItemStack(com.xpeak.snowsmc.aqua.AquaContent.BUBBLE_HELMET.get()))
+            .displayItems((params, out) -> {
+                for (String id : new String[]{"abyssal_rock", "bubble_membrane", "aqua_portal", "aqua_return_portal"})
+                    out.accept(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("snowsmc", id)));
+                out.accept(com.xpeak.snowsmc.aqua.AquaContent.AIR_KELP.get());
+                out.accept(com.xpeak.snowsmc.aqua.AquaContent.BUBBLE_HELMET.get());
+                out.accept(com.xpeak.snowsmc.aqua.AquaContent.ACUALDEANO_EGG.get());
+                out.accept(com.xpeak.snowsmc.aqua.AquaContent.CORAL_GOLEM_EGG.get());
+                for (String id : new String[]{"shark", "jellyfish", "manta_ray", "seahorse", "octopus", "anglerfish", "electric_eel", "abyssal_jelly"})
+                    out.accept(com.xpeak.snowsmc.animal.ModAnimals.EGGS.get(id).get());
+                out.accept(com.xpeak.snowsmc.boss.ModBosses.EGGS.get("kraken").get());
+                // la Llave Umbral
+                out.accept(com.xpeak.snowsmc.story.VaultContent.THRESHOLD_KEY.get());
+                out.accept(com.xpeak.snowsmc.story.VaultContent.VAULT_COMPASS.get());
+                for (String id : new String[]{"threshold_lock", "vault_brazier", "vault_seal", "keeper_altar"})
+                    out.accept(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("snowsmc", id)));
+                out.accept(com.xpeak.snowsmc.boss.ModBosses.EGGS.get("key_keeper").get());
+            })
+            .build());
+
     public static void addToVanillaTabs(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.REDSTONE_BLOCKS)
             for (var it : com.xpeak.snowsmc.redstone.RedstoneContent.ITEMS.values()) event.accept(it);
@@ -170,6 +193,8 @@ public final class ModCreativeTabs {
             for (var egg : com.xpeak.snowsmc.boss.ModBosses.EGGS.values()) event.accept(egg);
             event.accept(com.xpeak.snowsmc.sky.SkyContent.ANGELANO_EGG);
             event.accept(com.xpeak.snowsmc.sky.SkyContent.GODLEM_EGG);
+            event.accept(com.xpeak.snowsmc.aqua.AquaContent.ACUALDEANO_EGG);
+            event.accept(com.xpeak.snowsmc.aqua.AquaContent.CORAL_GOLEM_EGG);
         }
     }
 

@@ -1,0 +1,82 @@
+{
+ "has_precipitation": false,
+ "temperature": 0.6,
+ "downfall": 0.5,
+ "effects": {
+  "sky_color": 666170,
+  "fog_color": 670282,
+  "water_color": 2076872,
+  "water_fog_color": 674394,
+  "grass_color": 3844240,
+  "foliage_color": 3844240,
+  "particle": {
+   "options": {
+    "type": "minecraft:underwater"
+   },
+   "probability": 0.006
+  },
+  "music": {
+   "sound": "minecraft:music.under_water",
+   "min_delay": 6000,
+   "max_delay": 12000,
+   "replace_current_music": false
+  },
+  "mood_sound": {
+   "sound": "minecraft:ambient.underwater.loop.additions.rare",
+   "tick_delay": 6000,
+   "block_search_extent": 8,
+   "offset": 2.0
+  }
+ },
+ "spawners": {
+  "water_ambient": [
+   {
+    "type": "minecraft:tropical_fish",
+    "weight": 25,
+    "minCount": 4,
+    "maxCount": 8
+   },
+   {
+    "type": "minecraft:cod",
+    "weight": 10,
+    "minCount": 3,
+    "maxCount": 6
+   }
+  ],
+  "underground_water_creature": [
+   {
+    "type": "minecraft:glow_squid",
+    "weight": 10,
+    "minCount": 2,
+    "maxCount": 4
+   }
+  ],
+  "monster": [
+   {
+    "type": "minecraft:drowned",
+    "weight": 5,
+    "minCount": 1,
+    "maxCount": 2
+   }
+  ]
+ },
+ "spawn_costs": {},
+ "carvers": {
+  "air": []
+ },
+ "features": [
+  [
+   "snowsmc:aqua_caves"
+  ],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  []
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": [
+  "minecraft:soul_sand_valley"
+ ],
+ "spawners": {
+  "type": "snowsmc:soul_moth",
+  "weight": 30,
+  "minCount": 2,
+  "maxCount": 4
+ }
+}

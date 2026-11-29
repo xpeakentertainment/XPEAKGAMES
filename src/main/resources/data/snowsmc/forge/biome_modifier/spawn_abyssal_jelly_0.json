@@ -1,0 +1,12 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": [
+  "snowsmc:aquaria"
+ ],
+ "spawners": {
+  "type": "snowsmc:abyssal_jelly",
+  "weight": 10,
+  "minCount": 1,
+  "maxCount": 3
+ }
+}

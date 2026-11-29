@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "food",
+ "ingredients": [
+  {
+   "item": "minecraft:dried_kelp"
+  },
+  {
+   "item": "minecraft:dried_kelp"
+  },
+  {
+   "item": "minecraft:prismarine_crystals"
+  }
+ ],
+ "result": {
+  "item": "snowsmc:air_kelp",
+  "count": 2
+ }
+}

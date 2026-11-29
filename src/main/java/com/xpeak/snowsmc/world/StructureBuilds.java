@@ -22,7 +22,7 @@ import java.util.Map;
 
 /** Las construcciones de todas las estructuras de Snow's MC+. */
 public final class StructureBuilds {
-    public enum Placement { SURFACE, UNDERGROUND, NETHER, END_FLOATING, DEEP, SKY }
+    public enum Placement { SURFACE, UNDERGROUND, NETHER, END_FLOATING, DEEP, SKY, OCEAN_FLOOR, AQUA }
 
     public record Info(Placement placement, int radius, int up, int down) {}
 
@@ -57,6 +57,10 @@ public final class StructureBuilds {
         // v4: la Sky Stairway (hasta el techo del mundo) y las aldeas de nubes de la dimension del cielo
         INFO.put("sky_stairway", new Info(Placement.SURFACE, 16, 270, 14));
         INFO.put("sky_village", new Info(Placement.SKY, 28, 12, 10));
+        // v5: la Boveda del Guardian (cuevas profundas), el Santuario Hundido (fondo del mar) y las zonas de Aquaria
+        INFO.put("keeper_vault", new Info(Placement.DEEP, 26, 13, 3));
+        INFO.put("sunken_shrine", new Info(Placement.OCEAN_FLOOR, 7, 8, 9));
+        INFO.put("aquaria_zone", new Info(Placement.AQUA, 46, 40, 10));
     }
 
     public static final List<String> KINDS = List.copyOf(INFO.keySet());
@@ -104,6 +108,9 @@ public final class StructureBuilds {
             case "trial_chamber" -> StructureBuilds3.trialChamber(b);
             case "sky_stairway" -> StructureBuilds4.skyStairway(b);
             case "sky_village" -> StructureBuilds4.skyVillage(b);
+            case "keeper_vault" -> StructureBuilds5.keeperVault(b);
+            case "sunken_shrine" -> StructureBuilds5.sunkenShrine(b);
+            case "aquaria_zone" -> StructureBuilds5.aquariaZone(b);
             default -> { }
         }
     }

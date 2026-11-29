@@ -84,6 +84,8 @@ public class SceneScreen extends Screen {
             case FIRST_BOSS -> SoundEvents.RAVAGER_ROAR;
             case SKY_STAIRWAY -> SoundEvents.BEACON_POWER_SELECT;
             case SKY_REALM -> SoundEvents.AMETHYST_BLOCK_RESONATE;
+            case KEEPER_VAULT -> SoundEvents.WARDEN_HEARTBEAT;
+            case AQUARIA -> SoundEvents.CONDUIT_ACTIVATE;
         };
     }
 
@@ -93,7 +95,7 @@ public class SceneScreen extends Screen {
         for (int dy = -1; dy <= 1; dy++) {
             BlockPos b = BlockPos.containing(c.x, c.y + dy * 0.6, c.z);
             if (!mc.level.getBlockState(b).getCollisionShape(mc.level, b).isEmpty()) return false;
-            if (!mc.level.getFluidState(b).isEmpty() && scene != SceneId.NETHER) return false;
+            if (!mc.level.getFluidState(b).isEmpty() && scene != SceneId.NETHER && scene != SceneId.AQUARIA) return false;
         }
         return true;
     }
@@ -110,6 +112,8 @@ public class SceneScreen extends Screen {
             case OUTER_END -> { rMax = 36; hMax = 20; }
             case SKY_STAIRWAY -> { rMax = 22; hMax = 26; }
             case SKY_REALM, VILLAGE -> { rMax = 18; hMax = 10; }
+            case AQUARIA -> { rMax = 14; hMax = 4; }
+            case KEEPER_VAULT -> { rMax = 9; hMax = 3; }
             case END -> { rMax = 22; hMax = 16; }
             case NETHER -> { rMax = 16; hMax = 9; }
             default -> { rMax = 11; hMax = 5; }

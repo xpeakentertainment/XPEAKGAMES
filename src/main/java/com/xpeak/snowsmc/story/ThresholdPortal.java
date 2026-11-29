@@ -20,9 +20,20 @@ public final class ThresholdPortal {
     /** Ladrillos lisos del marco (sin hueco). */
     public static final int[][] PLAIN = {{0, -2}, {0, 2}, {-2, -1}, {-2, 1}, {2, -1}, {2, 1}, {-2, -2}, {2, -2}, {-2, 2}, {2, 2}};
 
+    /** Version 5: la Cerradura del Umbral ocupa el ladrillo del centro del lado por el que se sube (el de las escaleras). */
+    public static final int[] LOCK = {0, -2};
+
+    /** Cerradura del marco girado r cuartos de vuelta. */
+    public static int[] lock(int r) {
+        return rot(LOCK[0], LOCK[1], r);
+    }
+
     /** Hueco i del marco girado r cuartos de vuelta (las estructuras se generan giradas). */
     public static int[] socket(int i, int r) {
-        int x = SOCKETS[i][0], z = SOCKETS[i][1];
+        return rot(SOCKETS[i][0], SOCKETS[i][1], r);
+    }
+
+    private static int[] rot(int x, int z, int r) {
         return switch (r & 3) {
             case 1 -> new int[]{-z, x};
             case 2 -> new int[]{-x, -z};
@@ -31,7 +42,10 @@ public final class ThresholdPortal {
         };
     }
 
-    /** Busca el centro de un marco que contenga este hueco y, si las 6 gemas estan puestas, abre el portal. */
+    /**
+     * Busca el centro de un marco que contenga este hueco y, si las 6 gemas estan puestas y la cerradura abierta, abre el portal.
+     * Si solo faltaba la llave, avisa de que el portal esta sellado.
+     */
     public static boolean tryOpen(Level level, BlockPos socket) {
         for (int r = 0; r < 4; r++)
             for (int i = 0; i < SOCKETS.length; i++) {
@@ -41,8 +55,55 @@ public final class ThresholdPortal {
                     open(level, center);
                     return true;
                 }
+                if (gemsComplete(level, center, r)) {
+                    sealed(level, center);
+                    return false;
+                }
             }
         return false;
+    }
+
+    /** Desde la cerradura: abre el portal si el marco tiene las 6 gemas. */
+    public static boolean tryOpenFromLock(Level level, BlockPos lockPos) {
+        for (int r = 0; r < 4; r++) {
+            int[] o = lock(r);
+            BlockPos center = lockPos.offset(-o[0], 0, -o[1]);
+            if (complete(level, center, r)) {
+                open(level, center);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Marcos antiguos (de antes de la version 5, sin cerradura): si el bloque pulsado es parte de un marco con las 6 gemas,
+     * devuelve donde va la cerradura (para ponerla abierta con la llave). Null si no hay marco completo.
+     */
+    @javax.annotation.Nullable
+    public static BlockPos lockForOldFrame(Level level, BlockPos clicked) {
+        List<int[]> offs = new ArrayList<>();
+        java.util.Collections.addAll(offs, SOCKETS);
+        java.util.Collections.addAll(offs, PLAIN);
+        for (int r = 0; r < 4; r++)
+            for (int[] o0 : offs) {
+                int[] o = rot(o0[0], o0[1], r);
+                BlockPos center = clicked.offset(-o[0], 0, -o[1]);
+                if (gemsComplete(level, center, r)) {
+                    int[] l = lock(r);
+                    BlockPos lp = center.offset(l[0], 0, l[1]);
+                    if (!(level.getBlockState(lp).getBlock() instanceof ThresholdLockBlock)) return lp;
+                }
+            }
+        return null;
+    }
+
+    private static void sealed(Level level, BlockPos center) {
+        level.playSound(null, center, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 1.0F, 0.5F);
+        if (level instanceof ServerLevel sl)
+            for (ServerPlayer p : sl.players())
+                if (p.blockPosition().distSqr(center) < 32 * 32)
+                    p.sendSystemMessage(Component.translatable("snowsmc.story.portal_sealed").withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE));
     }
 
     public static boolean complete(Level level, BlockPos center) {
@@ -50,7 +111,16 @@ public final class ThresholdPortal {
         return false;
     }
 
+    /** Las 6 gemas puestas y la cerradura abierta. */
     public static boolean complete(Level level, BlockPos center, int r) {
+        if (!gemsComplete(level, center, r)) return false;
+        int[] l = lock(r);
+        BlockState ls = level.getBlockState(center.offset(l[0], 0, l[1]));
+        return ls.getBlock() instanceof ThresholdLockBlock && ls.getValue(ThresholdLockBlock.UNLOCKED);
+    }
+
+    /** Las 6 gemas estan en sus huecos (falte o no la llave). */
+    public static boolean gemsComplete(Level level, BlockPos center, int r) {
         ThresholdGem[] gems = ThresholdGem.values();
         for (int i = 0; i < SOCKETS.length; i++) {
             int[] o = socket(i, r);

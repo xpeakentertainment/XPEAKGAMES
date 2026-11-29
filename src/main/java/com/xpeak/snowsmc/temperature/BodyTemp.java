@@ -120,6 +120,8 @@ public final class BodyTemp {
             t = 1.5F; // en el cielo siempre se esta a gusto
         } else if (dim == com.xpeak.snowsmc.limbo.Limbo.LIMBO) {
             t = -3.0F;
+        } else if (dim == com.xpeak.snowsmc.aqua.AquaRealm.LEVEL) {
+            t = 6.0F; // Aquaria: agua templada (con el -6 de estar en el agua queda a gusto)
         } else {
             Biome biome = l.getBiome(pos).value();
             float base = biome.getBaseTemperature();

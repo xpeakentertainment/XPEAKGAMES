@@ -1,0 +1,12 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": [
+  "minecraft:warm_ocean"
+ ],
+ "spawners": {
+  "type": "snowsmc:seahorse",
+  "weight": 10,
+  "minCount": 2,
+  "maxCount": 3
+ }
+}

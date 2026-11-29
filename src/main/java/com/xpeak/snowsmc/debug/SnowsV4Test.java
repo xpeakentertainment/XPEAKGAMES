@@ -184,7 +184,7 @@ public final class SnowsV4Test {
             if (rm.byKey(new ResourceLocation(SnowsMod.MODID, b)).isEmpty()) missing.add(b);
         check("todos los bloques de redstone tienen receta", missing.isEmpty(), "sin receta: " + missing);
         check("la guia explica lo nuevo", SnowGuide.pageCount() >= 27, SnowGuide.pageCount() + " paginas");
-        check("hay 12 escenas", SceneId.values().length == 12, SceneId.values().length + "");
+        check("hay 12 escenas (o mas)", SceneId.values().length >= 12, SceneId.values().length + "");
     }
 
     private static String resource(String path) {

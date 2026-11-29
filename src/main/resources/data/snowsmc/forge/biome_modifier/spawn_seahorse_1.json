@@ -1,0 +1,12 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": [
+  "snowsmc:aquaria"
+ ],
+ "spawners": {
+  "type": "snowsmc:seahorse",
+  "weight": 10,
+  "minCount": 2,
+  "maxCount": 4
+ }
+}
