@@ -63,6 +63,7 @@ final class SnowsV4ClientTest {
     private static final List<Integer> spawned = new ArrayList<>();
     private static final String[] SCENES4 = {"first_night", "diamonds", "first_boss", "sky_stairway", "sky_realm", "village"};
     private static final int SX = 17300, SZ = 3000;
+    private static int oldFov = -1;
 
     private static void tp(ServerPlayer sp, ServerLevel l, double x, double y, double z, float yaw, float pitch) {
         if (sp.level() != l) sp.teleportTo(l, x, y, z, yaw, pitch);
@@ -465,7 +466,8 @@ final class SnowsV4ClientTest {
                 server(sp -> {
                     ServerLevel ow = sp.server.overworld();
                     for (int cx = (SX - 40) >> 4; cx <= (SX + 40) >> 4; cx++) for (int cz = (SZ - 40) >> 4; cz <= (SZ + 40) >> 4; cz++) ow.getChunk(cx, cz);
-                    groundY = ow.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, SX + 14, SZ);
+                    // el suelo se mide fuera del anillo de nubes de arriba (radio 9-15) y de las nubes sueltas (hasta ~20)
+                    groundY = ow.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, SX + 26, SZ);
                     creative(sp);
                     tp(sp, ow, SX + 16.5, groundY + 2, SZ - 13.5, 50F, -35F);
                     // y una Sky Stairway natural (para su escena)
@@ -494,19 +496,25 @@ final class SnowsV4ClientTest {
             case 420 -> {
                 if (!after(4)) return;
                 shot("122_sky_stairway_desde_abajo");
-                server(sp -> tp(sp, sp.server.overworld(), SX + 46.5, groundY + 70, SZ + 30.5, 0F, 0F));
+                // vista entera: a ~80 bloques (dentro de la distancia de render) y a media altura de la escalera
+                server(sp -> tp(sp, sp.server.overworld(), SX + 60.5, (groundY + 306) / 2.0, SZ + 55.5, 0F, 0F));
                 step = 451;
                 waitStart = t;
             }
             case 451 -> {
                 if (!after(140)) return;
-                look(new Vec3(SX + 0.5, groundY + 110, SZ + 0.5));
+                look(new Vec3(SX + 0.5, (groundY + 306) / 2.0 + 4, SZ + 0.5));
+                oldFov = mc.options.fov().get();
+                mc.options.fov().set(110);
+                mc.options.hideGui = true;
                 step = 452;
                 waitStart = t;
             }
             case 452 -> {
-                if (!after(4)) return;
+                if (!after(30)) return; // tiempo para que se dibujen los trozos que entran en el campo de vision
                 shot("123_sky_stairway_entera");
+                if (oldFov > 0) mc.options.fov().set(oldFov);
+                mc.options.hideGui = false;
                 step = 453;
                 waitStart = t;
             }
