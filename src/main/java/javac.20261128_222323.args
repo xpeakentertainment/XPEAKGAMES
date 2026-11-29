@@ -1,8 +1,0 @@
--proc:none
--d
-/tmp/jc
--sourcepath
-.
-com/xpeak/snowsmc/debug/SnowsV2ClientTest.java
-com/xpeak/snowsmc/debug/SnowsV2Test.java
-com/xpeak/snowsmc/boss/VoidbornEntity.java

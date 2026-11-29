@@ -1,9 +1,0 @@
--proc:none
--d
-/tmp/jc
--sourcepath
-.
-com/xpeak/snowsmc/debug/SnowsV2Test.java
-com/xpeak/snowsmc/debug/SnowsV2ClientTest.java
-com/xpeak/snowsmc/robot/RobotArmsV2.java
-com/xpeak/snowsmc/world/StructureBuilds2.java
