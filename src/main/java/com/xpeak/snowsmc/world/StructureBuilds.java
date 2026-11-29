@@ -22,7 +22,7 @@ import java.util.Map;
 
 /** Las construcciones de todas las estructuras de Snow's MC+. */
 public final class StructureBuilds {
-    public enum Placement { SURFACE, UNDERGROUND, NETHER, END_FLOATING }
+    public enum Placement { SURFACE, UNDERGROUND, NETHER, END_FLOATING, DEEP }
 
     public record Info(Placement placement, int radius, int up, int down) {}
 
@@ -52,6 +52,8 @@ public final class StructureBuilds {
         INFO.put("ancient_grove", new Info(Placement.SURFACE, 16, 16, 2));
         INFO.put("salt_pyramid", new Info(Placement.SURFACE, 16, 16, 2));
         INFO.put("threshold_citadel", new Info(Placement.END_FLOATING, 23, 15, 13));
+        // v3: la Camara de Pruebas (en 1.20.1 no existen las de Mojang)
+        INFO.put("trial_chamber", new Info(Placement.DEEP, 22, 12, 3));
     }
 
     public static final List<String> KINDS = List.copyOf(INFO.keySet());
@@ -95,6 +97,7 @@ public final class StructureBuilds {
             case "ancient_grove" -> StructureBuilds2.ancientGrove(b);
             case "salt_pyramid" -> StructureBuilds2.saltPyramid(b);
             case "threshold_citadel" -> StructureBuilds2.thresholdCitadel(b);
+            case "trial_chamber" -> StructureBuilds3.trialChamber(b);
             default -> { }
         }
     }

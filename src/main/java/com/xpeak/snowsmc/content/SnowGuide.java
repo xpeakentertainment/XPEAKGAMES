@@ -44,7 +44,10 @@ public final class SnowGuide {
             "§lJefes§r\n\nCada bioma nuevo esconde una guarida con un jefe: Titán Glacial, Wyrm de Magma, Guardián del Otoño y Faraón de Sal.\n\nTienen barra de vida y 8 ataques cada uno.",
             "§l§4La historia§r\n\nEn el Nether hay 6 santuarios. En cada uno vive un jefe que guarda una §6Gema del Umbral§r: Ascua, Sangre, Ceniza, Alma, Hueso y Espora.",
             "§l§4El Umbral§r\n\nCon un Ojo del Umbral (ojo de Ender + peridoto + polvo de blaze) busca en el End la §5Ciudadela del Umbral§r.\n\nEn ella está el portal de ladrillos rojos con 6 huecos.",
-            "§l§5The Outer End§r\n\nPon las 6 gemas y el portal se abrirá. Al otro lado solo hay una isla... y §4The Voidborn One§r te espera.\n\nPrepárate bien. ¡Que lo disfrutes!"
+            "§l§5The Outer End§r\n\nPon las 6 gemas y el portal se abrirá. Al otro lado solo hay una isla... y §4The Voidborn One§r te espera.\n\nPrepárate bien.",
+            "§l§9La sed§r\n\nAhora también tienes sed: las gotas encima del hambre. Baja la mitad de rápido que el hambre.\n\nLlena un frasco de agua y bébelo... pero el agua sin purificar puede sentarte mal.",
+            "§l§9Agua purificada§r\n\nCocina el frasco de agua en un horno, un ahumador o una hoguera: tendrás agua purificada (6 gotas).\n\n§6Bebida energética§r: agua purificada + azúcar. 10 gotas y velocidad durante un minuto.",
+            "§lMás vida§r\n\n- Las antorchas, faroles y lava alumbran si las llevas en la mano.\n- Animaciones nuevas: correr, saltar, comer, mobs y animales.\n- Escenas la primera vez que llegas al Nether, una fortaleza, el End, la Ciudad Antigua, la Cámara de Pruebas y The Outer End.\n\n¡Que lo disfrutes!"
     );
 
     public static ItemStack create() {

@@ -1,0 +1,22 @@
+package com.xpeak.snowsmc.scene;
+
+/** Escenas que se ven la primera vez que llegas a un sitio. */
+public enum SceneId {
+    TRIAL_CHAMBER("trial_chamber"),
+    ANCIENT_CITY("ancient_city"),
+    NETHER("nether"),
+    NETHER_FORTRESS("nether_fortress"),
+    END("end"),
+    OUTER_END("outer_end");
+
+    public final String id;
+
+    SceneId(String id) {
+        this.id = id;
+    }
+
+    public static SceneId byIndex(int i) {
+        SceneId[] v = values();
+        return i >= 0 && i < v.length ? v[i] : NETHER;
+    }
+}

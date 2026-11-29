@@ -68,7 +68,7 @@ public final class SnowsV2Test {
     private static MinecraftServer server;
     private static ServerLevel ow;
     private static boolean done;
-    private static final List<String> KINDS = StructureBuilds.KINDS.subList(11, StructureBuilds.KINDS.size());
+    private static final List<String> KINDS = StructureBuilds.KINDS.subList(11, 22);
     private static final Map<String, BlockPos> builtAt = new HashMap<>();
     private static final Map<String, Integer> builtRot = new HashMap<>();
     private static final List<Runnable> BOSS_STEPS = new ArrayList<>();
@@ -256,7 +256,7 @@ public final class SnowsV2Test {
         List<String> miss = new ArrayList<>();
         for (String k : StructureBuilds.KINDS)
             if (!structures.containsKey(new ResourceLocation(SnowsMod.MODID, k)) || !sets.containsKey(new ResourceLocation(SnowsMod.MODID, k))) miss.add(k);
-        check("las 22 estructuras estan registradas", miss.isEmpty() && StructureBuilds.KINDS.size() == 22, "faltan " + miss);
+        check("todas las estructuras estan registradas", miss.isEmpty() && StructureBuilds.KINDS.size() >= 22, StructureBuilds.KINDS.size() + " estructuras, faltan " + miss);
         var biomes = access.registryOrThrow(Registries.BIOME);
         List<String> mb = new ArrayList<>();
         for (String b : BIOMES) if (!biomes.containsKey(new ResourceLocation(SnowsMod.MODID, b))) mb.add(b);

@@ -61,7 +61,7 @@ final class SnowsV2ClientTest {
     private static final List<String> BOSSES = new ArrayList<>();
     private static final String[] BIOMES = {"autumn_forest", "salt_flats", "fungal_grove", "glacier", "volcanic_highlands", "blood_wastes", "ash_plains",
             "spore_jungle"};
-    private static final List<String> KINDS = StructureBuilds.KINDS.subList(11, StructureBuilds.KINDS.size());
+    private static final List<String> KINDS = StructureBuilds.KINDS.subList(11, 22);
     private static volatile BlockPos citadel;
     private static int arm;
     private static final List<String> NEW = List.of("alpaca", "red_panda", "platypus", "tapir", "okapi", "warthog", "porcupine", "lynx",
@@ -94,6 +94,10 @@ final class SnowsV2ClientTest {
     }
 
     static void run(Minecraft mc) {
+        if (step >= 300) {
+            SnowsV3ClientTest.run(mc);
+            return;
+        }
         if (step >= 221 && step <= 227 && mc.level != null) aimAtBoss(mc); // la camara sigue al jefe
         switch (step) {
             // ---------------- jefes en fila (5 y 5)
@@ -868,7 +872,8 @@ final class SnowsV2ClientTest {
             }
             case 254 -> {
                 if (!after(10)) return;
-                finish(mc);
+                step = 300; // Snow's MC+ v3
+                waitStart = t;
             }
             default -> {
             }

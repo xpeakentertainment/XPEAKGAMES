@@ -25,6 +25,7 @@ public class SnowsMod {
         com.xpeak.snowsmc.animal.ModAnimals.init();
         com.xpeak.snowsmc.story.StoryContent.init();
         com.xpeak.snowsmc.boss.ModBosses.init();
+        com.xpeak.snowsmc.thirst.ThirstContent.init();
         ModBlocks.BLOCKS.register(bus);
         ModItems.ITEMS.register(bus);
         ModEntities.ENTITIES.register(bus);

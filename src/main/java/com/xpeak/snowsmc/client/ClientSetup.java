@@ -47,6 +47,7 @@ public final class ClientSetup {
                 event.getEntityModels().bakeLayer(RobotArmModel.EXTRA_RIGHT), event.getEntityModels().bakeLayer(RobotArmModel.V2_RIGHT));
         RobotClient.leftModel = new RobotArmModel(event.getEntityModels().bakeLayer(RobotArmModel.LEFT),
                 event.getEntityModels().bakeLayer(RobotArmModel.EXTRA_LEFT), event.getEntityModels().bakeLayer(RobotArmModel.V2_LEFT));
+        com.xpeak.snowsmc.client.anim.AnimSetup.onAddLayers(event);
         for (String skin : event.getSkins()) {
             if (event.getSkin(skin) instanceof net.minecraft.client.renderer.entity.player.PlayerRenderer pr) {
                 pr.addLayer(new RobotClient.ArmsLayer(pr));
@@ -103,6 +104,7 @@ public final class ClientSetup {
     public static void registerOverlays(RegisterGuiOverlaysEvent event) {
         event.registerAbove(VanillaGuiOverlay.VIGNETTE.id(), "limbo", LimboOverlay::render);
         event.registerAbove(VanillaGuiOverlay.HOTBAR.id(), "robot_hud", RobotClient::renderHud);
+        event.registerAbove(VanillaGuiOverlay.FOOD_LEVEL.id(), "thirst", ThirstClient::render);
     }
 
     private ClientSetup() {}

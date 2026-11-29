@@ -1,6 +1,7 @@
 {
-  "replace": false,
-  "values": [
-    "snowsmc:crawler"
-  ]
+ "replace": false,
+ "values": [
+  "snowsmc:crawler",
+  "snowsmc:thirst"
+ ]
 }

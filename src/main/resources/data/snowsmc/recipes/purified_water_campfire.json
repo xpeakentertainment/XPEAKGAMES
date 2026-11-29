@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:campfire_cooking",
+ "category": "food",
+ "ingredient": {
+  "type": "forge:partial_nbt",
+  "item": "minecraft:potion",
+  "nbt": {
+   "Potion": "minecraft:water"
+  }
+ },
+ "result": "snowsmc:purified_water_bottle",
+ "experience": 0.1,
+ "cookingtime": 400
+}

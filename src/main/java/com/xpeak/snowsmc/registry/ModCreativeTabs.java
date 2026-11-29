@@ -118,11 +118,17 @@ public final class ModCreativeTabs {
                 out.accept(com.xpeak.snowsmc.story.StoryContent.VOID_HEART.get());
                 out.accept(com.xpeak.snowsmc.story.StoryContent.VOID_BLADE.get());
                 out.accept(com.xpeak.snowsmc.story.Codex.create());
+                out.accept(com.xpeak.snowsmc.thirst.ThirstContent.PURIFIED_WATER.get());
+                out.accept(com.xpeak.snowsmc.thirst.ThirstContent.ENERGY_DRINK.get());
                 for (var egg : com.xpeak.snowsmc.boss.ModBosses.EGGS.values()) out.accept(egg.get());
             })
             .build());
 
     public static void addToVanillaTabs(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
+            event.accept(com.xpeak.snowsmc.thirst.ThirstContent.PURIFIED_WATER);
+            event.accept(com.xpeak.snowsmc.thirst.ThirstContent.ENERGY_DRINK);
+        }
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             event.accept(ModItems.CRAWLER_SPAWN_EGG);
             for (var egg : com.xpeak.snowsmc.animal.ModAnimals.EGGS.values()) event.accept(egg);

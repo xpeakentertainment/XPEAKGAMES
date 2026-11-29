@@ -16,7 +16,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
 import java.util.function.Supplier;
 
 public final class ModNetwork {
-    private static final String VERSION = "1";
+    private static final String VERSION = "3";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(SnowsMod.MODID, "main"), () -> VERSION, VERSION::equals, VERSION::equals);
 
@@ -49,6 +49,79 @@ public final class ModNetwork {
                 .encoder(IllusionSelectPacket::encode).decoder(IllusionSelectPacket::decode).consumerMainThread(IllusionSelectPacket::handle).add();
         CHANNEL.messageBuilder(EndingPacket.class, 8, NetworkDirection.PLAY_TO_CLIENT)
                 .encoder(EndingPacket::encode).decoder(EndingPacket::decode).consumerMainThread(EndingPacket::handle).add();
+        CHANNEL.messageBuilder(ThirstPacket.class, 9, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(ThirstPacket::encode).decoder(ThirstPacket::decode).consumerMainThread(ThirstPacket::handle).add();
+        CHANNEL.messageBuilder(ScenePacket.class, 10, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(ScenePacket::encode).decoder(ScenePacket::decode).consumerMainThread(ScenePacket::handle).add();
+        CHANNEL.messageBuilder(SceneDonePacket.class, 11, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(SceneDonePacket::encode).decoder(SceneDonePacket::decode).consumerMainThread(SceneDonePacket::handle).add();
+    }
+
+    // ------------------------------------------------------------------ sed
+
+    public static void sendThirst(ServerPlayer player, int thirst, float quench) {
+        if (player.connection == null) return;
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new ThirstPacket(thirst, quench));
+    }
+
+    public record ThirstPacket(int thirst, float quench) {
+        static void encode(ThirstPacket p, FriendlyByteBuf buf) {
+            buf.writeVarInt(p.thirst);
+            buf.writeFloat(p.quench);
+        }
+
+        static ThirstPacket decode(FriendlyByteBuf buf) {
+            return new ThirstPacket(buf.readVarInt(), buf.readFloat());
+        }
+
+        static void handle(ThirstPacket p, Supplier<NetworkEvent.Context> ctx) {
+            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.xpeak.snowsmc.client.ThirstClient.set(p.thirst, p.quench));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    // ------------------------------------------------------------------ escenas
+
+    public static void sendScene(ServerPlayer player, int scene, double fx, double fy, double fz) {
+        if (player.connection == null || player instanceof net.minecraftforge.common.util.FakePlayer) return;
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new ScenePacket(scene, fx, fy, fz));
+    }
+
+    public record ScenePacket(int scene, double fx, double fy, double fz) {
+        static void encode(ScenePacket p, FriendlyByteBuf buf) {
+            buf.writeVarInt(p.scene);
+            buf.writeDouble(p.fx);
+            buf.writeDouble(p.fy);
+            buf.writeDouble(p.fz);
+        }
+
+        static ScenePacket decode(FriendlyByteBuf buf) {
+            return new ScenePacket(buf.readVarInt(), buf.readDouble(), buf.readDouble(), buf.readDouble());
+        }
+
+        static void handle(ScenePacket p, Supplier<NetworkEvent.Context> ctx) {
+            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.xpeak.snowsmc.client.scene.SceneController.queue(p.scene, p.fx, p.fy, p.fz));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    public static void sendSceneDone() {
+        CHANNEL.sendToServer(new SceneDonePacket());
+    }
+
+    public record SceneDonePacket() {
+        static void encode(SceneDonePacket p, FriendlyByteBuf buf) {
+        }
+
+        static SceneDonePacket decode(FriendlyByteBuf buf) {
+            return new SceneDonePacket();
+        }
+
+        static void handle(SceneDonePacket p, Supplier<NetworkEvent.Context> ctx) {
+            ServerPlayer sp = ctx.get().getSender();
+            if (sp != null) com.xpeak.snowsmc.scene.Scenes.done(sp);
+            ctx.get().setPacketHandled(true);
+        }
     }
 
     /** Muestra el final de Snow's MC+ (tras vencer a The Voidborn One y cruzar el portal). */

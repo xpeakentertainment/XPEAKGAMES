@@ -78,6 +78,11 @@ public class CodeStructure extends Structure {
                 }
                 if (y == Integer.MIN_VALUE) return Optional.empty();
             }
+            case DEEP -> {
+                // bajo tierra, entre y=-38 y y=-24 (como las camaras de prueba de Minecraft)
+                y = -38 + Math.floorMod((int) (x * 341873128712L + z * 132897987541L >> 16), 15);
+                y = Math.max(minY + 6, y);
+            }
             case END_FLOATING -> {
                 int top = gen.getFirstOccupiedHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, ctx.heightAccessor(), ctx.randomState());
                 y = Math.max(72, top + 6);
