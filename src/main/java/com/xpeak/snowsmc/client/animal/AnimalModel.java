@@ -115,6 +115,37 @@ public class AnimalModel<T extends Mob & SnowCreature> extends HierarchicalModel
             body.y += Mth.sin(age * 0.1F) * 0.6F;
         }
         if (entity instanceof com.xpeak.snowsmc.boss.SnowBoss boss) bossPose(boss, age);
+        // habitantes del cielo: la aureola flota, las alas se mueven al respirar y el Godlem levanta los brazos al dar un regalo
+        ModelPart halo = p("halo");
+        if (halo != null) {
+            halo.y += Mth.sin(age * 0.1F) * 0.6F;
+            halo.yRot += age * 0.02F;
+        }
+        if (entity instanceof com.xpeak.snowsmc.sky.Angelano) {
+            if (wl != null && wr != null) {
+                float f = Mth.sin(age * 0.12F) * 0.12F;
+                wl.yRot += f;
+                wr.yRot -= f;
+            }
+            ModelPart b = p("body");
+            if (b != null) b.xRot += Mth.sin(age * 0.07F) * 0.02F;
+        }
+        if (entity instanceof com.xpeak.snowsmc.sky.IronGodlem g) {
+            ModelPart al = p("arm_l"), ar = p("arm_r");
+            int gift = g.giftTicks();
+            if (gift > 0 && al != null && ar != null) {
+                float k = Math.min(1.0F, gift / 10.0F);
+                al.xRot = Mth.lerp(k, al.xRot, -2.8F);
+                ar.xRot = Mth.lerp(k, ar.xRot, -2.8F);
+                al.zRot += 0.3F * k;
+                ar.zRot -= 0.3F * k;
+            } else if (al != null && ar != null) {
+                al.zRot += 0.05F + Mth.sin(age * 0.05F) * 0.03F;
+                ar.zRot -= 0.05F + Mth.sin(age * 0.05F) * 0.03F;
+            }
+            ModelPart cape = p("cape");
+            if (cape != null) cape.xRot += 0.08F + Mth.sin(age * 0.06F) * 0.05F + amt * 0.3F;
+        }
         if (sitting) {
             this.root.y += 3.0F;
             for (String n : new String[]{"leg_bl", "leg_br", "leg_l", "leg_r"}) {

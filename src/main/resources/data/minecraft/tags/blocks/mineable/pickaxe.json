@@ -39,6 +39,16 @@
   "snowsmc:abyss_stone",
   "snowsmc:abyss_bricks",
   "snowsmc:salt_block",
-  "snowsmc:spore_moss"
+  "snowsmc:spore_moss",
+  "snowsmc:signal_display",
+  "snowsmc:wireless_transmitter",
+  "snowsmc:wireless_receiver",
+  "snowsmc:player_detector",
+  "snowsmc:mob_detector",
+  "snowsmc:weather_sensor",
+  "snowsmc:block_breaker",
+  "snowsmc:block_placer",
+  "snowsmc:conveyor_belt",
+  "snowsmc:fan"
  ]
 }

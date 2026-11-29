@@ -266,3 +266,15 @@ net.minecraft.client.renderer.entity.IllagerRenderer
 net.minecraft.world.entity.monster.AbstractIllager
 net.minecraft.world.entity.monster.Witch
 net.minecraft.client.model.geom.ModelLayers
+net.minecraft.client.gui.screens.inventory.InventoryScreen
+net.minecraft.world.level.block.FlowerBlock
+net.minecraft.world.level.block.BushBlock
+net.minecraft.world.entity.ai.goal.TradeWithPlayerGoal
+net.minecraftforge.event.entity.EntityMountEvent
+net.minecraftforge.event.entity.living.LivingFallEvent
+net.minecraft.world.item.context.DirectionalPlaceContext
+net.minecraft.world.item.BlockItem
+net.minecraft.world.ticks.TickAccess
+net.minecraft.world.item.DyeColor
+net.minecraft.client.gui.screens.inventory.MerchantScreen
+net.minecraft.world.level.block.LeavesBlock

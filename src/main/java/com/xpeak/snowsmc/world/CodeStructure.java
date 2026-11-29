@@ -83,6 +83,7 @@ public class CodeStructure extends Structure {
                 y = -38 + Math.floorMod((int) (x * 341873128712L + z * 132897987541L >> 16), 15);
                 y = Math.max(minY + 6, y);
             }
+            case SKY -> y = 121; // en el cielo: a la altura de las islas de nubes
             case END_FLOATING -> {
                 int top = gen.getFirstOccupiedHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, ctx.heightAccessor(), ctx.randomState());
                 y = Math.max(72, top + 6);

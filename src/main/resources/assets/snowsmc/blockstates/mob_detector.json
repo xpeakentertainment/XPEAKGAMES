@@ -1,0 +1,388 @@
+{
+ "variants": {
+  "hostile=false,power=0,range=0": {
+   "model": "snowsmc:block/mob_detector"
+  },
+  "hostile=true,power=0,range=0": {
+   "model": "snowsmc:block/mob_detector"
+  },
+  "hostile=false,power=0,range=1": {
+   "model": "snowsmc:block/mob_detector"
+  },
+  "hostile=true,power=0,range=1": {
+   "model": "snowsmc:block/mob_detector"
+  },
+  "hostile=false,power=0,range=2": {
+   "model": "snowsmc:block/mob_detector"
+  },
+  "hostile=true,power=0,range=2": {
+   "model": "snowsmc:block/mob_detector"
+  },
+  "hostile=false,power=0,range=3": {
+   "model": "snowsmc:block/mob_detector"
+  },
+  "hostile=true,power=0,range=3": {
+   "model": "snowsmc:block/mob_detector"
+  },
+  "hostile=false,power=1,range=0": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=1,range=0": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=1,range=1": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=1,range=1": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=1,range=2": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=1,range=2": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=1,range=3": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=1,range=3": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=2,range=0": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=2,range=0": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=2,range=1": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=2,range=1": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=2,range=2": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=2,range=2": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=2,range=3": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=2,range=3": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=3,range=0": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=3,range=0": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=3,range=1": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=3,range=1": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=3,range=2": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=3,range=2": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=3,range=3": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=3,range=3": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=4,range=0": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=4,range=0": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=4,range=1": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=4,range=1": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=4,range=2": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=4,range=2": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=4,range=3": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=4,range=3": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=5,range=0": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=5,range=0": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=5,range=1": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=5,range=1": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=5,range=2": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=5,range=2": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=5,range=3": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=5,range=3": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=6,range=0": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=6,range=0": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=6,range=1": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=6,range=1": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=6,range=2": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=6,range=2": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=6,range=3": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=6,range=3": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=7,range=0": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=7,range=0": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=7,range=1": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=7,range=1": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=7,range=2": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=7,range=2": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=7,range=3": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=7,range=3": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=8,range=0": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=8,range=0": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=8,range=1": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=8,range=1": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=8,range=2": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=8,range=2": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=8,range=3": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=8,range=3": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=9,range=0": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=9,range=0": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=9,range=1": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=9,range=1": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=9,range=2": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=9,range=2": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=9,range=3": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=9,range=3": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=10,range=0": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=10,range=0": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=10,range=1": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=10,range=1": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=10,range=2": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=10,range=2": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=10,range=3": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=10,range=3": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=11,range=0": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=11,range=0": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=11,range=1": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=11,range=1": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=11,range=2": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=11,range=2": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=11,range=3": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=11,range=3": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=12,range=0": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=12,range=0": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=12,range=1": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=12,range=1": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=12,range=2": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=12,range=2": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=12,range=3": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=12,range=3": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=13,range=0": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=13,range=0": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=13,range=1": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=13,range=1": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=13,range=2": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=13,range=2": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=13,range=3": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=13,range=3": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=14,range=0": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=14,range=0": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=14,range=1": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=14,range=1": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=14,range=2": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=14,range=2": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=14,range=3": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=14,range=3": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=15,range=0": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=15,range=0": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=15,range=1": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=15,range=1": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=15,range=2": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=15,range=2": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=false,power=15,range=3": {
+   "model": "snowsmc:block/mob_detector_on"
+  },
+  "hostile=true,power=15,range=3": {
+   "model": "snowsmc:block/mob_detector_on"
+  }
+ }
+}

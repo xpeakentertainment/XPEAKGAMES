@@ -34,6 +34,9 @@ public final class ClientSetup {
     @SubscribeEvent
     public static void blockColors(net.minecraftforge.client.event.RegisterColorHandlersEvent.Block event) {
         event.register((state, level, pos, tint) -> QUICKSAND_TINT, com.xpeak.snowsmc.registry.ModBlocks.QUICKSAND.get());
+        // redstone inalambrica: la antena tiene el color de su canal
+        event.register((state, level, pos, tint) -> tint == 0 ? net.minecraft.world.item.DyeColor.byId(state.getValue(com.xpeak.snowsmc.redstone.WirelessBlock.CHANNEL)).getTextColor() : -1,
+                com.xpeak.snowsmc.redstone.RedstoneContent.block("wireless_transmitter"), com.xpeak.snowsmc.redstone.RedstoneContent.block("wireless_receiver"));
     }
 
     @SubscribeEvent
@@ -48,6 +51,7 @@ public final class ClientSetup {
         RobotClient.leftModel = new RobotArmModel(event.getEntityModels().bakeLayer(RobotArmModel.LEFT),
                 event.getEntityModels().bakeLayer(RobotArmModel.EXTRA_LEFT), event.getEntityModels().bakeLayer(RobotArmModel.V2_LEFT));
         com.xpeak.snowsmc.client.anim.AnimSetup.onAddLayers(event);
+        JetpackClient.model = event.getEntityModels().bakeLayer(JetpackClient.LAYER);
         for (String skin : event.getSkins()) {
             if (event.getSkin(skin) instanceof net.minecraft.client.renderer.entity.player.PlayerRenderer pr) {
                 pr.addLayer(new RobotClient.ArmsLayer(pr));
@@ -64,6 +68,14 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModEntities.ROBOT_PORTAL.get(), PortalRenderer::new);
         event.registerEntityRenderer(ModEntities.THROWN_BLOCK.get(), ThrownBlockRenderer::new);
         event.registerBlockEntityRenderer(com.xpeak.snowsmc.registry.ModBlockEntities.ILLUSION.get(), IllusionBlockRenderer::new);
+        // v4: habitantes del cielo y la burbuja
+        var ang = com.xpeak.snowsmc.sky.Angelano.SPEC;
+        event.registerEntityRenderer(com.xpeak.snowsmc.sky.SkyContent.ANGELANO.get(),
+                ctx -> new com.xpeak.snowsmc.client.animal.AnimalRenderer<>(ctx, ang.id(), ang.modelScale(), ang.width(), ang.glow()));
+        var god = com.xpeak.snowsmc.sky.IronGodlem.SPEC;
+        event.registerEntityRenderer(com.xpeak.snowsmc.sky.SkyContent.GODLEM.get(),
+                ctx -> new com.xpeak.snowsmc.client.animal.AnimalRenderer<>(ctx, god.id(), god.modelScale(), god.width(), god.glow()));
+        event.registerEntityRenderer(com.xpeak.snowsmc.sky.SkyContent.BUBBLE.get(), SkyClient.BubbleRenderer::new);
         for (var spec : com.xpeak.snowsmc.animal.ModAnimals.SPECS.values()) {
             @SuppressWarnings("unchecked")
             net.minecraft.world.entity.EntityType<net.minecraft.world.entity.Mob> type =
@@ -89,6 +101,9 @@ public final class ClientSetup {
         event.registerLayerDefinition(RobotArmModel.V2_RIGHT, () -> RobotArmModel.createV2(true));
         event.registerLayerDefinition(RobotArmModel.V2_LEFT, () -> RobotArmModel.createV2(false));
         event.registerLayerDefinition(HarpoonRenderer.LAYER, HarpoonRenderer::createLayer);
+        event.registerLayerDefinition(JetpackClient.LAYER, JetpackClient::createLayer);
+        for (String id : new String[]{"angelano", "iron_godlem"})
+            event.registerLayerDefinition(com.xpeak.snowsmc.client.animal.AnimalModelLoader.layer(id), () -> com.xpeak.snowsmc.client.animal.AnimalModelLoader.load(id));
         for (String id : com.xpeak.snowsmc.animal.ModAnimals.SPECS.keySet())
             event.registerLayerDefinition(com.xpeak.snowsmc.client.animal.AnimalModelLoader.layer(id), () -> com.xpeak.snowsmc.client.animal.AnimalModelLoader.load(id));
         for (String id : com.xpeak.snowsmc.boss.ModBosses.DEFS.keySet())
@@ -98,6 +113,7 @@ public final class ClientSetup {
     @SubscribeEvent
     public static void registerDimensionEffects(RegisterDimensionSpecialEffectsEvent event) {
         event.register(Limbo.ID, new LimboEffects());
+        event.register(SkyClient.EFFECTS, new SkyClient.Effects());
     }
 
     @SubscribeEvent
@@ -105,6 +121,9 @@ public final class ClientSetup {
         event.registerAbove(VanillaGuiOverlay.VIGNETTE.id(), "limbo", LimboOverlay::render);
         event.registerAbove(VanillaGuiOverlay.HOTBAR.id(), "robot_hud", RobotClient::renderHud);
         event.registerAbove(VanillaGuiOverlay.FOOD_LEVEL.id(), "thirst", ThirstClient::render);
+        event.registerAbove(VanillaGuiOverlay.ARMOR_LEVEL.id(), "temperature", TempClient::render);
+        event.registerAbove(VanillaGuiOverlay.VIGNETTE.id(), "heat_tint", TempClient::renderTint);
+        event.registerAbove(VanillaGuiOverlay.HOTBAR.id(), "jetpack_hud", JetpackClient::renderHud);
     }
 
     private ClientSetup() {}

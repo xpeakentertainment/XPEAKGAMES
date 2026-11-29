@@ -107,7 +107,7 @@ public final class Thirst {
         t.putFloat("lastFood", food);
         if (p.isCreative() || p.isSpectator()) return;
         spent = Math.max(0.0F, Math.min(10.0F, spent));
-        float exh = t.getFloat("exh") + spent * 4.0F * RATE;
+        float exh = t.getFloat("exh") + spent * 4.0F * RATE * com.xpeak.snowsmc.temperature.BodyTemp.thirstFactor(p);
         int thirst = t.getInt("thirst");
         float quench = t.getFloat("quench");
         while (exh >= 4.0F) {
@@ -180,9 +180,13 @@ public final class Thirst {
     /** Copia los datos del mod al nuevo jugador (al morir, la sed vuelve a estar llena; las escenas vistas se recuerdan). */
     public static void copyOnClone(Player from, Player to, boolean death) {
         CompoundTag src = from.getPersistentData();
-        if (!death && src.contains(TAG)) to.getPersistentData().put(TAG, src.getCompound(TAG).copy());
-        else to.getPersistentData().remove(TAG);
-        for (String k : new String[]{"SnowsScenes"}) if (src.contains(k)) to.getPersistentData().put(k, src.get(k).copy());
+        for (String k : new String[]{TAG, com.xpeak.snowsmc.temperature.BodyTemp.TAG}) {
+            if (!death && src.contains(k)) to.getPersistentData().put(k, src.getCompound(k).copy());
+            else to.getPersistentData().remove(k);
+        }
+        // lo que se recuerda siempre (tambien al morir): escenas vistas, encargos del Godlem, la escalera por la que subiste al cielo
+        for (String k : new String[]{"SnowsScenes", "SnowsGodlem", "SnowsSkyReturn", "SnowsFirsts"})
+            if (src.contains(k)) to.getPersistentData().put(k, src.get(k).copy());
     }
 
     @SubscribeEvent

@@ -1,0 +1,13 @@
+{
+ "replace": false,
+ "values": [
+  "minecraft:plains",
+  "minecraft:sunflower_plains",
+  "minecraft:meadow",
+  "minecraft:flower_forest",
+  "minecraft:savanna",
+  "minecraft:birch_forest",
+  "minecraft:forest",
+  "minecraft:cherry_grove"
+ ]
+}

@@ -1,6 +1,8 @@
 {
  "replace": false,
  "values": [
-  "snowsmc:thirst"
+  "snowsmc:thirst",
+  "snowsmc:hypothermia",
+  "snowsmc:heatstroke"
  ]
 }

@@ -16,7 +16,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
 import java.util.function.Supplier;
 
 public final class ModNetwork {
-    private static final String VERSION = "3";
+    private static final String VERSION = "4";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(SnowsMod.MODID, "main"), () -> VERSION, VERSION::equals, VERSION::equals);
 
@@ -32,6 +32,7 @@ public final class ModNetwork {
                 .consumerMainThread(LimboStatePacket::handle)
                 .add();
         registerRobot();
+        V4Network.register(CHANNEL);
     }
 
     public static void registerRobot() {

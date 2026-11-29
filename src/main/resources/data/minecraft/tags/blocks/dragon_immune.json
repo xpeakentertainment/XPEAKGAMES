@@ -7,6 +7,8 @@
   "snowsmc:threshold_socket",
   "snowsmc:threshold_portal",
   "snowsmc:abyss_stone",
-  "snowsmc:abyss_bricks"
+  "snowsmc:abyss_bricks",
+  "snowsmc:sky_gate",
+  "snowsmc:sky_return_gate"
  ]
 }

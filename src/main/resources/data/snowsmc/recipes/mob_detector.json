@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "IOI",
+  "RBR",
+  "III"
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "O": {
+   "item": "minecraft:observer"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  },
+  "B": {
+   "item": "minecraft:rotten_flesh"
+  }
+ },
+ "result": {
+  "item": "snowsmc:mob_detector",
+  "count": 1
+ }
+}

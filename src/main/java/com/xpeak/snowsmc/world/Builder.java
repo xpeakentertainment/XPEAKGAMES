@@ -52,6 +52,11 @@ public class Builder {
         this.rnd = rnd;
     }
 
+    /** Altura absoluta del origen (para las estructuras que tienen que llegar a una altura concreta). */
+    public int originY() {
+        return origin.getY();
+    }
+
     public BlockPos pos(int x, int y, int z) {
         return switch (rot) {
             case 1 -> origin.offset(-z, y, x);

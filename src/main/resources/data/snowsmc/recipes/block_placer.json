@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "CCC",
+  "CDC",
+  "CRC"
+ ],
+ "key": {
+  "C": {
+   "item": "minecraft:cobblestone"
+  },
+  "D": {
+   "item": "minecraft:dropper"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "snowsmc:block_placer",
+  "count": 1
+ }
+}

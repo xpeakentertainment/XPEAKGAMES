@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  " D ",
+  "RQR",
+  "SSS"
+ ],
+ "key": {
+  "D": {
+   "item": "minecraft:bone"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  },
+  "Q": {
+   "item": "minecraft:quartz"
+  },
+  "S": {
+   "item": "minecraft:smooth_stone_slab"
+  }
+ },
+ "result": {
+  "item": "snowsmc:randomizer",
+  "count": 1
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "variants": {
+  "facing=north,powered=false": {
+   "model": "snowsmc:block/fan"
+  },
+  "facing=north,powered=true": {
+   "model": "snowsmc:block/fan_on"
+  },
+  "facing=east,powered=false": {
+   "model": "snowsmc:block/fan",
+   "y": 90
+  },
+  "facing=east,powered=true": {
+   "model": "snowsmc:block/fan_on",
+   "y": 90
+  },
+  "facing=south,powered=false": {
+   "model": "snowsmc:block/fan",
+   "y": 180
+  },
+  "facing=south,powered=true": {
+   "model": "snowsmc:block/fan_on",
+   "y": 180
+  },
+  "facing=west,powered=false": {
+   "model": "snowsmc:block/fan",
+   "y": 270
+  },
+  "facing=west,powered=true": {
+   "model": "snowsmc:block/fan_on",
+   "y": 270
+  },
+  "facing=up,powered=false": {
+   "model": "snowsmc:block/fan",
+   "x": 270
+  },
+  "facing=up,powered=true": {
+   "model": "snowsmc:block/fan_on",
+   "x": 270
+  },
+  "facing=down,powered=false": {
+   "model": "snowsmc:block/fan",
+   "x": 90
+  },
+  "facing=down,powered=true": {
+   "model": "snowsmc:block/fan_on",
+   "x": 90
+  }
+ }
+}

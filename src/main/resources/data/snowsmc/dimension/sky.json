@@ -1,0 +1,15 @@
+{
+ "type": "snowsmc:sky",
+ "generator": {
+  "type": "minecraft:flat",
+  "settings": {
+   "biome": "snowsmc:sky_realm",
+   "layers": [],
+   "lakes": false,
+   "features": true,
+   "structure_overrides": [
+    "snowsmc:sky_village"
+   ]
+  }
+ }
+}

@@ -7,7 +7,14 @@ public enum SceneId {
     NETHER("nether"),
     NETHER_FORTRESS("nether_fortress"),
     END("end"),
-    OUTER_END("outer_end");
+    OUTER_END("outer_end"),
+    // v4: escenas durante el juego
+    VILLAGE("village"),
+    FIRST_NIGHT("first_night"),
+    DIAMONDS("diamonds"),
+    FIRST_BOSS("first_boss"),
+    SKY_STAIRWAY("sky_stairway"),
+    SKY_REALM("sky_realm");
 
     public final String id;
 

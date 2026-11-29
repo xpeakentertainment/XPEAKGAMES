@@ -423,6 +423,7 @@ public final class RobotClient {
             ItemStack torso = RobotHelper.getTorso(p);
             if (torso.isEmpty() || rightModel == null) return;
             PlayerModel<AbstractClientPlayer> model = this.getParentModel();
+            if (com.xpeak.snowsmc.jetpack.Jetpack.hasJetpack(torso)) JetpackClient.renderOnBack(pose, buffers, light, model);
             net.minecraft.world.level.block.state.BlockState held = RobotHelper.heldBlock(p);
             for (HumanoidArm side : HumanoidArm.values()) {
                 ItemStack arm = RobotHelper.getArm(torso, side);

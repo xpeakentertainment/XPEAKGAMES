@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  " L ",
+  "RQR",
+  "SSS"
+ ],
+ "key": {
+  "L": {
+   "item": "minecraft:lever"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  },
+  "Q": {
+   "item": "minecraft:quartz"
+  },
+  "S": {
+   "item": "minecraft:smooth_stone_slab"
+  }
+ },
+ "result": {
+  "item": "snowsmc:toggle",
+  "count": 1
+ }
+}

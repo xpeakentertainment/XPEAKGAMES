@@ -26,6 +26,10 @@ public class SnowsMod {
         com.xpeak.snowsmc.story.StoryContent.init();
         com.xpeak.snowsmc.boss.ModBosses.init();
         com.xpeak.snowsmc.thirst.ThirstContent.init();
+        // v4: redstone, jetpack y el cielo
+        com.xpeak.snowsmc.redstone.RedstoneContent.init();
+        com.xpeak.snowsmc.jetpack.JetpackContent.init();
+        com.xpeak.snowsmc.sky.SkyContent.init();
         ModBlocks.BLOCKS.register(bus);
         ModItems.ITEMS.register(bus);
         ModEntities.ENTITIES.register(bus);
@@ -34,6 +38,7 @@ public class SnowsMod {
         ModSounds.SOUNDS.register(bus);
         ModCreativeTabs.TABS.register(bus);
         ModLootModifiers.SERIALIZERS.register(bus);
+        com.xpeak.snowsmc.jetpack.JetpackContent.SERIALIZERS.register(bus);
         com.xpeak.snowsmc.village.ModVillagers.POI.register(bus);
         com.xpeak.snowsmc.village.ModVillagers.PROFESSIONS.register(bus);
         com.xpeak.snowsmc.world.CodeStructure.TYPES.register(bus);
@@ -43,6 +48,7 @@ public class SnowsMod {
         com.xpeak.snowsmc.world.SnowBiomeSources.SOURCES.register(bus);
         bus.addListener(com.xpeak.snowsmc.boss.ModBosses::attributes);
         bus.addListener(com.xpeak.snowsmc.animal.ModAnimals::attributes);
+        bus.addListener(com.xpeak.snowsmc.sky.SkyContent::attributes);
         bus.addListener(com.xpeak.snowsmc.animal.ModAnimals::spawnPlacements);
         bus.addListener(this::commonSetup);
         bus.addListener(ModEntities::registerAttributes);
@@ -57,6 +63,6 @@ public class SnowsMod {
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
-        LOGGER.info("Snow's MC+ cargado: {} animales, {} jefes, {} estructuras", com.xpeak.snowsmc.animal.ModAnimals.SPECS.size(), com.xpeak.snowsmc.boss.ModBosses.DEFS.size(), com.xpeak.snowsmc.world.StructureBuilds.KINDS.size());
+        LOGGER.info("SnowMCPlus cargado: {} animales, {} jefes, {} estructuras", com.xpeak.snowsmc.animal.ModAnimals.SPECS.size(), com.xpeak.snowsmc.boss.ModBosses.DEFS.size(), com.xpeak.snowsmc.world.StructureBuilds.KINDS.size());
     }
 }

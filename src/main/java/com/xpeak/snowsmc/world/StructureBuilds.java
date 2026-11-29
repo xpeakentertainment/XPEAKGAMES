@@ -22,7 +22,7 @@ import java.util.Map;
 
 /** Las construcciones de todas las estructuras de Snow's MC+. */
 public final class StructureBuilds {
-    public enum Placement { SURFACE, UNDERGROUND, NETHER, END_FLOATING, DEEP }
+    public enum Placement { SURFACE, UNDERGROUND, NETHER, END_FLOATING, DEEP, SKY }
 
     public record Info(Placement placement, int radius, int up, int down) {}
 
@@ -54,6 +54,9 @@ public final class StructureBuilds {
         INFO.put("threshold_citadel", new Info(Placement.END_FLOATING, 23, 15, 13));
         // v3: la Camara de Pruebas (en 1.20.1 no existen las de Mojang)
         INFO.put("trial_chamber", new Info(Placement.DEEP, 22, 12, 3));
+        // v4: la Sky Stairway (hasta el techo del mundo) y las aldeas de nubes de la dimension del cielo
+        INFO.put("sky_stairway", new Info(Placement.SURFACE, 16, 270, 14));
+        INFO.put("sky_village", new Info(Placement.SKY, 28, 12, 10));
     }
 
     public static final List<String> KINDS = List.copyOf(INFO.keySet());
@@ -66,7 +69,8 @@ public final class StructureBuilds {
 
     public static BoundingBox box(String kind, BlockPos o) {
         Info i = info(kind);
-        return new BoundingBox(o.getX() - i.radius, o.getY() - i.down, o.getZ() - i.radius, o.getX() + i.radius, o.getY() + i.up, o.getZ() + i.radius);
+        int maxY = Math.min(o.getY() + i.up, 319); // la escalera llega hasta el techo del mundo
+        return new BoundingBox(o.getX() - i.radius, o.getY() - i.down, o.getZ() - i.radius, o.getX() + i.radius, maxY, o.getZ() + i.radius);
     }
 
     public static ResourceLocation loot(String kind) {
@@ -98,6 +102,8 @@ public final class StructureBuilds {
             case "salt_pyramid" -> StructureBuilds2.saltPyramid(b);
             case "threshold_citadel" -> StructureBuilds2.thresholdCitadel(b);
             case "trial_chamber" -> StructureBuilds3.trialChamber(b);
+            case "sky_stairway" -> StructureBuilds4.skyStairway(b);
+            case "sky_village" -> StructureBuilds4.skyVillage(b);
             default -> { }
         }
     }

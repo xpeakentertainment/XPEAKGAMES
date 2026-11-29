@@ -95,6 +95,7 @@ public final class AnimModels {
         public void setupAnim(AbstractClientPlayer e, float limbSwing, float amount, float age, float headYaw, float headPitch) {
             super.setupAnim(e, limbSwing, amount, age, headYaw, headPitch);
             humanoid(this, e, limbSwing, amount, age);
+            AnimModels2.human(this, e, limbSwing, amount, age);
             hat.copyFrom(head);
             leftPants.copyFrom(leftLeg);
             rightPants.copyFrom(rightLeg);

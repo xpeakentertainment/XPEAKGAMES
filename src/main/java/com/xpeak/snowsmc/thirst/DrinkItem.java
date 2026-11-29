@@ -75,6 +75,9 @@ public class DrinkItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tip, TooltipFlag flag) {
         tip.add(Component.translatable("item.snowsmc.drink.thirst", thirst / 2.0F).withStyle(ChatFormatting.AQUA));
+        float temp = com.xpeak.snowsmc.temperature.BodyTemp.drinkTemp(stack);
+        if (temp > 0.0F) tip.add(Component.translatable("item.snowsmc.drink.warm").withStyle(ChatFormatting.GOLD));
+        else if (temp < 0.0F) tip.add(Component.translatable("item.snowsmc.drink.cool").withStyle(ChatFormatting.DARK_AQUA));
         if (effect != null) {
             MobEffectInstance e = effect.get();
             tip.add(Component.translatable("item.snowsmc.drink.effect", Component.translatable(e.getDescriptionId()), e.getAmplifier() + 1,

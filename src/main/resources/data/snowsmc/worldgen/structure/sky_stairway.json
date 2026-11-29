@@ -1,0 +1,8 @@
+{
+ "type": "snowsmc:code",
+ "kind": "sky_stairway",
+ "biomes": "#snowsmc:has_structure/sky_stairway",
+ "step": "surface_structures",
+ "spawn_overrides": {},
+ "terrain_adaptation": "beard_thin"
+}

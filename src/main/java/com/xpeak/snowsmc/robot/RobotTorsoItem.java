@@ -105,6 +105,11 @@ public class RobotTorsoItem extends ArmorItem {
         int pct = 100 - (int) (100.0F * stack.getDamageValue() / Math.max(1, stack.getMaxDamage() - 1));
         tooltip.add(Component.translatable("item.snowsmc.robot.integrity", pct).withStyle(RobotHelper.isBroken(stack) ? ChatFormatting.RED : ChatFormatting.DARK_GRAY));
         if (RobotHelper.isBroken(stack)) tooltip.add(Component.translatable("item.snowsmc.robot.broken").withStyle(ChatFormatting.RED));
+        if (com.xpeak.snowsmc.jetpack.Jetpack.hasJetpack(stack)) {
+            int fuel = com.xpeak.snowsmc.jetpack.Jetpack.fuel(stack);
+            tooltip.add(Component.translatable("item.snowsmc.robot.jetpack", fuel * 100 / com.xpeak.snowsmc.jetpack.Jetpack.MAX_FUEL, fuel / 20)
+                    .withStyle(fuel > 0 ? ChatFormatting.GOLD : ChatFormatting.RED));
+        }
         tooltip.add(Component.translatable("item.snowsmc.robot.water").withStyle(ChatFormatting.DARK_AQUA));
     }
 }

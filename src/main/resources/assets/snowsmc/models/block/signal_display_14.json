@@ -1,0 +1,12 @@
+{
+ "parent": "minecraft:block/cube",
+ "textures": {
+  "particle": "snowsmc:block/signal_display_14",
+  "north": "snowsmc:block/signal_display_14",
+  "south": "snowsmc:block/signal_display_14",
+  "east": "snowsmc:block/signal_display_14",
+  "west": "snowsmc:block/signal_display_14",
+  "up": "snowsmc:block/machine_top",
+  "down": "snowsmc:block/machine_top"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "snowsmc:purified_water_bottle"
+  },
+  {
+   "item": "minecraft:cocoa_beans"
+  },
+  {
+   "item": "minecraft:sugar"
+  }
+ ],
+ "result": {
+  "item": "snowsmc:hot_chocolate",
+  "count": 1
+ }
+}

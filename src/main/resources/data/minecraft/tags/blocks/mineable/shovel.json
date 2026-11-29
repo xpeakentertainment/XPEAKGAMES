@@ -3,6 +3,7 @@
  "values": [
   "snowsmc:quicksand",
   "snowsmc:void_mud",
-  "snowsmc:ash_block"
+  "snowsmc:ash_block",
+  "snowsmc:cloud"
  ]
 }

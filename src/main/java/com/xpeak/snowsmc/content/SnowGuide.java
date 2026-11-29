@@ -28,7 +28,7 @@ public final class SnowGuide {
     private static final String FLAG = "snowsmc_guide_given";
 
     private static final List<String> PAGES = List.of(
-            "§l§2Snow's MC+§r\n\nLa renovación de Minecraft.\n\nEste libro te cuenta todo lo nuevo: animales, gemas, equipo, aldeanos, estructuras y biomas del End.\n\n§8(Pasa la página)",
+            "§l§2SnowMCPlus§r\n\nLa renovación de Minecraft.\n\nEste libro te cuenta todo lo nuevo: animales, gemas, equipo, aldeanos, estructuras y biomas del End.\n\n§8(Pasa la página)",
             "§lAnimales§r\n\nHay más de 70 animales nuevos por todo el mundo: monos, elefantes, rinocerontes, colibríes, cuervos, osos grizzly, hormigas, mosquitos...\n\nAlgunos se domestican con su comida favorita.",
             "§lDomesticar§r\n\nMono, chimpancé, orangután: plátano. Oso grizzly: miel. Elefante: cacahuetes. Cebra y avestruz: maíz. Reno: arándanos.\n\nLos que se montan: clic con la mano vacía. Agachado + clic: sentarse.",
             "§lComida nueva§r\n\nPlátanos, mangos y cocos caen de las hojas de la jungla. Cacahuetes y maíz salen de la hierba. Arándanos de las hojas de abeto.\n\nPan de plátano, ensalada de frutas y carne de venado.",
@@ -47,13 +47,20 @@ public final class SnowGuide {
             "§l§5The Outer End§r\n\nPon las 6 gemas y el portal se abrirá. Al otro lado solo hay una isla... y §4The Voidborn One§r te espera.\n\nPrepárate bien.",
             "§l§9La sed§r\n\nAhora también tienes sed: las gotas encima del hambre. Baja la mitad de rápido que el hambre.\n\nLlena un frasco de agua y bébelo... pero el agua sin purificar puede sentarte mal.",
             "§l§9Agua purificada§r\n\nCocina el frasco de agua en un horno, un ahumador o una hoguera: tendrás agua purificada (6 gotas).\n\n§6Bebida energética§r: agua purificada + azúcar. 10 gotas y velocidad durante un minuto.",
-            "§lMás vida§r\n\n- Las antorchas, faroles y lava alumbran si las llevas en la mano.\n- Animaciones nuevas: correr, saltar, comer, mobs y animales.\n- Escenas la primera vez que llegas al Nether, una fortaleza, el End, la Ciudad Antigua, la Cámara de Pruebas y The Outer End.\n\n¡Que lo disfrutes!"
+            "§lMás vida§r\n\n- Las antorchas, faroles y lava alumbran si las llevas en la mano.\n- Animaciones nuevas: correr, saltar, comer, mobs y animales.\n- Escenas la primera vez que llegas al Nether, una fortaleza, el End, la Ciudad Antigua, la Cámara de Pruebas y The Outer End.\n\n¡Que lo disfrutes!",
+            "§l§cRedstone nueva§r\n\nPuertas lógicas AND, OR, XOR, NAND, NOR, XNOR y NOT: entradas por los lados, salida por delante (la NOT por detrás).\n\nTemporizador, retardo largo, pulsos, interruptor, memoria RS, contador y aleatorio. Clic derecho: configurar.",
+            "§l§cMás redstone§r\n\n- Pantalla de señal: muestra el número\n- Emisor y receptor inalámbricos (16 canales)\n- Sensores de jugadores, criaturas y tiempo\n- Rompebloques y colocabloques\n- Cinta transportadora y ventilador",
+            "§l§6Temperatura§r\n\nLa barra junto a la armadura. Nublado, lluvia, noche, nieve, agua o altura: frío. Desierto, Nether, fuego o lava: calor.\n\nLa ropa de cuero abriga. El chocolate caliente calienta y el agua fresca refresca.",
+            "§l§6Jetpack§r\n\nSe fabrica en la mesa de ingeniería, pero solo no sirve: fusiónalo con un torso robot en la mesa de crafteo.\n\nMantén el salto en el aire para volar. Dura 5 minutos; recárgalo con combustible de jetpack.",
+            "§l§bLa Sky Stairway§r\n\nUna escalera enorme que sube hasta el techo del mundo. Arriba está la Puerta del Cielo.\n\nEn el cielo no llueve. Si te caes de las nubes, una burbuja te salva. Solo se vuelve bajando sus escaleras.",
+            "§l§bEl cielo§r\n\nAldeas de nubes con §eangelanos§r, que tienen tratos muy buenos, y el §eIron Godlem§r: tráele cosas de abajo y te dará objetos del cielo.\n\nNo se les puede pegar.",
+            "§lDiálogos§r\n\nAhora los aldeanos, el vendedor ambulante y la gente del cielo te saludan antes de comerciar: elige Comerciar o Nada, gracias.\n\nAgáchate para ir directo a los tratos."
     );
 
     public static ItemStack create() {
         ItemStack book = new ItemStack(Items.WRITTEN_BOOK);
         CompoundTag tag = book.getOrCreateTag();
-        tag.putString("title", "Guía de Snow's MC+");
+        tag.putString("title", "Guía de SnowMCPlus");
         tag.putString("author", "Snow");
         tag.putBoolean("resolved", true);
         ListTag pages = new ListTag();

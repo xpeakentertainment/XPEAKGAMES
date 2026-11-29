@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column",
+ "textures": {
+  "end": "snowsmc:block/machine_top",
+  "side": "snowsmc:block/player_detector_on"
+ }
+}

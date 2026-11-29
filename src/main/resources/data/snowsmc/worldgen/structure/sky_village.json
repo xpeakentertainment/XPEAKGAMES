@@ -1,0 +1,8 @@
+{
+ "type": "snowsmc:code",
+ "kind": "sky_village",
+ "biomes": "#snowsmc:has_structure/sky_village",
+ "step": "surface_structures",
+ "spawn_overrides": {},
+ "terrain_adaptation": "none"
+}

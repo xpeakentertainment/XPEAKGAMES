@@ -1,0 +1,52 @@
+{
+ "variants": {
+  "level=0": {
+   "model": "snowsmc:block/signal_display_0"
+  },
+  "level=1": {
+   "model": "snowsmc:block/signal_display_1"
+  },
+  "level=2": {
+   "model": "snowsmc:block/signal_display_2"
+  },
+  "level=3": {
+   "model": "snowsmc:block/signal_display_3"
+  },
+  "level=4": {
+   "model": "snowsmc:block/signal_display_4"
+  },
+  "level=5": {
+   "model": "snowsmc:block/signal_display_5"
+  },
+  "level=6": {
+   "model": "snowsmc:block/signal_display_6"
+  },
+  "level=7": {
+   "model": "snowsmc:block/signal_display_7"
+  },
+  "level=8": {
+   "model": "snowsmc:block/signal_display_8"
+  },
+  "level=9": {
+   "model": "snowsmc:block/signal_display_9"
+  },
+  "level=10": {
+   "model": "snowsmc:block/signal_display_10"
+  },
+  "level=11": {
+   "model": "snowsmc:block/signal_display_11"
+  },
+  "level=12": {
+   "model": "snowsmc:block/signal_display_12"
+  },
+  "level=13": {
+   "model": "snowsmc:block/signal_display_13"
+  },
+  "level=14": {
+   "model": "snowsmc:block/signal_display_14"
+  },
+  "level=15": {
+   "model": "snowsmc:block/signal_display_15"
+  }
+ }
+}

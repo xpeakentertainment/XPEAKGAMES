@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "top": "snowsmc:block/weather_sensor_on",
+  "bottom": "snowsmc:block/machine_top",
+  "side": "snowsmc:block/machine_side"
+ }
+}

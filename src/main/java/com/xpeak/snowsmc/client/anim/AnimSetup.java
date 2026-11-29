@@ -59,6 +59,36 @@ public final class AnimSetup {
         }
     }
 
+    private static Field layersField;
+
+    /** Cambia tambien el modelo de una capa (lana de la oveja, ropa del ahogado o del esqueleto glacial) para que se muevan igual. */
+    static boolean swapLayer(EntityRenderer<?> renderer, String layerName, EntityModel<?> model, String name) {
+        if (!(renderer instanceof LivingEntityRenderer<?, ?> lr)) return false;
+        try {
+            if (layersField == null) {
+                for (Field f : LivingEntityRenderer.class.getDeclaredFields())
+                    if (List.class.isAssignableFrom(f.getType())) {
+                        f.setAccessible(true);
+                        layersField = f;
+                        break;
+                    }
+            }
+            for (Object layer : (List<?>) layersField.get(lr)) {
+                if (!layer.getClass().getSimpleName().contains(layerName)) continue;
+                for (Field f : layer.getClass().getDeclaredFields()) {
+                    if (!EntityModel.class.isAssignableFrom(f.getType()) || !f.getType().isAssignableFrom(model.getClass())) continue;
+                    f.setAccessible(true);
+                    f.set(layer, model);
+                    SWAPPED.add(name);
+                    return true;
+                }
+            }
+        } catch (Exception e) {
+            SnowsMod.LOGGER.warn("Animaciones: no se pudo cambiar la capa {}", name, e);
+        }
+        return false;
+    }
+
     public static void onAddLayers(EntityRenderersEvent.AddLayers event) {
         SWAPPED.clear();
         EntityModelSet m = event.getEntityModels();
@@ -71,8 +101,32 @@ public final class AnimSetup {
         swap(event.getRenderer(EntityType.MOOSHROOM), new AnimModels.CowAnim<>(m.bakeLayer(ModelLayers.MOOSHROOM)), "mooshroom");
         swap(event.getRenderer(EntityType.PIG), new AnimModels.PigAnim<>(m.bakeLayer(ModelLayers.PIG)), "pig");
         swap(event.getRenderer(EntityType.CHICKEN), new AnimModels.ChickenAnim<>(m.bakeLayer(ModelLayers.CHICKEN)), "chicken");
-        swap(event.getRenderer(EntityType.VILLAGER), new AnimModels.VillagerAnim<>(m.bakeLayer(ModelLayers.VILLAGER)), "villager");
-        swap(event.getRenderer(EntityType.WANDERING_TRADER), new AnimModels.VillagerAnim<>(m.bakeLayer(ModelLayers.WANDERING_TRADER)), "wandering_trader");
+        swap(event.getRenderer(EntityType.VILLAGER), new AnimModels2.VillagerAnim2<>(m.bakeLayer(ModelLayers.VILLAGER)), "villager");
+        swap(event.getRenderer(EntityType.WANDERING_TRADER), new AnimModels2.VillagerAnim2<>(m.bakeLayer(ModelLayers.WANDERING_TRADER)), "wandering_trader");
+        // v4: muchas mas animaciones (personas y animales)
+        swap(event.getRenderer(EntityType.WITCH), new AnimModels2.WitchAnim<>(m.bakeLayer(ModelLayers.WITCH)), "witch");
+        swap(event.getRenderer(EntityType.PILLAGER), new AnimModels2.IllagerAnim<>(m.bakeLayer(ModelLayers.PILLAGER)), "pillager");
+        swap(event.getRenderer(EntityType.VINDICATOR), new AnimModels2.IllagerAnim<>(m.bakeLayer(ModelLayers.VINDICATOR)), "vindicator");
+        swap(event.getRenderer(EntityType.EVOKER), new AnimModels2.IllagerAnim<>(m.bakeLayer(ModelLayers.EVOKER)), "evoker");
+        swap(event.getRenderer(EntityType.ILLUSIONER), new AnimModels2.IllagerAnim<>(m.bakeLayer(ModelLayers.ILLUSIONER)), "illusioner");
+        swap(event.getRenderer(EntityType.PIGLIN), new AnimModels2.PiglinAnim<>(m.bakeLayer(ModelLayers.PIGLIN)), "piglin");
+        swap(event.getRenderer(EntityType.PIGLIN_BRUTE), new AnimModels2.PiglinAnim<>(m.bakeLayer(ModelLayers.PIGLIN_BRUTE)), "piglin_brute");
+        swap(event.getRenderer(EntityType.ZOMBIFIED_PIGLIN), new AnimModels2.PiglinAnim<>(m.bakeLayer(ModelLayers.ZOMBIFIED_PIGLIN)), "zombified_piglin");
+        swap(event.getRenderer(EntityType.ZOMBIE_VILLAGER), new AnimModels2.ZombieVillagerAnim<>(m.bakeLayer(ModelLayers.ZOMBIE_VILLAGER)), "zombie_villager");
+        if (swap(event.getRenderer(EntityType.DROWNED), new AnimModels2.DrownedAnim<>(m.bakeLayer(ModelLayers.DROWNED)), "drowned"))
+            swapLayer(event.getRenderer(EntityType.DROWNED), "DrownedOuterLayer", new AnimModels2.DrownedAnim<>(m.bakeLayer(ModelLayers.DROWNED_OUTER_LAYER)), "drowned_outer");
+        if (swap(event.getRenderer(EntityType.STRAY), new AnimModels.SkeletonAnim<>(m.bakeLayer(ModelLayers.STRAY)), "stray"))
+            swapLayer(event.getRenderer(EntityType.STRAY), "Clothing", new AnimModels.SkeletonAnim<>(m.bakeLayer(ModelLayers.STRAY_OUTER_LAYER)), "stray_clothes");
+        swap(event.getRenderer(EntityType.ENDERMAN), new AnimModels2.EndermanAnim<>(m.bakeLayer(ModelLayers.ENDERMAN)), "enderman");
+        swap(event.getRenderer(EntityType.SPIDER), new AnimModels2.SpiderAnim<>(m.bakeLayer(ModelLayers.SPIDER)), "spider");
+        swap(event.getRenderer(EntityType.CAVE_SPIDER), new AnimModels2.SpiderAnim<>(m.bakeLayer(ModelLayers.CAVE_SPIDER)), "cave_spider");
+        swap(event.getRenderer(EntityType.IRON_GOLEM), new AnimModels2.IronGolemAnim<>(m.bakeLayer(ModelLayers.IRON_GOLEM)), "iron_golem");
+        swap(event.getRenderer(EntityType.WOLF), new AnimModels2.WolfAnim<>(m.bakeLayer(ModelLayers.WOLF)), "wolf");
+        if (swap(event.getRenderer(EntityType.SHEEP), new AnimModels2.SheepAnim<>(m.bakeLayer(ModelLayers.SHEEP)), "sheep"))
+            swapLayer(event.getRenderer(EntityType.SHEEP), "SheepFurLayer", new AnimModels2.SheepFurAnim<>(m.bakeLayer(ModelLayers.SHEEP_FUR)), "sheep_fur");
+        swap(event.getRenderer(EntityType.POLAR_BEAR), new AnimModels2.PolarBearAnim<>(m.bakeLayer(ModelLayers.POLAR_BEAR)), "polar_bear");
+        swap(event.getRenderer(EntityType.GOAT), new AnimModels2.GoatAnim<>(m.bakeLayer(ModelLayers.GOAT)), "goat");
+        swap(event.getRenderer(EntityType.HORSE), new AnimModels2.HorseAnim<>(m.bakeLayer(ModelLayers.HORSE)), "horse");
         for (String skin : event.getSkins()) {
             if (event.getSkin(skin) instanceof PlayerRenderer pr) {
                 boolean slim = skin.equals("slim");

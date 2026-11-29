@@ -1,0 +1,50 @@
+{
+ "variants": {
+  "facing=north,triggered=false": {
+   "model": "snowsmc:block/block_breaker"
+  },
+  "facing=north,triggered=true": {
+   "model": "snowsmc:block/block_breaker"
+  },
+  "facing=east,triggered=false": {
+   "model": "snowsmc:block/block_breaker",
+   "y": 90
+  },
+  "facing=east,triggered=true": {
+   "model": "snowsmc:block/block_breaker",
+   "y": 90
+  },
+  "facing=south,triggered=false": {
+   "model": "snowsmc:block/block_breaker",
+   "y": 180
+  },
+  "facing=south,triggered=true": {
+   "model": "snowsmc:block/block_breaker",
+   "y": 180
+  },
+  "facing=west,triggered=false": {
+   "model": "snowsmc:block/block_breaker",
+   "y": 270
+  },
+  "facing=west,triggered=true": {
+   "model": "snowsmc:block/block_breaker",
+   "y": 270
+  },
+  "facing=up,triggered=false": {
+   "model": "snowsmc:block/block_breaker",
+   "x": 270
+  },
+  "facing=up,triggered=true": {
+   "model": "snowsmc:block/block_breaker",
+   "x": 270
+  },
+  "facing=down,triggered=false": {
+   "model": "snowsmc:block/block_breaker",
+   "x": 90
+  },
+  "facing=down,triggered=true": {
+   "model": "snowsmc:block/block_breaker",
+   "x": 90
+  }
+ }
+}

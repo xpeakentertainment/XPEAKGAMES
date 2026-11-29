@@ -24,7 +24,7 @@ public final class EngineeringRecipes {
         return new Cost(item, n);
     }
 
-    public static final List<Part> PARTS = List.of(
+    public static final List<Part> PARTS = withV4(List.of(
             new Part(ModItems.ROBOT_TORSO_BLUE, List.of(new Cost(Items.IRON_INGOT, 10), new Cost(Items.REDSTONE, 6),
                     new Cost(Items.DIAMOND, 1), new Cost(Items.LAPIS_LAZULI, 8))),
             new Part(ModItems.ROBOT_TORSO_RED, List.of(new Cost(Items.IRON_INGOT, 10), new Cost(Items.REDSTONE, 6),
@@ -66,7 +66,17 @@ public final class EngineeringRecipes {
             new Part(ModItems.TESLA_CELL, 2, List.of(c(Items.COPPER_INGOT, 2), c(Items.REDSTONE, 2))),
             new Part(ModItems.CRYO_CANISTER, 1, List.of(c(Items.IRON_INGOT, 1), c(Items.PACKED_ICE, 2), c(Items.SNOWBALL, 2))),
             new Part(ModItems.GRAVITY_CORE, 2, List.of(c(Items.ENDER_PEARL, 1), c(Items.AMETHYST_SHARD, 1))),
-            new Part(ModItems.SHIELD_CELL, 1, List.of(c(Items.IRON_INGOT, 1), c(Items.REDSTONE, 3), c(Items.PRISMARINE_SHARD, 2))));
+            new Part(ModItems.SHIELD_CELL, 1, List.of(c(Items.IRON_INGOT, 1), c(Items.REDSTONE, 3), c(Items.PRISMARINE_SHARD, 2)))));
+
+    /** 27..28: version 4, el jetpack (se fusiona despues con un torso en la mesa de crafteo) y su combustible. */
+    private static List<Part> withV4(List<Part> base) {
+        java.util.ArrayList<Part> all = new java.util.ArrayList<>(base);
+        all.add(new Part(() -> com.xpeak.snowsmc.jetpack.JetpackContent.JETPACK.get(), 1, List.of(c(Items.IRON_INGOT, 8), c(Items.REDSTONE, 6),
+                c(Items.BLAZE_ROD, 2), c(Items.FIREWORK_ROCKET, 4), c(Items.LEATHER, 2))));
+        all.add(new Part(() -> com.xpeak.snowsmc.jetpack.JetpackContent.JETPACK_FUEL.get(), 2, List.of(c(Items.COAL, 2), c(Items.BLAZE_POWDER, 1),
+                c(Items.IRON_NUGGET, 2))));
+        return List.copyOf(all);
+    }
 
     public static int count(Inventory inv, Item item) {
         int n = 0;

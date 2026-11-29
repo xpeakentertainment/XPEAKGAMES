@@ -124,15 +124,52 @@ public final class ModCreativeTabs {
             })
             .build());
 
+    public static final RegistryObject<CreativeModeTab> REDSTONE = TABS.register("redstone", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.snowsmc.redstone"))
+            .withTabsBefore(STORY.getId())
+            .icon(() -> new ItemStack(com.xpeak.snowsmc.redstone.RedstoneContent.ITEMS.get("and_gate").get()))
+            .displayItems((params, out) -> {
+                for (var it : com.xpeak.snowsmc.redstone.RedstoneContent.ITEMS.values()) out.accept(it.get());
+                out.accept(com.xpeak.snowsmc.jetpack.JetpackContent.JETPACK.get());
+                out.accept(com.xpeak.snowsmc.jetpack.JetpackContent.JETPACK_FUEL.get());
+                for (var torso : java.util.List.of(ModItems.ROBOT_TORSO_BLUE, ModItems.ROBOT_TORSO_RED, ModItems.ROBOT_TORSO_GREEN))
+                    out.accept(com.xpeak.snowsmc.jetpack.Jetpack.fuse(new ItemStack(torso.get())));
+            })
+            .build());
+
+    public static final RegistryObject<CreativeModeTab> SKY = TABS.register("sky", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.snowsmc.sky"))
+            .withTabsBefore(REDSTONE.getId())
+            .icon(() -> new ItemStack(com.xpeak.snowsmc.sky.SkyContent.ANGEL_FEATHER.get()))
+            .displayItems((params, out) -> {
+                out.accept(com.xpeak.snowsmc.sky.SkyContent.CLOUD_ITEM.get());
+                out.accept(com.xpeak.snowsmc.sky.SkyContent.SKY_FLOWER_ITEM.get());
+                out.accept(com.xpeak.snowsmc.sky.SkyContent.ANGEL_FEATHER.get());
+                out.accept(com.xpeak.snowsmc.sky.SkyContent.CELESTIAL_APPLE.get());
+                out.accept(com.xpeak.snowsmc.sky.SkyContent.HALO.get());
+                out.accept(com.xpeak.snowsmc.sky.SkyContent.CLOUD_BOOTS.get());
+                out.accept(com.xpeak.snowsmc.sky.SkyContent.CELESTIAL_SWORD.get());
+                out.accept(com.xpeak.snowsmc.sky.SkyContent.ANGELANO_EGG.get());
+                out.accept(com.xpeak.snowsmc.sky.SkyContent.GODLEM_EGG.get());
+                out.accept(com.xpeak.snowsmc.thirst.ThirstContent.HOT_CHOCOLATE.get());
+            })
+            .build());
+
     public static void addToVanillaTabs(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.REDSTONE_BLOCKS)
+            for (var it : com.xpeak.snowsmc.redstone.RedstoneContent.ITEMS.values()) event.accept(it);
         if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
             event.accept(com.xpeak.snowsmc.thirst.ThirstContent.PURIFIED_WATER);
             event.accept(com.xpeak.snowsmc.thirst.ThirstContent.ENERGY_DRINK);
+            event.accept(com.xpeak.snowsmc.thirst.ThirstContent.HOT_CHOCOLATE);
+            event.accept(com.xpeak.snowsmc.sky.SkyContent.CELESTIAL_APPLE);
         }
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             event.accept(ModItems.CRAWLER_SPAWN_EGG);
             for (var egg : com.xpeak.snowsmc.animal.ModAnimals.EGGS.values()) event.accept(egg);
             for (var egg : com.xpeak.snowsmc.boss.ModBosses.EGGS.values()) event.accept(egg);
+            event.accept(com.xpeak.snowsmc.sky.SkyContent.ANGELANO_EGG);
+            event.accept(com.xpeak.snowsmc.sky.SkyContent.GODLEM_EGG);
         }
     }
 

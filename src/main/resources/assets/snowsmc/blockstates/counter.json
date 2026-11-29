@@ -1,0 +1,244 @@
+{
+ "variants": {
+  "facing=south,count=0": {
+   "model": "snowsmc:block/counter_0"
+  },
+  "facing=south,count=1": {
+   "model": "snowsmc:block/counter_1"
+  },
+  "facing=south,count=2": {
+   "model": "snowsmc:block/counter_2"
+  },
+  "facing=south,count=3": {
+   "model": "snowsmc:block/counter_3"
+  },
+  "facing=south,count=4": {
+   "model": "snowsmc:block/counter_4"
+  },
+  "facing=south,count=5": {
+   "model": "snowsmc:block/counter_5"
+  },
+  "facing=south,count=6": {
+   "model": "snowsmc:block/counter_6"
+  },
+  "facing=south,count=7": {
+   "model": "snowsmc:block/counter_7"
+  },
+  "facing=south,count=8": {
+   "model": "snowsmc:block/counter_8"
+  },
+  "facing=south,count=9": {
+   "model": "snowsmc:block/counter_9"
+  },
+  "facing=south,count=10": {
+   "model": "snowsmc:block/counter_10"
+  },
+  "facing=south,count=11": {
+   "model": "snowsmc:block/counter_11"
+  },
+  "facing=south,count=12": {
+   "model": "snowsmc:block/counter_12"
+  },
+  "facing=south,count=13": {
+   "model": "snowsmc:block/counter_13"
+  },
+  "facing=south,count=14": {
+   "model": "snowsmc:block/counter_14"
+  },
+  "facing=south,count=15": {
+   "model": "snowsmc:block/counter_15"
+  },
+  "facing=west,count=0": {
+   "model": "snowsmc:block/counter_0",
+   "y": 90
+  },
+  "facing=west,count=1": {
+   "model": "snowsmc:block/counter_1",
+   "y": 90
+  },
+  "facing=west,count=2": {
+   "model": "snowsmc:block/counter_2",
+   "y": 90
+  },
+  "facing=west,count=3": {
+   "model": "snowsmc:block/counter_3",
+   "y": 90
+  },
+  "facing=west,count=4": {
+   "model": "snowsmc:block/counter_4",
+   "y": 90
+  },
+  "facing=west,count=5": {
+   "model": "snowsmc:block/counter_5",
+   "y": 90
+  },
+  "facing=west,count=6": {
+   "model": "snowsmc:block/counter_6",
+   "y": 90
+  },
+  "facing=west,count=7": {
+   "model": "snowsmc:block/counter_7",
+   "y": 90
+  },
+  "facing=west,count=8": {
+   "model": "snowsmc:block/counter_8",
+   "y": 90
+  },
+  "facing=west,count=9": {
+   "model": "snowsmc:block/counter_9",
+   "y": 90
+  },
+  "facing=west,count=10": {
+   "model": "snowsmc:block/counter_10",
+   "y": 90
+  },
+  "facing=west,count=11": {
+   "model": "snowsmc:block/counter_11",
+   "y": 90
+  },
+  "facing=west,count=12": {
+   "model": "snowsmc:block/counter_12",
+   "y": 90
+  },
+  "facing=west,count=13": {
+   "model": "snowsmc:block/counter_13",
+   "y": 90
+  },
+  "facing=west,count=14": {
+   "model": "snowsmc:block/counter_14",
+   "y": 90
+  },
+  "facing=west,count=15": {
+   "model": "snowsmc:block/counter_15",
+   "y": 90
+  },
+  "facing=north,count=0": {
+   "model": "snowsmc:block/counter_0",
+   "y": 180
+  },
+  "facing=north,count=1": {
+   "model": "snowsmc:block/counter_1",
+   "y": 180
+  },
+  "facing=north,count=2": {
+   "model": "snowsmc:block/counter_2",
+   "y": 180
+  },
+  "facing=north,count=3": {
+   "model": "snowsmc:block/counter_3",
+   "y": 180
+  },
+  "facing=north,count=4": {
+   "model": "snowsmc:block/counter_4",
+   "y": 180
+  },
+  "facing=north,count=5": {
+   "model": "snowsmc:block/counter_5",
+   "y": 180
+  },
+  "facing=north,count=6": {
+   "model": "snowsmc:block/counter_6",
+   "y": 180
+  },
+  "facing=north,count=7": {
+   "model": "snowsmc:block/counter_7",
+   "y": 180
+  },
+  "facing=north,count=8": {
+   "model": "snowsmc:block/counter_8",
+   "y": 180
+  },
+  "facing=north,count=9": {
+   "model": "snowsmc:block/counter_9",
+   "y": 180
+  },
+  "facing=north,count=10": {
+   "model": "snowsmc:block/counter_10",
+   "y": 180
+  },
+  "facing=north,count=11": {
+   "model": "snowsmc:block/counter_11",
+   "y": 180
+  },
+  "facing=north,count=12": {
+   "model": "snowsmc:block/counter_12",
+   "y": 180
+  },
+  "facing=north,count=13": {
+   "model": "snowsmc:block/counter_13",
+   "y": 180
+  },
+  "facing=north,count=14": {
+   "model": "snowsmc:block/counter_14",
+   "y": 180
+  },
+  "facing=north,count=15": {
+   "model": "snowsmc:block/counter_15",
+   "y": 180
+  },
+  "facing=east,count=0": {
+   "model": "snowsmc:block/counter_0",
+   "y": 270
+  },
+  "facing=east,count=1": {
+   "model": "snowsmc:block/counter_1",
+   "y": 270
+  },
+  "facing=east,count=2": {
+   "model": "snowsmc:block/counter_2",
+   "y": 270
+  },
+  "facing=east,count=3": {
+   "model": "snowsmc:block/counter_3",
+   "y": 270
+  },
+  "facing=east,count=4": {
+   "model": "snowsmc:block/counter_4",
+   "y": 270
+  },
+  "facing=east,count=5": {
+   "model": "snowsmc:block/counter_5",
+   "y": 270
+  },
+  "facing=east,count=6": {
+   "model": "snowsmc:block/counter_6",
+   "y": 270
+  },
+  "facing=east,count=7": {
+   "model": "snowsmc:block/counter_7",
+   "y": 270
+  },
+  "facing=east,count=8": {
+   "model": "snowsmc:block/counter_8",
+   "y": 270
+  },
+  "facing=east,count=9": {
+   "model": "snowsmc:block/counter_9",
+   "y": 270
+  },
+  "facing=east,count=10": {
+   "model": "snowsmc:block/counter_10",
+   "y": 270
+  },
+  "facing=east,count=11": {
+   "model": "snowsmc:block/counter_11",
+   "y": 270
+  },
+  "facing=east,count=12": {
+   "model": "snowsmc:block/counter_12",
+   "y": 270
+  },
+  "facing=east,count=13": {
+   "model": "snowsmc:block/counter_13",
+   "y": 270
+  },
+  "facing=east,count=14": {
+   "model": "snowsmc:block/counter_14",
+   "y": 270
+  },
+  "facing=east,count=15": {
+   "model": "snowsmc:block/counter_15",
+   "y": 270
+  }
+ }
+}

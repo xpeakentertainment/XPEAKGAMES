@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=south,powered=false": {
+   "model": "snowsmc:block/nand_gate"
+  },
+  "facing=south,powered=true": {
+   "model": "snowsmc:block/nand_gate_on"
+  },
+  "facing=west,powered=false": {
+   "model": "snowsmc:block/nand_gate",
+   "y": 90
+  },
+  "facing=west,powered=true": {
+   "model": "snowsmc:block/nand_gate_on",
+   "y": 90
+  },
+  "facing=north,powered=false": {
+   "model": "snowsmc:block/nand_gate",
+   "y": 180
+  },
+  "facing=north,powered=true": {
+   "model": "snowsmc:block/nand_gate_on",
+   "y": 180
+  },
+  "facing=east,powered=false": {
+   "model": "snowsmc:block/nand_gate",
+   "y": 270
+  },
+  "facing=east,powered=true": {
+   "model": "snowsmc:block/nand_gate_on",
+   "y": 270
+  }
+ }
+}

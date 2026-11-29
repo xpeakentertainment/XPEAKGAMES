@@ -3,6 +3,8 @@
  "values": [
   "snowsmc:threshold_bricks",
   "snowsmc:threshold_socket",
-  "snowsmc:threshold_portal"
+  "snowsmc:threshold_portal",
+  "snowsmc:sky_gate",
+  "snowsmc:sky_return_gate"
  ]
 }

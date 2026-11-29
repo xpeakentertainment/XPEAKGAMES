@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "T R",
+  "RQR",
+  "SSS"
+ ],
+ "key": {
+  "T": {
+   "item": "minecraft:redstone_torch"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  },
+  "Q": {
+   "item": "minecraft:quartz"
+  },
+  "S": {
+   "item": "minecraft:smooth_stone_slab"
+  }
+ },
+ "result": {
+  "item": "snowsmc:pulse_generator",
+  "count": 1
+ }
+}
