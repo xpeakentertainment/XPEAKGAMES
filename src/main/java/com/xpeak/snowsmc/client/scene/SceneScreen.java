@@ -78,6 +78,12 @@ public class SceneScreen extends Screen {
             case NETHER_FORTRESS -> SoundEvents.BLAZE_AMBIENT;
             case END -> SoundEvents.ENDER_DRAGON_GROWL;
             case OUTER_END -> SoundEvents.END_PORTAL_SPAWN;
+            case VILLAGE -> SoundEvents.VILLAGER_CELEBRATE;
+            case FIRST_NIGHT -> SoundEvents.ZOMBIE_AMBIENT;
+            case DIAMONDS -> SoundEvents.AMETHYST_BLOCK_CHIME;
+            case FIRST_BOSS -> SoundEvents.RAVAGER_ROAR;
+            case SKY_STAIRWAY -> SoundEvents.BEACON_POWER_SELECT;
+            case SKY_REALM -> SoundEvents.AMETHYST_BLOCK_RESONATE;
         };
     }
 
@@ -102,6 +108,8 @@ public class SceneScreen extends Screen {
         double rMax, hMax;
         switch (scene) {
             case OUTER_END -> { rMax = 36; hMax = 20; }
+            case SKY_STAIRWAY -> { rMax = 22; hMax = 26; }
+            case SKY_REALM, VILLAGE -> { rMax = 18; hMax = 10; }
             case END -> { rMax = 22; hMax = 16; }
             case NETHER -> { rMax = 16; hMax = 9; }
             default -> { rMax = 11; hMax = 5; }
