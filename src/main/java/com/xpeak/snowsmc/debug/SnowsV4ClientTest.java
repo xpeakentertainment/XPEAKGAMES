@@ -414,6 +414,8 @@ final class SnowsV4ClientTest {
                 shot("117_dialogo_aldeano");
                 if (DialogueScreen.current != null) {
                     check("dialogos: con las opciones Comerciar y Nada, gracias", DialogueScreen.current.optionCount() == 2, "");
+                    check("dialogos: los botones no pisan el retrato del npc", DialogueScreen.lastButtonsLeft >= DialogueScreen.lastPortraitRight + 4,
+                            "botones x=" + DialogueScreen.lastButtonsLeft + " retrato hasta x=" + DialogueScreen.lastPortraitRight);
                     DialogueScreen.current.testPick(1);
                 }
                 next();
@@ -685,6 +687,8 @@ final class SnowsV4ClientTest {
                 if (!after(150)) return;
                 check("el Iron Godlem te pide algo de abajo", mc.screen instanceof DialogueScreen && DialogueScreen.lastNpc.equals("godlem"),
                         DialogueScreen.current == null ? "-" : DialogueScreen.current.text());
+                check("el dialogo del Godlem no pisa el retrato con sus botones", DialogueScreen.current == null
+                        || DialogueScreen.lastButtonsLeft >= DialogueScreen.lastPortraitRight + 4, "botones x=" + DialogueScreen.lastButtonsLeft);
                 shot("133_godlem_encargo");
                 if (DialogueScreen.current != null) DialogueScreen.current.testPick(0);
                 next();

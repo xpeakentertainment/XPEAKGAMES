@@ -111,18 +111,49 @@ public class DialogueScreen extends Screen {
         lastText = text;
     }
 
+    // medidas de la caja (las mismas en init y en render para que los botones no pisen el retrato)
+    private static final int BOX_MARGIN = 20, PAD = 8, PORTRAIT_W = 66, TEXT_GAP = 12, BTN_H = 20, BTN_GAP = 6, ROW_H = 24;
+    private int buttonRows = 1;
+
+    /** Borde izquierdo de la zona de texto (a la derecha del retrato). */
+    private int textLeft() {
+        return BOX_MARGIN + PAD + PORTRAIT_W + TEXT_GAP;
+    }
+
+    private int textRight() {
+        return width - BOX_MARGIN - TEXT_GAP;
+    }
+
+    /** Ultima posicion de botones calculada (la usa la prueba para comprobar que no pisan el retrato). */
+    public static int lastButtonsLeft = -1, lastPortraitRight = -1;
+
     @Override
     protected void init() {
         buttons.clear();
-        int bw = Math.min(170, (width - 60) / Math.max(1, options.size()) - 8);
-        int total = options.size() * (bw + 8) - 8;
-        int x = width - 28 - total, y = height - 40;
-        for (Option o : options) {
-            Button b = Button.builder(o.label, btn -> pick(o)).bounds(x, y, bw, 20).build();
+        int n = Math.max(1, options.size());
+        int areaL = textLeft(), areaR = textRight(), avail = Math.max(40, areaR - areaL);
+        // ancho comun: el que necesite la etiqueta mas larga, sin pasar de 150 ni del hueco disponible
+        int need = 0;
+        for (Option o : options) need = Math.max(need, font.width(o.label) + 16);
+        int bw = Math.max(need, Math.min(150, (avail - BTN_GAP * (n - 1)) / n));
+        bw = Math.min(bw, avail);
+        int perRow = Math.max(1, Math.min(n, (avail + BTN_GAP) / (bw + BTN_GAP)));
+        buttonRows = (n + perRow - 1) / perRow;
+        int bottom = height - 12;
+        int minX = Integer.MAX_VALUE;
+        for (int i = 0; i < options.size(); i++) {
+            int row = i / perRow, inRow = Math.min(perRow, options.size() - row * perRow), col = i % perRow;
+            int rowW = inRow * (bw + BTN_GAP) - BTN_GAP;
+            int x = areaR - rowW + col * (bw + BTN_GAP);
+            int y = bottom - PAD - BTN_H - (buttonRows - 1 - row) * ROW_H;
+            Option o = options.get(i);
+            Button b = Button.builder(o.label, btn -> pick(o)).bounds(x, y, bw, BTN_H).build();
             b.visible = shown >= text.length() && !replying;
             buttons.add(addRenderableWidget(b));
-            x += bw + 8;
+            minX = Math.min(minX, x);
         }
+        lastButtonsLeft = minX;
+        lastPortraitRight = BOX_MARGIN + PAD + PORTRAIT_W;
     }
 
     /** Elige la respuesta numero i (tambien la usa la prueba del cliente). */
@@ -231,11 +262,14 @@ public class DialogueScreen extends Screen {
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partial) {
         Minecraft mc = Minecraft.getInstance();
-        int left = 20, right = width - 20, bottom = height - 12;
-        // la caja crece si el texto es largo (el Iron Godlem habla mucho)
-        int textW = right - (left + 8 + 66 + 12) - 12;
+        int left = BOX_MARGIN, right = width - BOX_MARGIN, bottom = height - 12;
+        // la caja crece si el texto es largo (el Iron Godlem habla mucho) y deja sitio a las filas de botones
+        int textW = textRight() - textLeft();
         int lines = wrap(text, textW).size();
-        int top = bottom - Math.min((int) (height * 0.62F), Math.max(100, 24 + lines * 11 + 38));
+        int buttonSpace = PAD + BTN_H + 10 + (buttonRows - 1) * ROW_H;
+        int top = bottom - Math.min((int) (height * 0.75F), Math.max(100, 24 + lines * 11 + buttonSpace));
+        boolean buttonsShown = !buttons.isEmpty() && buttons.get(0).visible;
+        int textBottom = buttonsShown ? bottom - buttonSpace + 4 : bottom - 10;
         // oscurece un poco la parte de abajo
         g.fillGradient(0, top - 40, width, height, 0x00000000, 0xA0000000);
         g.fill(left, top, right, bottom, 0xE6101822);
@@ -246,7 +280,7 @@ public class DialogueScreen extends Screen {
         g.fill(right - 1, top, right, bottom, border);
         Entity e = mc.level == null ? null : mc.level.getEntity(entityId);
         // retrato
-        int px = left + 8, pw = 66;
+        int px = left + PAD, pw = PORTRAIT_W;
         g.fill(px, top + 8, px + pw, bottom - 8, 0xFF1C2A36);
         if (e instanceof LivingEntity le) {
             g.enableScissor(px, top + 8, px + pw, bottom - 8);
@@ -256,16 +290,16 @@ public class DialogueScreen extends Screen {
             g.disableScissor();
         }
         // nombre y texto
-        int tx = px + pw + 12;
+        int tx = textLeft();
         Component name = e != null ? e.getDisplayName() : Component.literal("?");
         g.drawString(font, name, tx, top + 9, 0xFFE8B84A, true);
         int y = top + 24;
-        int maxW = right - tx - 12;
+        int maxW = textW;
         String visible = text.substring(0, Math.min(text.length(), (int) shown));
         // se parte el texto completo (para que las palabras no salten de linea mientras aparecen)
         int count = 0;
         for (String line : wrap(text, maxW)) {
-            if (y > bottom - 14) break;
+            if (y + 9 > textBottom) break;
             int n = Math.max(0, Math.min(line.length(), visible.length() - count));
             g.drawString(font, line.substring(0, n), tx, y, 0xFFF4F4F4, false);
             count += line.length() + 1;

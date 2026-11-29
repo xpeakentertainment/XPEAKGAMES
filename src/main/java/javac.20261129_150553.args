@@ -1,0 +1,7 @@
+-proc:none
+-d
+/tmp/syn
+-sourcepath
+.
+com/xpeak/snowsmc/client/DialogueScreen.java
+com/xpeak/snowsmc/debug/SnowsV4ClientTest.java
