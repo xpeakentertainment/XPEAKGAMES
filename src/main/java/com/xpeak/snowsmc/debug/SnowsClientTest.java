@@ -52,6 +52,7 @@ import static com.xpeak.snowsmc.debug.ClientTest.*;
 
 /** Prueba de Snow's MC+ en el cliente (pasos 100 en adelante): fotos de los animales, equipo, tratos, montar, gas, estructuras y el End. */
 final class SnowsClientTest {
+    private static int dlgPhase;
     private static BlockPos zoo;
     private static int batch;
     private static final List<List<String>> BATCHES = new ArrayList<>();
@@ -263,7 +264,21 @@ final class SnowsClientTest {
                 next();
             }
             case 111 -> {
-                if (!after(20)) return;
+                // v4: primero saluda (dialogo) y al elegir "Comerciar" se abren sus tratos
+                if (dlgPhase == 0) {
+                    if (!after(60)) return;
+                    if (mc.screen instanceof com.xpeak.snowsmc.client.DialogueScreen d) {
+                        shot("44a_dialogo_mineralogo");
+                        d.testPick(0);
+                        dlgPhase = 1;
+                        return;
+                    }
+                    dlgPhase = 2;
+                }
+                if (dlgPhase == 1) {
+                    if (!(mc.screen instanceof MerchantScreen) && !after(140)) return;
+                    dlgPhase = 2;
+                }
                 boolean open = mc.screen instanceof MerchantScreen;
                 int offers = open ? ((MerchantScreen) mc.screen).getMenu().getOffers().size() : 0;
                 check("mineralogo: se abre su ventana de tratos", open && offers >= 2, "tratos=" + offers);

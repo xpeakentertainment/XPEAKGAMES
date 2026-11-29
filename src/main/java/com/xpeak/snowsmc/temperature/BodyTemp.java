@@ -215,7 +215,7 @@ public final class BodyTemp {
         }
     }
 
-    private static void effects(ServerPlayer p, float body) {
+    public static void effects(ServerPlayer p, float body) {
         boolean hurt = p.level().getDifficulty() != Difficulty.PEACEFUL;
         CompoundTag t = data(p);
         int timer = t.getInt("dmg") + 1;

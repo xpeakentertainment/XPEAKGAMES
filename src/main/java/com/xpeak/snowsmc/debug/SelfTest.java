@@ -121,11 +121,12 @@ public final class SelfTest {
             SnowsSelfTest.onTick(server, tick);
             SnowsV2Test.onTick(server, tick);
             SnowsV3Test.onTick(server, tick);
+            SnowsV4Test.onTick(server, tick);
             if (tick == 80 + 1000) endDigCheck();
-            boolean v2 = SnowsV2Test.done() && SnowsV3Test.done();
+            boolean v2 = SnowsV2Test.done() && SnowsV3Test.done() && SnowsV4Test.done();
             if (tick == 80 + 1020 && portableTicks <= 0 && magnetChecked && v2) finish();
-            if (tick > 80 + 1020 && portableTicks <= 0 && magnetChecked && v2 && tick < 80 + 3500) finish();
-            if (tick == 80 + 3700) finish();
+            if (tick > 80 + 1020 && portableTicks <= 0 && magnetChecked && v2 && tick < 80 + 5600) finish();
+            if (tick == 80 + 5800) finish();
         } catch (Throwable t) {
             check("excepcion en tick " + tick, false, t.toString());
             SnowsMod.LOGGER.error("[SELFTEST] error", t);

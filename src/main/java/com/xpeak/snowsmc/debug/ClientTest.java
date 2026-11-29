@@ -154,7 +154,7 @@ public final class ClientTest {
             SnowsMod.LOGGER.error("[CLIENTTEST]", e);
             finish(mc);
         }
-        if (t > 20 * 60 * 32) {
+        if (t > 20 * 60 * 42) {
             check("tiempo maximo de la prueba", false, "paso " + step);
             finish(mc);
         }

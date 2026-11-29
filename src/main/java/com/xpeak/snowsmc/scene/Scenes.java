@@ -169,12 +169,14 @@ public final class Scenes {
 
     @SubscribeEvent
     public static void onBreak(net.minecraftforge.event.level.BlockEvent.BreakEvent event) {
-        if (!(event.getPlayer() instanceof ServerPlayer p) || p instanceof FakePlayer || !v4Enabled) return;
-        var st = event.getState();
-        if (st.is(net.minecraft.world.level.block.Blocks.DIAMOND_ORE) || st.is(net.minecraft.world.level.block.Blocks.DEEPSLATE_DIAMOND_ORE)) {
-            BlockPos pos = event.getPos();
+        if (event.getPlayer() instanceof ServerPlayer p && !(p instanceof FakePlayer)) brokeBlock(p, event.getState(), event.getPos());
+    }
+
+    /** Ha picado un bloque: si son sus primeros diamantes, escena (publico para las pruebas). */
+    public static void brokeBlock(ServerPlayer p, net.minecraft.world.level.block.state.BlockState st, BlockPos pos) {
+        if (!v4Enabled) return;
+        if (st.is(net.minecraft.world.level.block.Blocks.DIAMOND_ORE) || st.is(net.minecraft.world.level.block.Blocks.DEEPSLATE_DIAMOND_ORE))
             request(p, SceneId.DIAMONDS, 15, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5);
-        }
     }
 
     /** Envia la escena al jugador y le protege mientras la ve. */

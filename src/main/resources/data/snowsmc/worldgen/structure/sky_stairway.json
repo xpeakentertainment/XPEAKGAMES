@@ -4,5 +4,5 @@
  "biomes": "#snowsmc:has_structure/sky_stairway",
  "step": "surface_structures",
  "spawn_overrides": {},
- "terrain_adaptation": "beard_thin"
+ "terrain_adaptation": "none"
 }

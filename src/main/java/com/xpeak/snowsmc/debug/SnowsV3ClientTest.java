@@ -159,6 +159,10 @@ final class SnowsV3ClientTest {
     }
 
     static void run(Minecraft mc) {
+        if (step >= 400) {
+            SnowsV4ClientTest.run(mc);
+            return;
+        }
         switch (step) {
             // ---------------- sed
             case 300 -> {
@@ -493,7 +497,8 @@ final class SnowsV3ClientTest {
             }
             case 352 -> {
                 if (!after(30)) return;
-                finish(mc);
+                step = 400; // SnowMCPlus v4
+                waitStart = t;
             }
             default -> {
             }
