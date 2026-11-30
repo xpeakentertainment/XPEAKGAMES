@@ -1,0 +1,731 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.8/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :downloadMcpConfig
+> Task :extractSrg UP-TO-DATE
+> Task :createSrgToMcp
+> Task :downloadMCMeta
+> Task :downloadAssets
+> Task :extractNatives
+> Task :makeSrcDirs
+> Task :prepareRuns
+> Task :prepareRunServer
+> Task :prepareRunServerCompile UP-TO-DATE
+
+> Task :runServer
+2026-11-30 16:31:54,279 main WARN Advanced terminal features are not available in this environment
+[16:31:54] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserveruserdev, --gameDir, ., --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, --nogui]
+[16:31:54] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1020-azure
+[16:31:54] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /home/runner/work/XPEAKGAMES/XPEAKGAMES/run/config/fml.toml is not correct. Correcting
+[16:31:54] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[16:31:54] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[16:31:54] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[16:31:54] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserveruserdev
+[16:31:54] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/org.spongepowered/mixin/0.8.5/9d1c0c3a304ae6697ecd477218fa61b850bf57fc/mixin-0.8.5.jar%23116!/ Service=ModLauncher Env=SERVER
+[16:31:54] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/javafmllanguage/1.20.1-47.3.0/d7ebc62120f202109e300e084ca1a31a7b946a62/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[16:31:54] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/lowcodelanguage/1.20.1-47.3.0/1bf3e845ea0ce750096da8c71c8364b188ab74d4/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[16:31:54] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/mclanguage/1.20.1-47.3.0/6093682e943ddccbabf70539319d7f2fe64db2e7/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[16:31:54] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/fmlcore/1.20.1-47.3.0/3b6be96aba3e323f3c918e8ef6a96312d82d76ad/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[16:31:54] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: No dependencies to load found. Skipping!
+[16:31:56] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserveruserdev' with arguments [--gameDir, ., --nogui]
+[16:32:01] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[16:32:01] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[16:32:02] [main/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file /home/runner/work/XPEAKGAMES/XPEAKGAMES/run/config/snowsmc-common.toml is not correct. Correcting
+[16:32:02] [main/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key limbo was corrected from null to its default, SimpleCommentedConfig:{}. 
+[16:32:02] [main/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key limbo.probabilidad was corrected from null to its default, 1.0. 
+[16:32:02] [main/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key limbo.radioCopiaChunks was corrected from null to its default, 8. 
+[16:32:02] [main/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key limbo.retrasoCrawlerSegundos was corrected from null to its default, 18. 
+[16:32:02] [main/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key pesadilla was corrected from null to its default, SimpleCommentedConfig:{}. 
+[16:32:02] [main/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key pesadilla.nivelMaximo was corrected from null to its default, 5. 
+[16:32:02] [main/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key agarre was corrected from null to its default, SimpleCommentedConfig:{}. 
+[16:32:02] [main/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key agarre.durabilidadPorcentaje was corrected from null to its default, 8. 
+[16:32:02] [modloading-worker-0/INFO] [co.xp.sn.SnowsMod/]: SnowMCPlus cargado: 115 animales, 13 jefes, 28 estructuras
+[16:32:02] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[16:32:03] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Found status: OUTDATED Current: 47.3.0 Target: 47.4.28
+[16:32:03] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[16:32:03] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.3.0_mapped_official_1.20.1/forge-1.20.1-47.3.0_mapped_official_1.20.1.jar%23181!/assets/.mcassetsroot' uses unexpected schema
+[16:32:03] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.3.0_mapped_official_1.20.1/forge-1.20.1-47.3.0_mapped_official_1.20.1.jar%23181!/data/.mcassetsroot' uses unexpected schema
+[16:32:04] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[16:32:05] [main/INFO] [minecraft/AdvancementList]: Loaded 1279 advancements
+[16:32:05] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[16:32:05] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[16:32:05] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[16:32:05] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[16:32:05] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on *:25565
+[16:32:05] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[16:32:05] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[16:32:05] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[16:32:05] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[16:32:05] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[16:32:05] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file ./world/serverconfig/forge-server.toml is not correct. Correcting
+[16:32:05] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server was corrected from null to its default, SimpleCommentedConfig:{}. 
+[16:32:05] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringBlockEntities was corrected from null to its default, false. 
+[16:32:05] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringEntities was corrected from null to its default, false. 
+[16:32:05] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.fullBoundingBoxLadders was corrected from null to its default, false. 
+[16:32:05] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBaseSummonChance was corrected from null to its default, 0.1. 
+[16:32:05] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBabyChance was corrected from null to its default, 0.05. 
+[16:32:05] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.permissionHandler was corrected from null to its default, forge:default_handler. 
+[16:32:05] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.advertiseDedicatedServerToLan was corrected from null to its default, true. 
+[16:32:05] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "world"
+[16:32:12] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[16:32:13] [Worker-Main-2/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:32:13] [Worker-Main-2/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:32:13] [Worker-Main-2/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:32:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:32:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 1%
+[16:32:15] [Worker-Main-2/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[16:32:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[16:32:16] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 4%
+[16:32:16] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 6%
+[16:32:17] [Worker-Main-2/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 7%
+[16:32:17] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[16:32:18] [Worker-Main-2/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 11%
+[16:32:18] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 13%
+[16:32:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 15%
+[16:32:19] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 17%
+[16:32:20] [Worker-Main-2/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 18%
+[16:32:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 22%
+[16:32:21] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 24%
+[16:32:21] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 26%
+[16:32:22] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 30%
+[16:32:22] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 32%
+[16:32:23] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 34%
+[16:32:23] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 37%
+[16:32:24] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 40%
+[16:32:24] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 43%
+[16:32:25] [Worker-Main-2/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 45%
+[16:32:25] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 48%
+[16:32:26] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 52%
+[16:32:26] [Worker-Main-2/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 55%
+[16:32:27] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 57%
+[16:32:27] [Worker-Main-2/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 59%
+[16:32:28] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 62%
+[16:32:28] [Worker-Main-2/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 66%
+[16:32:29] [Worker-Main-2/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 69%
+[16:32:29] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 72%
+[16:32:30] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 75%
+[16:32:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 79%
+[16:32:31] [Worker-Main-2/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 82%
+[16:32:31] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 84%
+[16:32:32] [Worker-Main-2/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 86%
+[16:32:32] [Worker-Main-2/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 89%
+[16:32:33] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 93%
+[16:32:33] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 97%
+[16:32:34] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 21445 ms
+[16:32:34] [Server thread/INFO] [minecraft/DedicatedServer]: Done (28.382s)! For help, type "help"
+[16:32:34] [Server thread/INFO] [ne.mi.ga.ForgeGameTestHooks/]: Enabled Gametest Namespaces: []
+[16:32:34] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[16:32:35] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS dimension limbo existe
+[16:32:35] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS limbo: no natural (no se duerme)
+[16:32:35] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS limbo: altura igual al mundo -> -64/384
+[16:32:35] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS pico netherite pica la enderita
+[16:32:35] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS pico diamante NO pica la enderita
+[16:32:35] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS pico enderite pica la enderita
+[16:32:35] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS pico enderite pica obsidiana
+[16:32:35] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS mena en mineable/pickaxe
+[16:32:35] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS espada enderite durabilidad 4062 -> 4062
+[16:32:35] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS espada enderite dano 16 (x2 netherite) -> 16.0
+[16:32:35] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS peto enderite armadura 16 (x2) -> 16
+[16:32:35] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS recetas cargadas -> []
+[16:32:35] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS tablas de botin -> []
+[16:32:35] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS tipo de dano crawler
+[16:32:35] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS feature de mena registrada
+[16:32:36] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS mena de enderita se genera en el End -> 342 menas entre 794410 de piedra del End (isla central)
+[16:32:38] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2534ms or 50 ticks behind
+[16:32:42] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS copia del mundo identica -> 0/884736 distintos, 1981 bloques copiados en 1775 ms
+[16:32:42] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS cofre copiado con su contenido
+[16:32:42] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS cartel copiado con su texto
+[16:32:43] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS terreno natural del Limbo igual al mundo real -> 2/67584 distintos
+[16:32:43] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS pesadilla 3: zombi con +60% vida -> 32.0
+[16:32:43] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS pesadilla 3: zombi con vida llena -> 32.0
+[16:32:43] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS pesadilla 0: zombi normal -> 20.0
+[16:32:44] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS agarre: encuentra la pared -> Spot[wall=BlockPos{x=360, y=71, z=360}, face=east, toolCenter=(361.12, 71.95, 360.5)]
+[16:32:44] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS agarre: se clava la espada y cuelgas -> vehiculo=StuckToolEntity['Stuck Tool'/312, l='ServerLevel[world]', x=361.12, y=71.70, z=360.50]
+[16:32:44] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS agarre: gasta durabilidad -> dano=20/250
+[16:32:44] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS agarre: la mano queda vacia
+[16:32:44] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [DEBUG] wallJump servidor pos=(361.34000000000003, 70.0, 360.5) vel=(0.18, 0.62, 0.0)
+[16:32:44] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS agarre: salto extra desde la pared -> vel=(0.18, 0.62, 0.0)
+[16:32:44] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS agarre: click derecho recupera la herramienta -> mano=1 iron_sword pos=(361.34000000000003, 70.0, 360.5)
+[16:32:44] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS agarre: un palo no sirve
+[16:32:44] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS agarre: el tridente (lanza) sirve
+[16:32:45] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS crawler aparece
+[16:32:53] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS arenas: zona con lluvia -> BlockPos{x=600, y=104, z=744}
+[16:32:53] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS arenas: la lluvia convierte la arena un ~10% -> 41/500
+[16:32:53] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS arenas: sin lluvia encima no cambia
+[16:32:53] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS arenas: pala con toque de seda la recoge -> [1 quicksand]
+[16:32:53] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS arenas: pico con toque de seda la recoge -> [1 quicksand]
+[16:32:53] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS arenas: sin toque de seda da arena normal -> [1 sand]
+[16:32:53] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS robot azul: +50% velocidad
+[16:32:53] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS robot rojo: +50% dano
+[16:32:53] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS robot verde: x2 vida
+[16:32:53] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS robot: nunca se rompe del todo (se averia) -> dano=699
+[16:32:53] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS robot averiado: sin bonus
+[16:32:53] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS mesa: fabrica el torso azul -> iron left=6
+[16:32:53] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS mesa: sin materiales no fabrica
+[16:32:53] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS mesa: fabrica el brazo motosierra
+[16:32:53] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS mesa: los brazos se montan en el torso
+[16:32:53] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS mesa: carga cohetes como municion -> municion=10
+[16:32:53] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS mesa: repara con hierro -> dano=125
+[16:32:53] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS robot: el agua lo estropea -> en agua=true dano=14
+[16:32:53] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS robot: con brazos la hotbar no se usa
+[16:32:53] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS motosierra: hace dano constante -> vida 20.0 -> 8.2
+[16:32:54] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS iman: se enciende con redstone
+[16:32:54] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS lanzacohetes: dispara 3 cohetes -> 3 cohetes
+[16:32:54] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS lanzacohetes: gasta 3 de municion -> municion=6
+[16:32:55] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS cohetes: mucho mas dano que un cohete normal -> vida 20.0 -> 3.2
+[16:32:56] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] iman en 700, 112, 700, encendido=true, bloques activos=true, objeto vivo=true ticks=130, entidades activas=true
+[16:32:56] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS iman: atrae objetos a 20 bloques -> distancia=0.6
+[16:32:56] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS iman: no atrae a traves de paredes -> distancia=16.0
+[16:32:59] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] brazos: plataforma de pruebas en y=87
+[16:32:59] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS iman portatil: atrae objetos hacia ti -> distancia=0.3
+[16:32:59] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS mesa: fabrica los 6 brazos nuevos -> 6 fabricados, 6 en el inventario
+[16:32:59] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS mesa: fabrica las 5 municiones -> 5 fabricadas, celulas=2 cartuchos=4 muelles=4
+[16:32:59] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS mesa: carga la municion propia de cada brazo -> combustible=300 energia=600 baterias sobrantes=4
+[16:32:59] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS mesa: el hueco de municion acepta las municiones nuevas
+[16:32:59] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS lanzallamas: quema lo que tiene delante -> vida 20.0 -> 2.4, fuego=120
+[16:32:59] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS lanzallamas: alcance de 5 bloques -> a 9 bloques: vida 20.0, fuego=-1
+[16:32:59] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS lanzallamas: gasta combustible -> combustible=375
+[16:32:59] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS exobrazo: el rayo llega hasta chocar con un bloque -> fin del rayo x=925.00 (pared en 925)
+[16:32:59] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS exobrazo: alcance infinito (sigue hasta chocar o salir del mundo cargado) -> 512 bloques
+[16:32:59] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS exobrazo: rayo continuo que dana a 20 bloques -> vida 20.0 -> 10.3
+[16:32:59] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS exobrazo: no atraviesa paredes -> detras de la pared: 20.0
+[16:32:59] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS exobrazo: gasta energia -> energia=580
+[16:32:59] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS ilusiones: solo puedes elegir bloques de tu inventario -> elegido=Block{minecraft:oak_planks}
+[16:32:59] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS ilusiones: crea el bloque elegido donde miras -> Block{snowsmc:illusion_block} imita Block{minecraft:oak_planks}
+[16:32:59] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS ilusiones: el bloque es no-clip (se atraviesa)
+[16:32:59] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS ilusiones: gasta un cartucho -> cartuchos=9
+[16:32:59] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS ilusiones: no gasta el bloque del inventario
+[16:32:59] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS catapulta: agarra el bloque que miras -> mundo=Block{minecraft:air} agarrado=Block{minecraft:cobblestone}
+[16:32:59] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS catapulta: gasta un muelle -> muelles=4
+[16:32:59] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS catapulta: lo lanza con el segundo clic -> bloques volando=1
+[16:32:59] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS catapulta: mucho dano al chocar con una criatura -> vida 20.0 -> 5.8
+[16:32:59] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS catapulta: el bloque se convierte en drop -> 1 drop(s)
+[16:32:59] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS ilusiones: una criatura cae a traves de un suelo ilusorio -> y=85.00 (suelo en 87)
+[16:32:59] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS arpon: se dispara
+[16:32:59] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 6751ms or 135 ticks behind
+[16:33:01] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS arpon: te arrastra hasta donde se clava (pared a 12 bloques) -> x 905.5 -> 916.4
+[16:33:01] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS arpon: al llegar se recoge
+[16:33:01] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS arpon: hace un poco de dano a la criatura -> vida 20.0 -> 16.1
+[16:33:01] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS arpon: te arrastra hacia la criatura -> x 905.5 -> 911.4
+[16:33:01] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS portales: el primero y el segundo se emparejan -> 2 portales
+[16:33:01] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS portales: al lanzar el tercero desaparece el primero y el segundo se une al tercero -> primero borrado=true pareja=true
+[16:33:01] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS portales: cada portal gasta una celula -> celulas=7
+[16:33:01] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS portales: sin superficie no se gasta -> celulas=7
+[16:33:02] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS portales: lo que entra por uno sale por el otro -> objeto en (900.5, 87.0, 885.7867734593493), portal 3 en (900.5, 89.0, 883.01)
+[16:33:04] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS en el Limbo los brazos robot no funcionan
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: al menos 50 animales normales -> 115 animales
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: cada animal tiene tipo, atributos y huevo -> []
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: hay animales domesticables y montables -> 29 domesticables, 5 montables
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: el mono se domestica con platano
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: existe el animal monkey
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: existe el animal chimpanzee
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: existe el animal orangutan
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: existe el animal hummingbird
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: existe el animal rhino
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: existe el animal elephant
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: existe el animal mosquito
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: existe el animal ant
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: existe el animal grizzly_bear
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: existe el animal crow
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: platano comestible
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: ensalada de frutas da regeneracion
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: libro guia con paginas
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: las 11 estructuras estan registradas -> faltan []
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: conjuntos de estructuras -> 11/11
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: bioma del End crystal_forest
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: bioma del End void_swamp
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: bioma del End end_gardens
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: bioma del End obsidian_peaks
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: los animales aparecen solos en los biomas -> 114/115
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: monos en la jungla
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: menas de rubi en el mundo normal
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: menas de onice en el Nether
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: menas de peridoto en el End
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: el End usa los biomas de Snow's MC+ -> com.xpeak.snowsmc.world.SnowEndBiomeSource
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: el End tiene los 4 biomas nuevos y los de siempre -> {minecraft:end_barrens=1708, minecraft:end_highlands=1028, minecraft:end_midlands=1579, minecraft:small_end_islands=7354, minecraft:the_end=360, snowsmc:crystal_forest=1068, snowsmc:end_gardens=1088, snowsmc:obsidian_peaks=896, snowsmc:void_swamp=795}
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: aparecen todos los animales -> 115/115
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: reglas de aparicion natural (mono sobre hierba con luz) -> luz=15
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: pico de cobre mina hierro pero no diamante
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: pico de amatista mina diamante pero no obsidiana
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: pico de esmeralda mina obsidiana
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: defensa de petos cobre < amatista < esmeralda -> 5 / 7 / 8
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: recetas del equipo, gemas, comida y bloques de trabajo -> faltan []
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: cada mena suelta su gema -> []
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: cada amuleto da su poder -> []
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: el amuleto de jade cura con poca vida
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: set de esmeralda da heroe de la aldea
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: set de cobre: los rayos no hacen dano
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: las hojas de la jungla sueltan platanos -> 43 platanos en 600 hojas
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: el bloque de trabajo del herbalist es su puesto
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: herbalist tiene tratos en los 5 niveles -> 11 tratos
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: el bloque de trabajo del jeweler es su puesto
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: jeweler tiene tratos en los 5 niveles -> 11 tratos
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: el bloque de trabajo del mineralogist es su puesto
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: mineralogist tiene tratos en los 5 niveles -> 17 tratos
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: el bloque de trabajo del zookeeper es su puesto
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: zookeeper tiene tratos en los 5 niveles -> 12 tratos
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: el mineralogo acepta gemas
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: el mineralogo acepta minerales
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: el granjero tiene tratos nuevos
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: el vendedor ambulante vende cosas nuevas
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: domesticar al mono con platanos -> 1 platanos, quedan 63
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: el mono domesticado se sienta al tocarlo
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: domesticar al elefante con cacahuetes -> 6 cacahuetes
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: montar en el elefante -> vehiculo=SnowAnimal['Elephant'/891, l='ServerLevel[world]', x=2070.50, y=97.00, z=2050.50]
+[16:33:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: el grizzly no acepta platanos (pide miel)
+[16:33:31] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS estructura swamp_village: se construye con su cofre de botin -> 8056 bloques, 6 cofres
+[16:33:31] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS estructura aldea del pantano: camas, campana y puestos de trabajo -> 6 camas, 3 puestos
+[16:33:31] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS estructura gem_mine: se construye con su cofre de botin -> 1622 bloques, 5 cofres
+[16:33:31] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS estructura mina: vetas de gemas, vias y arana
+[16:33:31] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS estructura safari_camp: se construye con su cofre de botin -> 10164 bloques, 2 cofres
+[16:33:31] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS estructura crow_tower: se construye con su cofre de botin -> 749 bloques, 2 cofres
+[16:33:31] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS estructura monkey_temple: se construye con su cofre de botin -> 6958 bloques, 3 cofres
+[16:33:31] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS estructura onyx_forge: se construye con su cofre de botin -> 2495 bloques, 1 cofres
+[16:33:31] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS estructura forja: bloques de onice y lava
+[16:33:31] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS estructura ash_altar: se construye con su cofre de botin -> 1195 bloques, 1 cofres
+[16:33:31] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS estructura altar: generador de escorpiones -> {Delay:20s,MaxNearbyEntities:6s,MaxSpawnDelay:800s,MinSpawnDelay:200s,RequiredPlayerRange:16s,SpawnCount:4s,SpawnData:{entity:{id:"snowsmc:ash_scorpion"}},SpawnPotentials:[],SpawnRange:4s}
+[16:33:31] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS estructura void_temple: se construye con su cofre de botin -> 5098 bloques, 1 cofres
+[16:33:32] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS estructura templo del vacio: generador de mantis y cristales -> {Delay:20s,MaxNearbyEntities:6s,MaxSpawnDelay:800s,MinSpawnDelay:200s,RequiredPlayerRange:16s,SpawnCount:4s,SpawnData:{entity:{id:"snowsmc:end_mantis"}},SpawnPotentials:[],SpawnRange:4s}
+[16:33:32] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS estructura star_ruins: se construye con su cofre de botin -> 4555 bloques, 1 cofres
+[16:33:32] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS estructura ruinas estelares: troncos y hojas estelares
+[16:33:32] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS estructura crystal_observatory: se construye con su cofre de botin -> 3013 bloques, 1 cofres
+[16:33:32] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS estructura observatorio: cupula de cristal
+[16:33:32] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS estructura obsidian_needle: se construye con su cofre de botin -> 1014 bloques, 2 cofres
+[16:33:32] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS estructura aguja: alta, de obsidiana, con cofre arriba -> 800 de obsidiana
+[16:33:32] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS gas toxico: envenena lo que tiene delante -> vida 10.0 -> 1.0, veneno=true
+[16:33:32] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS gas toxico: no llega a 10 bloques
+[16:33:32] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS gas toxico: gasta gas -> gas=375
+[16:33:32] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS gas toxico: deja una nube verde
+[16:33:32] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS gas toxico: tiene su municion (bombona)
+[16:33:32] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: los animales siguen vivos tras 2,5 s -> muertos: []
+[16:33:32] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: los animales se mueven y piensan (tick) -> []
+[16:33:32] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: vida de cada animal segun su ficha -> []
+[16:33:32] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: tamano de cada animal segun su ficha -> []
+[16:33:32] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: el cuervo vuela (navegacion aerea)
+[16:33:32] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS mundo: se encuentra gem_mine de forma natural -> 2016, 0, 2080 a 81 bloques (2 ms)
+[16:33:32] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS mundo: se encuentra swamp_village de forma natural -> 176, 0, 3808 a 2568 bloques (297 ms)
+[16:33:32] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS mundo: se encuentra onyx_forge de forma natural -> 1488, 0, 1616 a 640 bloques (2 ms)
+[16:33:32] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS mundo: se encuentra star_ruins de forma natural -> 1424, 0, 1536 a 187 bloques (8 ms)
+[16:33:32] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS mundo: gem_mine se genera de verdad con su cofre -> 5 cofres, centro 2024, 32, 2088 bioma minecraft:plains
+[16:33:34] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS mundo: swamp_village se genera de verdad con su cofre -> 6 cofres, centro 184, 62, 3816 bioma minecraft:mangrove_swamp
+[16:33:35] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS mundo: onyx_forge se genera de verdad con su cofre -> 1 cofres, centro 1496, 67, 1624 bioma minecraft:basalt_deltas
+[16:33:36] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS mundo: star_ruins se genera de verdad con su cofre -> 1 cofres, centro 1432, 58, 1544 bioma snowsmc:end_gardens
+[16:33:36] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS mundo: las ruinas estelares estan en los jardines del End -> snowsmc:end_gardens
+[16:33:36] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS mundo: los jardines del End tienen musgo estelar y arboles estelares -> 4130 musgo, 344 troncos
+[16:33:36] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 21668ms or 433 ticks behind
+[16:33:40] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS estructura aldea del pantano: aldeanos del pantano con oficios nuevos -> 7 aldeanos, oficios 7
+[16:33:41] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS estructura safari: cuidador del zoo y cebra
+[16:33:41] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS estructura torre: cuervos -> 3 cuervos
+[16:33:41] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS estructura templo: monos -> 3 monos
+[16:33:41] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS estructura forja: salamandras y bruto
+[16:33:41] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS estructura altar: escorpiones -> 2
+[16:33:41] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS estructura templo del vacio: medusas
+[16:33:41] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS estructura ruinas estelares: ciervos estelares
+[16:33:41] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS estructura observatorio: escarabajos
+[16:33:41] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS estructura aguja: mantis guardiana
+[16:33:45] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS snow: dos monos enamorados tienen una cria -> 3 monos, 1 crias
+[16:33:58] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS crawler llega hasta la presa encerrada -> distancia=0.2
+[16:33:58] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS crawler rompe la puerta o los muros -> puerta rota=false, cobble 114 -> 109
+[16:34:06] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 5891ms or 117 ticks behind
+[16:34:06] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: hay mas de 100 criaturas -> 115 criaturas
+[16:34:06] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: las 30 criaturas nuevas existen -> faltan []
+[16:34:06] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: hay 11 jefes (13 con los de la v5) -> [ember_lord, blood_queen, ash_colossus, soul_reaper, bone_king, spore_mother, glacier_titan, magma_wyrm, autumn_guardian, salt_pharaoh, voidborn_one, key_keeper, kraken]
+[16:34:06] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: cada jefe tiene tipo, atributos y huevo -> []
+[16:34:06] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: todos los ataques de los jefes existen -> []
+[16:34:06] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: The Voidborn One tiene mas de 30 ataques distintos -> 40 ataques
+[16:34:06] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: The Voidborn One es mas grande que el dragon -> 6.0x18.0
+[16:34:06] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: ya no se da la guia al entrar
+[16:34:06] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: la guia explica lo nuevo -> 33 paginas
+[16:34:06] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: el Codice del Umbral es un libro
+[16:34:06] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: 6 gemas del Umbral
+[16:34:06] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: cada jefe del Nether suelta su gema -> []
+[16:34:06] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: The Voidborn One suelta el corazon y la hoja del vacio
+[16:34:06] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: hay 5 brazos nuevos -> 21 brazos
+[16:34:06] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: los brazos nuevos se fabrican en la mesa -> 41 piezas
+[16:34:06] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: textos completos en es_es -> 0 sin texto []
+[16:34:06] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: textos completos en en_us -> 0 sin texto []
+[16:34:06] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: todas las estructuras estan registradas -> 28 estructuras, faltan []
+[16:34:06] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: los 8 biomas nuevos estan registrados -> faltan []
+[16:34:06] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: existe la dimension The Outer End
+[16:34:06] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: el ojo del Umbral busca las ciudadelas
+[16:34:06] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: receta del ojo del Umbral
+[16:34:06] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: el mundo normal usa los biomas nuevos -> Overworld
+[16:34:06] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: el Nether usa los biomas nuevos -> Nether
+[16:34:06] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: 5 biomas nuevos en el mundo normal y 3 en el Nether -> 5 y 3
+[16:34:06] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: los biomas de siempre siguen ahi
+[16:34:06] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: se encuentra el bioma autumn_forest -> -384, 64, -336 (6 ms)
+[16:34:06] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: se encuentra el bioma salt_flats -> 2064, 64, -1152 (111 ms)
+[16:34:06] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: se encuentra el bioma fungal_grove -> -1296, 64, -48 (48 ms)
+[16:34:07] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: se encuentra el bioma glacier -> -3504, 64, -3552 (347 ms)
+[16:34:07] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: se encuentra el bioma volcanic_highlands -> 1200, 64, 0 (42 ms)
+[16:34:07] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: se encuentra el bioma blood_wastes -> 0, 64, 48 (0 ms)
+[16:34:07] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: se encuentra el bioma ash_plains -> -48, 64, 0 (0 ms)
+[16:34:07] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: se encuentra el bioma spore_jungle -> -336, 64, -192 (1 ms)
+[16:34:09] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: el bioma autumn_forest tiene sus bloques -> 3576 bloques propios, bioma snowsmc:autumn_forest (2175 ms)
+[16:34:10] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: el bioma salt_flats tiene sus bloques -> 4320 bloques propios, bioma snowsmc:salt_flats (1334 ms)
+[16:34:12] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: el bioma fungal_grove tiene sus bloques -> 631 bloques propios, bioma minecraft:lush_caves (1678 ms)
+[16:34:14] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: el bioma glacier tiene sus bloques -> 3374 bloques propios, bioma snowsmc:glacier (1775 ms)
+[16:34:15] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: el bioma volcanic_highlands tiene sus bloques -> 5387 bloques propios, bioma snowsmc:volcanic_highlands (1506 ms)
+[16:34:16] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: el bioma blood_wastes tiene sus bloques -> 1389 bloques propios, bioma snowsmc:blood_wastes (1079 ms)
+[16:34:17] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: el bioma ash_plains tiene sus bloques -> 3174 bloques propios, bioma snowsmc:ash_plains (605 ms)
+[16:34:18] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: el bioma spore_jungle tiene sus bloques -> 2675 bloques propios, bioma snowsmc:spore_jungle (689 ms)
+[16:34:38] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: estructura ember_citadel con su cofre -> 11964 bloques, 1 cofres
+[16:34:38] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: estructura blood_sanctum con su cofre -> 8436 bloques, 1 cofres
+[16:34:38] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: estructura ash_ruins con su cofre -> 11247 bloques, 1 cofres
+[16:34:38] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: estructura soul_cathedral con su cofre -> 14292 bloques, 1 cofres
+[16:34:38] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: estructura bone_ossuary con su cofre -> 8866 bloques, 1 cofres
+[16:34:38] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: estructura spore_hive con su cofre -> 9461 bloques, 1 cofres
+[16:34:38] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: estructura frost_fortress con su cofre -> 23616 bloques, 1 cofres
+[16:34:38] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: estructura volcano_caldera con su cofre -> 23679 bloques, 1 cofres
+[16:34:38] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: estructura ancient_grove con su cofre -> 21138 bloques, 1 cofres
+[16:34:39] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: estructura salt_pyramid con su cofre -> 26626 bloques, 1 cofres
+[16:34:39] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: estructura threshold_citadel con su cofre -> 27485 bloques, 2 cofres
+[16:34:39] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] FAIL v2: ciudadela: marco del portal con los 6 huecos -> 6 huecos, 9 ladrillos
+[16:34:39] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: ciudadela: atril con el Codice del Umbral -> Block{minecraft:lectern}[facing=east,has_book=true,powered=false]
+[16:34:39] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: una gema equivocada no entra en el hueco
+[16:34:39] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: portal del Umbral (giro 0): con las 6 gemas sigue sellado y con la Llave Umbral se abre -> sin llave 0, con llave 9 bloques de portal
+[16:34:39] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: portal del Umbral (giro 1): con las 6 gemas sigue sellado y con la Llave Umbral se abre -> sin llave 0, con llave 9 bloques de portal
+[16:34:39] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: el portal de la ciudadela tiene cerradura y se abre con las 6 gemas y la llave -> sellado=true cerradura=true Block{snowsmc:threshold_portal}
+[16:34:39] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: brazo Tesla: el rayo salta entre 3 zombis -> 3 heridos
+[16:34:39] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: brazo Tesla: gasta una carga -> carga=47
+[16:34:39] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: brazo criogenico: ralentiza y hace dano -> vida 10.0 -> 2.5, congelado 150
+[16:34:39] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: brazo criogenico: convierte el agua en hielo -> 9 de hielo
+[16:34:39] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: brazo taladro: rompe 3x3 bloques y suelta lo que pica -> 9 rotos, cobble=true
+[16:34:39] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: brazo taladro: manteniendo el clic sigue taladrando -> 9/9 huecos
+[16:34:39] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: brazo taladro: no rompe roca madre
+[16:34:39] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: brazo gravitatorio: agarra al cerdo y lo atrae -> agarrado=true vel=(-1.4350000083446501, 0.4095000058412552, 0.0)
+[16:34:39] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: brazo gravitatorio: lo lanza con fuerza -> vel=(1.7000000059604645, 0.25, 1.5920409083607182E-16)
+[16:34:39] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: brazo gravitatorio: no puede con los jefes
+[16:34:39] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: brazo escudo: desintegra las flechas que vienen
+[16:34:39] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: brazo escudo: da resistencia y empuja -> empuje=(1.8, 0.5, 0.0)
+[16:34:39] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: brazo escudo: gasta energia -> energia=592
+[16:34:39] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: mundo: se encuentra threshold_citadel -> 1712, 0, 1696 a 147 bloques (10 ms)
+[16:34:39] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: el ojo del Umbral encuentra la ciudadela -> 1712, 0, 1696
+[16:34:39] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: mundo: se encuentra ember_citadel -> -176, 0, 128 a 217 bloques (0 ms)
+[16:34:39] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: mundo: se encuentra blood_sanctum -> 1024, 0, 912 a 1371 bloques (35 ms)
+[16:34:39] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: mundo: se encuentra soul_cathedral -> 256, 0, 304 a 397 bloques (23 ms)
+[16:34:41] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: mundo: se encuentra frost_fortress -> -3648, 0, -3712 a 5204 bloques (1427 ms)
+[16:34:41] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: mundo: se encuentra salt_pyramid -> -2192, 0, 2048 a 2999 bloques (377 ms)
+[16:34:41] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: mundo: threshold_citadel se genera de verdad -> 2 cofres, 6 huecos, bioma minecraft:end_highlands, y=59..87
+[16:34:42] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: mundo: ember_citadel se genera de verdad -> 1 cofres, bioma minecraft:nether_wastes, y=80..106
+[16:34:43] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: mundo: blood_sanctum se genera de verdad -> 1 cofres, bioma snowsmc:blood_wastes, y=63..90
+[16:34:44] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: mundo: soul_cathedral se genera de verdad -> 1 cofres, bioma minecraft:soul_sand_valley, y=53..85
+[16:34:45] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: mundo: frost_fortress se genera de verdad -> 1 cofres, bioma snowsmc:glacier, y=66..91
+[16:34:46] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: mundo: salt_pyramid se genera de verdad -> 1 cofres, bioma snowsmc:salt_flats, y=61..79
+[16:34:47] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: The Outer End: la isla del combate final
+[16:34:47] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: The Outer End: solo hay vacio fuera de la isla
+[16:34:48] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: The Voidborn One aparece -> vida 1024.0
+[16:34:48] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: jefe ember_lord: vida y barra de jefe -> vida 360.0
+[16:34:48] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: jefe ember_lord: muere y suelta su botin (ember_gem) -> 4 objetos [ember_gem, blaze_rod, onyx, enchanted_book]
+[16:34:48] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: jefe blood_queen: vida y barra de jefe -> vida 340.0
+[16:34:48] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: jefe blood_queen: muere y suelta su botin (blood_gem) -> 5 objetos [blood_gem, blood_crystal, netherite_scrap, ruby, enchanted_book]
+[16:34:48] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: jefe ash_colossus: vida y barra de jefe -> vida 420.0
+[16:34:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: jefe ash_colossus: muere y suelta su botin (ash_gem) -> 4 objetos [ash_gem, ash_block, diamond, enchanted_book]
+[16:34:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: jefe soul_reaper: vida y barra de jefe -> vida 320.0
+[16:34:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: jefe soul_reaper: muere y suelta su botin (soul_gem) -> 5 objetos [soul_gem, soul_lantern, netherite_scrap, ghast_tear, enchanted_book]
+[16:34:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: jefe bone_king: vida y barra de jefe -> vida 360.0
+[16:34:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: jefe bone_king: muere y suelta su botin (bone_gem) -> 5 objetos [bone_gem, bone_block, netherite_scrap, wither_skeleton_skull, enchanted_book]
+[16:34:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: jefe spore_mother: vida y barra de jefe -> vida 380.0
+[16:34:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: jefe spore_mother: muere y suelta su botin (spore_gem) -> 5 objetos [spore_gem, shroomlight, netherite_scrap, citrine, enchanted_book]
+[16:34:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: jefe glacier_titan: vida y barra de jefe -> vida 300.0
+[16:34:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: jefe glacier_titan: muere y suelta su botin -> 5 objetos [blue_ice, diamond, sapphire, enchanted_golden_apple, enchanted_book]
+[16:34:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: jefe magma_wyrm: vida y barra de jefe -> vida 300.0
+[16:34:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: jefe magma_wyrm: muere y suelta su botin -> 4 objetos [magma_cream, diamond, topaz, enchanted_book]
+[16:34:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: jefe autumn_guardian: vida y barra de jefe -> vida 280.0
+[16:34:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: jefe autumn_guardian: muere y suelta su botin -> 4 objetos [red_maple_leaves, diamond, jade, enchanted_book]
+[16:34:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: estructura ember_citadel: vigila el jefe ember_lord -> 1 jefes
+[16:34:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: jefe salt_pharaoh: vida y barra de jefe -> vida 260.0
+[16:34:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: estructura blood_sanctum: vigila el jefe blood_queen -> 1 jefes
+[16:34:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: estructura ash_ruins: vigila el jefe ash_colossus -> 1 jefes
+[16:34:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: estructura soul_cathedral: vigila el jefe soul_reaper -> 1 jefes
+[16:34:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: estructura bone_ossuary: vigila el jefe bone_king -> 1 jefes
+[16:34:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: estructura spore_hive: vigila el jefe spore_mother -> 1 jefes
+[16:34:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: estructura frost_fortress: vigila el jefe glacier_titan -> 1 jefes
+[16:34:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: estructura volcano_caldera: vigila el jefe magma_wyrm -> 1 jefes
+[16:34:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: estructura ancient_grove: vigila el jefe autumn_guardian -> 1 jefes
+[16:34:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: estructura salt_pyramid: vigila el jefe salt_pharaoh -> 1 jefes
+[16:34:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: jefe salt_pharaoh: muere y suelta su botin -> 4 objetos [salt_block, diamond, opal, enchanted_book]
+[16:34:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: jefe key_keeper: vida y barra de jefe -> vida 300.0
+[16:34:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: jefe key_keeper: muere y suelta su botin (threshold_key) -> 4 objetos [threshold_key, echo_shard, diamond, enchanted_book]
+[16:34:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: jefe kraken: vida y barra de jefe -> vida 320.0
+[16:34:50] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: jefe kraken: muere y suelta su botin -> 5 objetos [heart_of_the_sea, trident, nautilus_shell, diamond, enchanted_book]
+[16:34:50] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 28914ms or 578 ticks behind
+[16:34:51] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: ataques de los jefes: todos funcionan sin errores -> 136 ataques probados, fallan []
+[16:34:51] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: The Voidborn One: fase 2 con cristales del End
+[16:34:51] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: The Voidborn One: en la fase 2 llama a los cristales del End -> fase 2, 6 cristales
+[16:34:51] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: The Voidborn One: los cristales lo curan -> 616.76 -> 621.26
+[16:34:51] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: The Voidborn One: aguanta como 1600 de vida (el dano se reduce) -> 100 de dano -> 63.4
+[16:34:51] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: The Voidborn One: fase final -> fase 3
+[16:34:51] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: The Voidborn One: se le puede vencer -> vida 0.0
+[16:35:01] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: The Outer End: al vencerle se abre el portal de vuelta -> derrotado=true altar=Block{snowsmc:threshold_portal}
+[16:35:01] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: The Voidborn One suelta el Corazon y la Hoja del Vacio -> 8 objetos
+[16:35:01] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: The Voidborn One ha desaparecido
+[16:35:01] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v2: el Corazon del Vacio da 4 corazones mas -> 20.0 -> 28.0
+[16:35:05] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: la sed empieza llena -> sed=20
+[16:35:05] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: la sed baja la mitad de rapido que el hambre -> hambre 20->18, sed 20->19
+[16:35:05] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: con mucho cansancio: 8 de hambre, 4 de sed -> sed=15
+[16:35:05] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: comer no da sed -> sed=15
+[16:35:05] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: el frescor se gasta antes que la sed -> sed=20 frescor=0.0
+[16:35:05] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: sin agua, la sed hace dano -> 1 golpes
+[16:35:05] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: en creativo no da sed -> sed=20
+[16:35:05] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: al morir la sed se llena y las escenas se recuerdan
+[16:35:05] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: al volver del End se conserva la sed -> sed=7
+[16:35:05] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: un frasco de agua quita 3 de sed -> sed=8
+[16:35:05] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: la leche quita 4 de sed -> sed=12
+[16:35:05] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: el agua purificada quita 6 de sed y deja el frasco -> sed=11 queda 1 glass_bottle
+[16:35:05] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: el agua purificada no sienta mal
+[16:35:05] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: la bebida energetica quita mas sed (10) -> sed=20
+[16:35:05] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: la bebida energetica da velocidad un rato -> 1 durante 60 s
+[16:35:05] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: las bebidas se beben (animacion de beber)
+[16:35:05] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: el frasco de agua se purifica en el horno -> snowsmc:purified_water_smelting
+[16:35:05] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: las pociones no se purifican
+[16:35:05] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: tambien en el ahumador y en la hoguera
+[16:35:05] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: bebida energetica = agua purificada + azucar
+[16:35:05] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: al llegar al Nether la primera vez, toca su escena -> NETHER
+[16:35:05] [Server thread/INFO] [co.xp.sn.SnowsMod/]: Escena nether para [Escenas]
+[16:35:05] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: la escena queda vista
+[16:35:05] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: mientras ve la escena no recibe dano
+[16:35:05] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: al terminar la escena vuelve a recibir dano
+[16:35:05] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: la escena del Nether no se repite -> null
+[16:35:05] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: al llegar al End, su escena -> END
+[16:35:05] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: al llegar a The Outer End, su escena -> OUTER_END
+[16:35:05] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: volver al mundo normal no tiene escena
+[16:35:05] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: hay 6 escenas (y 6 mas de la v4) -> 14 escenas
+[16:35:05] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: textos de la v3 en es_es -> faltan []
+[16:35:05] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: textos de la v3 en en_us -> faltan []
+[16:35:05] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: la guia explica la sed y las escenas -> 33 paginas
+[16:35:05] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: el dano por sed existe
+[16:35:05] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: Camara de Pruebas: 4 generadores y tesoro -> 4 generadores, 5 cofres, 19140 bloques
+[16:35:05] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: Camara de Pruebas: el atrio esta despejado
+[16:35:05] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: se encuentra ancient_city -> -640, 0, 416 (1 ms)
+[16:35:05] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: se encuentra nether_fortress -> 112, 0, 0 (0 ms)
+[16:35:06] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: se encuentra trial_chamber -> 112, 0, 96 (933 ms)
+[16:35:07] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: dentro de ancient_city toca su escena -> en -678, -44, 481 -> ANCIENT_CITY
+[16:35:07] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: fuera de ancient_city no hay escena
+[16:35:08] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: dentro de nether_fortress toca su escena -> en 115, 61, 45 -> NETHER_FORTRESS
+[16:35:08] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: fuera de nether_fortress no hay escena
+[16:35:08] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: dentro de trial_chamber toca su escena -> en 120, -28, 104 -> TRIAL_CHAMBER
+[16:35:08] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: fuera de trial_chamber no hay escena
+[16:35:09] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: la Camara de Pruebas se genera de verdad bajo tierra -> 4 generadores, y=-36..-21
+[16:35:09] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 4202ms or 84 ticks behind
+[16:35:18] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v3: un horno de verdad purifica el agua -> 1 purified_water_bottle
+[16:35:27] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: hay 24 bloques de redstone nuevos -> 24 bloques
+[16:35:27] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: el mod se llama SnowMCPlus -> SnowMCPlus
+[16:35:27] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: existe la dimension del cielo
+[16:35:27] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: existen la Sky Stairway y las aldeas de nubes
+[16:35:27] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] FAIL v4: hay 25 estructuras de codigo -> 28
+[16:35:27] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: el dano por frio y por calor existe
+[16:35:27] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: todos los bloques de redstone tienen receta -> sin receta: []
+[16:35:27] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: la guia explica lo nuevo -> 33 paginas
+[16:35:27] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: hay 12 escenas (o mas) -> 14
+[16:35:27] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: textos de la v4 en es_es -> faltan []
+[16:35:27] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: ya no queda 'Snow's MC+' en es_es
+[16:35:27] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: el vendedor ambulante dice su frase -> ¡Hola! Soy el vendedor ambulante, paseo por todos y cada uno de los biomas de este mundo, con mis dos llamas. ¿Qué se te ofrece?
+[16:35:27] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: el vendedor ambulante al comerciar -> ¡Oh, vaya! Con que quieres un trueque, ¿eh? A ver qué tengo aquí...
+[16:35:27] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: y al despedirse: ¡Nos vemos!
+[16:35:27] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: textos de la v4 en en_us -> faltan []
+[16:35:27] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: ya no queda 'Snow's MC+' en en_us
+[16:35:27] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: desierto caluroso, nieve fria, llanura templada -> 12.5 / -7.5 / 0.5000001
+[16:35:27] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: si esta nublado (lloviendo) hace mas frio -> despejado -5.357143 -> lluvia -14.857143
+[16:35:27] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: de noche hace mas frio -> dia -5.357143 -> noche -12.857143
+[16:35:27] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: cerca de la lava hace calor -> -5.357143 -> -1.3571429
+[16:35:27] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: la ropa de cuero abriga
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: el Nether quema y el End es frio -> 15.0 / -6.0
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: en el cielo se esta a gusto -> 1.5
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: en el Nether el cuerpo se va calentando poco a poco -> cuerpo=7.8611956
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: con mucho frio vas mas lento
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: congelado: hace dano -> 1 golpes
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: con mucho calor te debilitas
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: con calor la sed baja mas rapido -> x1.6363636
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: a gusto la sed baja normal
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: con mucho frio se ve la escarcha -> congelado=122
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: el chocolate caliente calienta y el agua refresca -> -4.0 / 5.5
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: al morir la temperatura vuelve a la normal (y al volver del End se conserva)
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: el jetpack solo no sirve: no se puede poner
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: torso robot + jetpack = torso con jetpack lleno -> {Damage:0,JetFuel:6000,Jetpack:1b}
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: no se pone dos veces
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: el combustible lo recarga -> 3100
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: dura bastante: 5 minutos de vuelo con el deposito lleno -> 300 s
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: se fusiona en la mesa de crafteo -> 1 robot_torso_blue
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: el jetpack se fabrica en la mesa de ingenieria -> 41 piezas
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: volar gasta combustible -> queda 5975
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: volando no hay dano por caida -> caida=0.0
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: sin combustible no vuela
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: un torso sin jetpack no vuela
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: hablar con un aldeano abre un dialogo -> villager.farmer
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: agachado se va directo a los tratos
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: con una etiqueta de nombre se le pone nombre (sin dialogo)
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: los aldeanos bebe no tienen dialogo
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: el vendedor ambulante tambien habla
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: se abre el dialogo del aldeano -> villager.farmer
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: al elegir Comerciar se abren sus tratos -> FakePlayer['[Dialogo]'/2488, l='ServerLevel[world]', x=17066.50, y=140.00, z=3004.50]
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: con Nada, gracias no se comercia
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: un aldeano sin trabajo no tiene tratos (solo saluda)
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: puertas logicas AND/OR/XOR/NAND/NOR/XNOR/NOT: tabla de verdad -> 26 casos, mal: []
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: la salida de la puerta enciende una lampara
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: el generador de pulsos da un pulso corto aunque la entrada siga encendida
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: el interruptor cambia con cada pulso -> true true false
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: la memoria RS recuerda (S enciende, R apaga) -> true true false
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: el contador cuenta pulsos y saca la cuenta como senal -> cuenta=3 senal=3
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: un pulso por la derecha pone el contador a cero
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: al llegar al limite vuelve a empezar -> cuenta=1
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: el aleatorio a veces enciende y a veces no -> 20 de 30
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: el aleatorio en modo fuerza saca fuerzas distintas de 1 a 15 -> [1, 4, 5, 6, 7, 8, 11, 12, 13, 15]
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: la pantalla ensena la fuerza de la senal -> 15
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: redstone inalambrica: el receptor del mismo canal se enciende (a 30 bloques) -> potencia=15 salida=15
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: redstone inalambrica: otro canal no -> 0
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: redstone inalambrica: al quitar la senal se apaga -> 0
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: el detector de criaturas las cuenta (y puede contar solo monstruos) -> 3 / 0 / 1
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: el sensor del tiempo: 0 despejado, 8 lluvia, 15 tormenta -> 0 / 8 / 15
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: el retardador largo espera 1 s antes de encenderse -> a los 8 ticks=false
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: el rompebloques rompe y suelta lo que da
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: la roca madre no se rompe
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: el colocabloques pone el bloque que tiene dentro -> quedan 3
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: con redstone el rompebloques rompe solo -> Block{minecraft:air}
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: con redstone el colocabloques coloca solo -> Block{minecraft:oak_planks}
+[16:35:28] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: el ventilador se enciende con redstone
+[16:35:29] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: el temporizador da pulsos solo -> 6 pulsos en 3 s
+[16:35:29] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: con senal por detras el temporizador se para -> 0
+[16:35:29] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: la cinta transportadora lleva los objetos -> 3.37 bloques
+[16:35:29] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: con redstone la cinta se para -> 0.00 bloques
+[16:35:29] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: el ventilador empuja hacia arriba -> subio 9.27 (empujones 16)
+[16:35:29] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 4658ms or 93 ticks behind
+[16:35:29] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: en el cielo no llueve (bioma sin precipitacion)
+[16:35:29] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: el cielo tiene islas de nubes (con huecos entre ellas) -> 223 de 529 columnas
+[16:35:29] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: la plataforma de llegada tiene escaleras de bajada y la Puerta de Bajada -> oro=true puerta=true escaleras=true
+[16:35:29] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: al volver a subir se usa la misma plataforma
+[16:35:29] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: se encuentra la nube mas cercana -> BlockPos{x=5000, y=122, z=5000}
+[16:35:29] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: mientras la burbuja te lleva no te puedes bajar -> SkyBubble['Sky Bubble'/2507, l='ServerLevel[world]', x=5000.50, y=90.00, z=5000.50]
+[16:35:29] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: los angelanos tienen tratos muy buenos (un diamante por una esmeralda) -> 6 tratos
+[16:35:29] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: a los angelanos no se les puede pegar
+[16:35:29] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: los angelanos hablan antes de comerciar
+[16:35:29] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: al Iron Godlem tampoco
+[16:35:29] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: el Godlem cambia cosas de abajo por objetos del cielo -> plumas=6 trigo=4
+[16:35:29] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: y te pide el siguiente encargo
+[16:35:29] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: el Godlem celebra al recibir el regalo
+[16:35:30] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: la manzana celestial cura, protege y hace caer despacio
+[16:35:30] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: la aureola da 2 corazones -> [AttributeModifier{amount=4.0, operation=ADDITION, name='Aureola', id=4f2a8c1e-7b3d-4e6a-9c5f-1d2e3f4a5b6c}]
+[16:35:30] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: con las botas de nube no hay dano por caida
+[16:35:30] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: el chocolate caliente se hace con agua purificada, cacao y azucar
+[16:35:30] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: Sky Stairway: llega hasta el techo del mundo con la Puerta del Cielo arriba -> suelo en y=64, puerta en y=307 caja hasta 319
+[16:35:30] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: Sky Stairway: escalones de cuarzo, barandillas y nubes alrededor -> 484 escalones, 5689 nubes, 22256 bloques
+[16:35:30] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: aldea de nubes: angelanos y el Iron Godlem -> 6 angelanos, 1 godlem
+[16:35:30] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: aldea de nubes: sobre una nube con casas y fuente -> 10481 bloques
+[16:35:31] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: se encuentra una Sky Stairway en el mundo -> 928, 0, -480 (12 ms)
+[16:35:32] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: la Sky Stairway se genera de verdad (con su Puerta del Cielo) -> 12 bloques de puerta, caja y=69..319
+[16:35:32] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: dentro de la Sky Stairway toca su escena -> 936, 200, -472
+[16:35:32] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: en el cielo se encuentran aldeas de nubes -> 32, 0, 64
+[16:35:32] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: al llegar al cielo la primera vez, toca su escena -> SKY_REALM
+[16:35:32] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: al picar los primeros diamantes, su escena -> DIAMONDS
+[16:35:40] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v4: la burbuja lleva al que cae hasta la nube -> a 0.2 bloques
+[16:35:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: bloques y objetos nuevos registrados -> faltan []
+[16:35:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: los 14 mobs nuevos existen con atributos y huevo -> []
+[16:35:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: los 8 acuaticos nadan (son criaturas de agua) -> []
+[16:35:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: mobs del Nether y del End con su tipo
+[16:35:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: mobs del Nether resistentes al fuego
+[16:35:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: jefes nuevos: Guardian de la Llave y Kraken -> [ember_lord, blood_queen, ash_colossus, soul_reaper, bone_king, spore_mother, glacier_titan, magma_wyrm, autumn_guardian, salt_pharaoh, voidborn_one, key_keeper, kraken]
+[16:35:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: el Kraken vive en el agua
+[16:35:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: acualdeano y golem de coral con atributos
+[16:35:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: estructuras nuevas: Boveda, Santuario Hundido y zonas de Aquaria
+[16:35:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: la dimension Aquaria existe
+[16:35:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: los mobs nuevos aparecen solos en sus biomas -> []
+[16:35:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: textos de la v5 en es_es -> faltan []
+[16:35:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: textos de la v5 en en_us -> faltan []
+[16:35:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: los nombres van en espanol
+[16:35:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: en el mundo normal la nube se atraviesa
+[16:35:49] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: en el cielo la nube se pisa
+[16:35:50] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: Sky Stairway: sin oro, con lana amarilla -> 0 de oro, 274 de lana amarilla
+[16:35:50] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: Sky Stairway: los ultimos escalones tienen sitio para pasar (no hay que picar) -> 0 bloques encima, escalon mas alto y=306
+[16:35:50] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: Sky Stairway: el ultimo escalon desemboca delante de la plataforma del portal -> 17303, 306, 2999
+[16:35:50] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: la cerradura no se abre sin la Llave Umbral
+[16:35:50] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: con la llave puesta, el portal se abre al poner la ultima gema -> giro=true sin portal antes=true
+[16:35:50] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: marcos antiguos: sin llave sellado; con la llave en el marco se abre -> portal 9
+[16:35:50] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: el Codice cuenta lo de la Llave Umbral
+[16:35:50] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: la brujula de la boveda: rumbos -> en
+[16:35:50] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: Boveda del Guardian: 4 braseros, sello, altar y cofres -> 4 braseros, 12 sellos, altar=true, 6 cofres, 21927 bloques
+[16:35:50] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: Boveda del Guardian: en las cuevas profundas -> y=-30
+[16:35:50] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: el brasero no se enciende sin fuego
+[16:35:50] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: con un mechero el brasero se enciende
+[16:35:50] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: con 3 braseros el sello sigue cerrado -> 12 sellos
+[16:35:50] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] FAIL v5: con los 4 braseros se rompe el sello y despierta el Guardian de la Llave -> 12 sellos, 0 guardianes
+[16:35:50] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] FAIL v5: el Guardian de la Llave suelta la Llave Umbral -> 0 llaves
+[16:35:50] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: la Boveda del Guardian aparece sola en el mundo -> 32, 0, 96
+[16:35:51] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: la Boveda generada tiene sus 4 braseros y el sello -> 4 braseros, 12 sellos, y=-28..-12
+[16:35:51] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: dentro de la Boveda toca su escena -> 40, -20, 104
+[16:35:52] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: el pulpo suelta tinta y ciega a quien le pega
+[16:35:52] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] FAIL v5: la anguila electrica da descargas (te deja lento)
+[16:35:52] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: la membrana se atraviesa andando
+[16:35:52] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 8097ms or 161 ticks behind
+[16:35:56] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: los acuaticos estan vivos y en el agua -> []
+[16:35:56] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] FAIL v5: la medusa pica al tocarla (veneno) -> vida 20.0
+[16:35:56] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] FAIL v5: el tiburon persigue y muerde -> vida 20.0 de 20.0
+[16:35:56] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: fuera del agua se ahogan -> 206
+[16:35:56] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: los mobs del Nether y del End aparecen bien -> []
+[16:35:56] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: una nube en el mundo normal no aguanta peso (el cerdo la atraviesa) -> cerdo y=150.00 nube y=153
+[16:35:56] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: el agua no atraviesa la membrana de burbuja (sin membrana si pasa) -> con membrana 0, sin membrana 12
+[16:35:56] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: el agua no borra el portal de Aquaria
+[16:35:56] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: Santuario Hundido: pozo 3x3 de 5 bloques de agua y portal 3x3 en el sexto -> 9 portal, 45 agua, borde 16
+[16:35:56] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: el Santuario Hundido aparece solo en el mar -> 32, 0, 48
+[16:35:56] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: el Santuario Hundido generado tiene su portal 3x3 bajo el agua -> 9 bloques de portal
+[16:35:56] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: Aquaria: con techo, sin cielo y 160 de alto -> 0/160
+[16:35:57] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: Aquaria: cueva inundada en cada zona (agua, suelo de arena y techo de roca abisal) -> 6/6 con agua, suelo Block{minecraft:sand}, techo true, zona 56, 48, 56
+[16:35:57] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: Aquaria: la roca abisal rellena el resto
+[16:35:57] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: Aquaria: tunel de agua entre zonas vecinas -> 7/7 puntos con agua
+[16:35:57] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: Aquaria: bolsas de aire con luz en el techo de los tuneles -> 2 de 2 bolsas
+[16:35:57] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: Aquaria: el tunel une las dos zonas (empieza y acaba en sus cuevas)
+[16:35:57] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: Aquaria: las zonas son las mismas que las estructuras
+[16:35:57] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: Aquaria: hay aldeas, palacios, templos, guaridas del Kraken y jardines -> [temple, village, kraken_lair, reef_garden, palace]
+[16:35:58] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: aldea burbuja: cupula de membrana con aire dentro y agua fuera -> 8/8 membrana, aire dentro true, agua fuera true
+[16:35:58] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: aldea burbuja: acualdeanos y su Golem de coral -> 6 acualdeanos, 1 golems
+[16:35:58] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: palacio de coral: torre con cupula y luz arriba -> Block{minecraft:sea_lantern}
+[16:35:59] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: templo sumergido: piramide con tesoro dentro -> Block{minecraft:gold_block}
+[16:35:59] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: guarida del Kraken: el Kraken esta en el agua -> 1 krakens
+[16:35:59] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: jardin de arrecife: santuario con luz y cofre -> Block{minecraft:chest}[facing=east,type=single,waterlogged=false]
+[16:35:59] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: Aquaria: las zonas se pueden localizar -> 48, 0, 48
+[16:36:00] [Server thread/INFO] [co.xp.sn.SnowsMod/]: Aquaria: gruta de llegada en BlockPos{x=96, y=49, z=98} para la zona BlockPos{x=56, y=48, z=56}
+[16:36:00] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: gruta de llegada: seca, con portal de vuelta 3x3, salida de membrana y cofre con algas de aire -> seca=true portal=9 membrana=9 cofre=true
+[16:36:00] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: la gruta se reutiliza para la misma zona
+[16:36:00] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: dentro de la gruta no hay agua
+[16:36:00] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: acualdeanos: muchos tratos del mar -> 15
+[16:36:00] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: acualdeano: comercia (siempre algas de aire) y respira bajo el agua -> 6 tratos
+[16:36:00] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: acualdeano: tiene dialogo antes de comerciar
+[16:36:00] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: el Golem de coral nunca ataca a un acualdeano
+[16:36:00] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: si atacan a un acualdeano, el Golem de coral va a por el atacante -> Husk['Husk'/2775, l='ServerLevel[world]', x=23060.50, y=150.00, z=3028.50]
+[16:36:03] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: el Golem de coral pega a los monstruos -> vida husk 0.0
+[16:36:03] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: aldea burbuja: pasado un rato sigue seca por dentro -> 0 puntos mojados
+[16:36:03] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: algas de aire: respirar y ver bajo el agua
+[16:36:03] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: casco burbuja: es un casco
+[16:36:03] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: en Aquaria el agua es templada (no te congelas) -> temperatura 6.0
+[16:36:03] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: escenas nuevas: Boveda del Guardian y Aquaria
+[16:36:03] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] PASS v5: la guia explica la v5 -> 33 paginas
+[16:36:04] [Server thread/INFO] [co.xp.sn.SnowsMod/]: [SELFTEST] TERMINADO: 563 OK, 7 FALLOS
+[16:36:04] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[16:36:04] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[16:36:04] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[16:36:06] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[16:36:10] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/snowsmc:sky
+[16:36:10] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/snowsmc:limbo
+[16:36:10] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/snowsmc:aquaria
+[16:36:10] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/snowsmc:outer_end
+[16:36:10] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[16:36:10] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[16:36:10] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[16:36:10] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (sky): All chunks are saved
+[16:36:10] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (limbo): All chunks are saved
+[16:36:10] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (aquaria): All chunks are saved
+[16:36:10] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (outer_end): All chunks are saved
+[16:36:10] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[16:36:10] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[16:36:10] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796056305303.json
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.8/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 4m 28s
+10 actionable tasks: 7 executed, 3 up-to-date

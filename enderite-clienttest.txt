@@ -1,0 +1,407 @@
+RESUMEN: 181 OK, 1 FALLOS
+INFO pulsando 'Proceder' en el aviso de ajustes experimentales
+INFO mundo cargado
+PASS armadura completa = 30 (tope del juego) -> 30
+INFO captura 01_bloques_y_espada
+INFO captura 02_armadura
+INFO captura 03_inventario
+INFO captura 04_crawler_dia
+INFO captura 05_crawler_noche
+INFO captura 06_crawler_noche_cerca
+PASS agarre (cliente): encuentra la pared -> Spot[wall=BlockPos{x=-335, y=80, z=74}, face=east, toolCenter=(-333.88, 80.55, 74.5)]
+PASS agarre (cliente): cuelga del pico -> StuckToolEntity['Herramienta clavada'/788, l='ServerLevel[world]', x=-333.88, y=80.30, z=74.50]
+PASS agarre (cliente): el cliente ve que cuelgas -> StuckToolEntity['Herramienta clavada'/788, l='ClientLevel', x=-333.88, y=80.30, z=74.50]
+INFO captura 07_agarre_pared
+INFO captura 08_agarre_pared_2
+PASS agarre (cliente): salto extra -> y=80.19 base=77
+INFO captura 09_salto_extra
+PASS agarre (cliente): el pico sigue clavado
+PASS agarre (cliente): recuperas el pico -> 1 enderite_pickaxe dano=324
+PASS el jugador esta durmiendo
+PASS dormir te lleva al Limbo -> tras 90 ticks
+INFO captura 10_limbo_cargando
+PASS el Limbo termina de copiar el mundo -> tras 117 ticks
+PASS en el Limbo
+PASS la cama existe en la copia -> Block{minecraft:red_bed}[facing=north,occupied=false,part=head]
+PASS la casa existe en la copia -> Block{minecraft:dark_oak_planks}
+PASS apareces de pie sobre la cama -> 0.56
+PASS no hay otras entidades en el Limbo -> 0 entidades
+INFO captura 11_limbo_casa
+PASS no puedes colocar bloques en el Limbo -> Block{minecraft:air}
+PASS no puedes correr
+INFO crawler a 4.0 bloques
+PASS el Crawler aparece en el Limbo -> 1 crawler(s)
+INFO captura 12_limbo_crawler
+INFO a los 0.2 s: crawler a 2.9 bloques (pos -322.5 77.6 74.3, escalando=true, rompiendo=false), vida jugador=20.0
+PASS el Crawler persigue al jugador y entra en la casa -> 2.9 bloques a los 0.2 s
+INFO captura 13_limbo_crawler_tercera
+PASS al amanecer vuelves a tu cama real -> (-322.5, 77.5625, 71.5)
+PASS sube la Pesadilla -> 0 -> 1
+PASS el Crawler desaparece al salir -> 0
+INFO captura 14_de_vuelta
+PASS el cliente ya no esta en el Limbo
+PASS segunda entrada al Limbo
+INFO captura 15_muerte_limbo
+PASS al morir en el Limbo pierdes tus cosas -> vacio=true nivel=0
+PASS y apareces en el mundo real -> minecraft:overworld
+INFO captura 16_tras_morir
+PASS robot: la hotbar se sustituye por los brazos
+PASS robot azul: mas velocidad -> 0.150
+INFO captura 17_robot_primera_persona
+INFO captura 18_robot_tercera_persona
+INFO captura 19_motosierra
+PASS motosierra (clic izquierdo de verdad): hace dano -> vida=0.0
+PASS con brazos no usas la espada de la hotbar
+INFO captura 20_cohetes
+PASS lanzacohetes (clic derecho de verdad): dispara 3 -> municion=27
+INFO captura 21_inventario_robot
+PASS la Mesa de ingenieria se abre -> EngineeringTableScreen
+INFO captura 22_mesa_ingenieria
+PASS arenas movedizas: te hundes -> hundido=1.72
+INFO captura 23_arenas_movedizas
+INFO captura 24_arenas_movedizas_fuera
+PASS arenas movedizas: manteniendo saltar sales -> y 75.00 -> 76.94
+INFO captura 25_iman_atrayendo
+INFO captura 26_iman
+PASS iman: los objetos llegan al iman -> 5/5
+PASS agarre: colgado otra vez -> StuckToolEntity['Herramienta clavada'/1175, l='ClientLevel', x=-333.88, y=80.30, z=74.50]
+INFO tecla saltar t=1 y=78.60 vel=(0.0, -0.0784000015258789, 0.0) vehiculo=StuckToolEntity['Herramienta clavada'/1175, l='ClientLevel', x=-333.88, y=80.30, z=74.50]
+INFO tecla saltar t=2 y=78.60 vel=(0.18000000000000002, 0.62, -0.3) vehiculo=null
+INFO tecla saltar t=3 y=79.22 vel=(0.1638000047206879, 0.5292000102996827, -0.2730000078678131) vehiculo=null
+INFO tras soltar t=1 y=79.75 vel=(0.14905800859165208, 0.44021601866149923, -0.24843001431942005) vehiculo=null
+INFO tras soltar t=2 y=80.19 vel=(0.13564279172760524, 0.35301170515884456, -0.22607131954600865) vehiculo=null
+INFO tras soltar t=3 y=80.54 vel=(0.12343494402949455, 0.26755147626295267, -0.20572490671582416) vehiculo=null
+INFO tras soltar t=4 y=80.81 vel=(0.11232580230405027, 0.18380045031495412, -0.1872096705067504) vehiculo=null
+INFO tras soltar t=5 y=80.99 vel=(0.10221648304254714, 0.1017244432884915, -0.17036080507091186) vehiculo=null
+PASS agarre: SALTAS pulsando la tecla de saltar -> vehiculo=null y 78.60 -> 80.99
+INFO captura 27_arpon_tirando
+PASS arpon (clic derecho de verdad): te arrastra hasta donde se clava -> x -335.5 -> -315.3
+INFO captura 28_exobrazo
+PASS exobrazo (clic izquierdo de verdad): rayo continuo que dana -> vida 28.0 -> 16.9
+INFO captura 29_exobrazo_tercera
+PASS exobrazo: gasta energia -> energia=565
+INFO captura 30_lanzallamas
+PASS lanzallamas (clic izquierdo de verdad): quema -> vida 28.0 -> 11.8
+PASS catapulta (clic derecho de verdad): agarras el bloque -> Block{minecraft:oak_log}[axis=y]
+INFO captura 31_catapulta_agarra
+INFO captura 32_catapulta_tercera
+PASS catapulta: lanzas el bloque y hace mucho dano -> vida 28.0 -> 14.1
+PASS catapulta: el bloque se convierte en drop -> 1 drop(s)
+PASS portales (clic de verdad): dos portales emparejados -> 2 portales
+INFO captura 33_portales
+PASS portales: entras por uno y sales por el otro -> x -334.5 -> -315.5 (portal de salida en x=-316)
+INFO captura 34_portal_cruzado
+PASS ilusiones (Mayus + clic de verdad): se abre el menu de bloques -> IllusionScreen
+INFO captura 35_menu_ilusiones
+PASS ilusiones: el menu muestra los bloques de tu inventario con su boton Generar -> 1 bloques
+PASS ilusiones: el menu se cierra al pulsar Generar
+PASS ilusiones (clic de verdad): crea el bloque elegido -> Block{snowsmc:illusion_block} / Block{snowsmc:illusion_block} imita Block{minecraft:oak_planks}
+INFO captura 36_ilusion
+PASS ilusiones: el bloque ilusorio se atraviesa (no-clip) -> x -335.5 -> -326.2 (ilusion en x=-334)
+PASS mesa: pagina de los brazos nuevos
+INFO captura 37_mesa_brazos
+INFO captura 38_mesa_municion
+PASS animales (lote 1): el cliente los ve -> 15/12
+INFO captura 40_animales_1
+PASS animales (lote 2): el cliente los ve -> 15/12
+INFO captura 40_animales_2
+PASS animales (lote 3): el cliente los ve -> 15/12
+INFO captura 40_animales_3
+PASS animales (lote 4): el cliente los ve -> 16/12
+INFO captura 40_animales_4
+PASS animales (lote 5): el cliente los ve -> 16/12
+INFO captura 40_animales_5
+PASS animales (lote 6): el cliente los ve -> 15/12
+INFO captura 40_animales_6
+PASS animales (lote 7): el cliente los ve -> 15/12
+INFO captura 40_animales_7
+PASS animales (lote 8): el cliente los ve -> 15/12
+INFO captura 40_animales_8
+PASS animales (lote 9): el cliente los ve -> 17/12
+INFO captura 40_animales_9
+PASS animales (lote 10): el cliente los ve -> 10/7
+INFO captura 40_animales_10
+PASS inventario: equipo y gemas nuevos
+INFO captura 41_inventario_equipo
+INFO captura 42_inventario_amuletos_comida_bloques
+PASS armadura de copper puesta
+INFO captura 43_armadura_copper
+PASS armadura de amethyst puesta
+INFO captura 43_armadura_amethyst
+PASS armadura de emerald puesta
+INFO captura 43_armadura_emerald
+INFO captura 44a_dialogo_mineralogo
+PASS mineralogo: se abre su ventana de tratos -> tratos=2
+INFO captura 44_tratos_mineralogo
+PASS elefante: montas al hacer clic con la mano vacia -> vehiculo=SnowAnimal['Elefante'/1524, l='ClientLevel', x=-328.50, y=107.00, z=35.50]
+INFO captura 45_montando_elefante
+PASS elefante: se maneja hacia delante -> 10.5 bloques
+INFO captura 46_gas_toxico
+PASS gas toxico (clic izquierdo de verdad): envenena -> vida 0.0
+INFO captura 47_estructura_swamp_village
+INFO estructura swamp_village en -169, 122, 234
+INFO captura 47_estructura_monkey_temple
+INFO estructura monkey_temple en -79, 122, 234
+INFO captura 47_estructura_safari_camp
+INFO estructura safari_camp en 11, 122, 234
+INFO captura 47_estructura_crow_tower
+INFO estructura crow_tower en 101, 122, 234
+INFO captura 47_estructura_onyx_forge
+INFO estructura onyx_forge en 191, 122, 234
+INFO captura 47_estructura_ash_altar
+INFO estructura ash_altar en 281, 122, 234
+INFO captura 47_estructura_void_temple
+INFO estructura void_temple en 371, 122, 234
+INFO captura 47_estructura_obsidian_needle
+INFO estructura obsidian_needle en 461, 122, 234
+PASS End: star_ruins en su bioma nuevo -> 1432, 58, 1544 bioma snowsmc:end_gardens / cliente ve snowsmc:end_gardens
+INFO captura 48_end_star_ruins
+PASS End: crystal_observatory en su bioma nuevo -> 2568, 63, 1864 bioma snowsmc:crystal_forest / cliente ve snowsmc:crystal_forest
+INFO captura 48_end_crystal_observatory
+INFO captura 50_jefes_1
+INFO captura 50_jefes_2
+INFO captura 50_jefes_3
+INFO captura 51_jefe_ataque_anillo_de_fuego
+INFO captura 51_jefe_ataque_estallido_de_esporas
+INFO captura 51_jefe_ataque_picos_de_hielo
+PASS bioma autumn_forest: se puede visitar -> -416, 64, -288 -> snowsmc:autumn_forest / cliente ve snowsmc:autumn_forest
+INFO captura 52_bioma_autumn_forest
+PASS bioma salt_flats: se puede visitar -> 2064, 64, -1152 -> snowsmc:salt_flats / cliente ve snowsmc:salt_flats
+INFO captura 52_bioma_salt_flats
+PASS bioma fungal_grove: se puede visitar -> -1344, 64, -80 -> minecraft:lush_caves / cliente ve snowsmc:fungal_grove
+INFO captura 52_bioma_fungal_grove
+PASS bioma glacier: se puede visitar -> -3488, 64, -3600 -> snowsmc:glacier / cliente ve snowsmc:glacier
+INFO captura 52_bioma_glacier
+PASS bioma volcanic_highlands: se puede visitar -> 1248, 64, 48 -> snowsmc:volcanic_highlands / cliente ve snowsmc:volcanic_highlands
+INFO captura 52_bioma_volcanic_highlands
+PASS bioma blood_wastes: se puede visitar -> 0, 64, 48 -> snowsmc:blood_wastes / cliente ve snowsmc:blood_wastes
+INFO captura 52_bioma_blood_wastes
+PASS bioma ash_plains: se puede visitar -> -96, 64, -16 -> snowsmc:ash_plains / cliente ve snowsmc:ash_plains
+INFO captura 52_bioma_ash_plains
+PASS bioma spore_jungle: se puede visitar -> -384, 64, -192 -> snowsmc:spore_jungle / cliente ve snowsmc:spore_jungle
+INFO captura 52_bioma_spore_jungle
+INFO captura 53_estructura_ember_citadel
+PASS estructura ember_citadel: se ve a su jefe -> ember_lord
+INFO captura 53_estructura_blood_sanctum
+PASS estructura blood_sanctum: se ve a su jefe -> blood_queen
+INFO captura 53_estructura_ash_ruins
+PASS estructura ash_ruins: se ve a su jefe -> ash_colossus
+INFO captura 53_estructura_soul_cathedral
+PASS estructura soul_cathedral: se ve a su jefe -> soul_reaper
+INFO captura 53_estructura_bone_ossuary
+PASS estructura bone_ossuary: se ve a su jefe -> bone_king
+INFO captura 53_estructura_spore_hive
+PASS estructura spore_hive: se ve a su jefe -> spore_mother
+INFO captura 53_estructura_frost_fortress
+PASS estructura frost_fortress: se ve a su jefe -> glacier_titan
+INFO captura 53_estructura_volcano_caldera
+PASS estructura volcano_caldera: se ve a su jefe -> magma_wyrm
+INFO captura 53_estructura_ancient_grove
+PASS estructura ancient_grove: se ve a su jefe -> autumn_guardian
+INFO captura 53_estructura_salt_pyramid
+PASS estructura salt_pyramid: se ve a su jefe -> salt_pharaoh
+INFO captura 53_estructura_threshold_citadel
+INFO captura 54_portal_umbral_vacio
+PASS portal del Umbral: se abre en la ciudadela
+INFO captura 55_portal_umbral_abierto
+PASS se entra en The Outer End -> snowsmc:outer_end
+INFO captura 56_outer_end_isla
+INFO captura 57_voidborn_aparece
+PASS The Voidborn One aparece en la isla
+INFO captura 58_voidborn
+INFO captura 59_voidborn_ataque_lluvia_del_vacio
+INFO captura 59_voidborn_ataque_barrido_de_rayos
+INFO captura 59_voidborn_ataque_agujero_negro
+INFO captura 59_voidborn_ataque_nova_del_vacio
+PASS The Voidborn One: fase 2 con cristales -> 6 cristales
+INFO captura 60_voidborn_fase2_cristales
+INFO captura 61_voidborn_fase_final
+INFO captura 62_voidborn_muere
+PASS al vencer a The Voidborn One aparece el portal de vuelta
+INFO captura 63_portal_de_vuelta
+PASS se ve el final (creditos) -> EndingScreen
+INFO captura 64_final_creditos
+INFO captura 65_final_creditos_2
+PASS vuelves a casa tras el final -> minecraft:overworld
+INFO captura 66_brazo_tesla
+PASS brazo Tesla (clic izquierdo de verdad): rayo en cadena -> 3 zombis heridos
+INFO captura 67_brazo_taladro
+PASS brazo taladro (clic derecho de verdad): pica la pared -> 9 bloques picados
+INFO captura 68_brazo_criogenico
+PASS brazo criogenico (clic izquierdo de verdad): congela
+INFO captura 69_brazo_escudo
+PASS brazo escudo (clic derecho de verdad): resistencia
+INFO captura 70_brazo_gravitatorio
+PASS brazo gravitatorio (clic de verdad): levanta al cerdo -> altura 0.6
+INFO captura 71_brazos_tesla_y_taladro
+INFO captura 72_brazos_criogenico_y_escudo
+INFO captura 73_brazo_gravitatorio_modelo
+INFO captura 74_criaturas_nuevas_1
+INFO captura 74_criaturas_nuevas_2
+INFO captura 74_criaturas_nuevas_3
+INFO captura 74_criaturas_nuevas_4
+INFO captura 74_criaturas_nuevas_5
+INFO captura 74_criaturas_nuevas_6
+PASS barra de sed: el cliente sabe la sed (13) -> sed=13
+PASS barra de sed: se dibuja encima del hambre -> 2363 veces
+INFO captura 75_barra_de_sed
+INFO captura 76_bebiendo_agua_purificada
+PASS beber agua purificada de verdad (clic derecho): 13 -> 19 -> sed=19
+PASS bebida energetica: llena la sed y da velocidad -> sed=20 velocidad=true
+INFO captura 77_bebiendo_tercera_persona
+INFO captura 78_horno_purificando_agua
+PASS en el horno el agua se purifica
+PASS sin antorcha, la cueva esta a oscuras -> luz=0
+INFO captura 79_cueva_sin_antorcha
+PASS con la antorcha en la mano, alumbras -> luz=14 fuentes=1
+PASS la luz llega a los alrededores -> a 4 bloques: 10
+INFO captura 80_antorcha_en_la_mano
+INFO captura 81_antorcha_en_la_mano_tercera_persona
+PASS un farol en la otra mano tambien alumbra -> luz=15
+INFO captura 82_farol_en_la_otra_mano
+PASS al guardar la luz, vuelve la oscuridad -> luz=0
+PASS animaciones nuevas en jugadores, monstruos y animales -> [zombie, husk, skeleton, wither_skeleton, creeper, cow, mooshroom, pig, chicken, villager, wandering_trader, witch, pillager, vindicator, evoker, illusioner, piglin, piglin_brute, zombified_piglin, zombie_villager, drowned, drowned_outer, stray, stray_clothes, enderman, spider, cave_spider, iron_golem, wolf, sheep, sheep_fur, polar_bear, goat, horse, player_default, player_slim]
+PASS el zombi anda tambaleandose
+PASS las gallinas tienen animacion nueva
+PASS el jugador tiene animaciones nuevas
+INFO captura 83_animaciones_granja
+INFO captura 84_animaciones_granja_2
+INFO captura 85_correr_inclinado
+PASS al correr el jugador se inclina hacia delante -> corriendo=true
+INFO captura 86_saltar
+PASS escena nether: empieza sola la primera vez -> 0, 53, 0 camino=5
+INFO captura 87_escena_nether_1
+INFO captura 87_escena_nether_2
+PASS escena nether: al saltarla vuelve todo a la normalidad -> camara=true gui=true vista=true
+PASS escena nether_fortress: empieza sola la primera vez -> 114, 54, 10 camino=2
+INFO captura 87_escena_nether_fortress_1
+INFO captura 87_escena_nether_fortress_2
+PASS escena nether_fortress: al saltarla vuelve todo a la normalidad -> camara=true gui=true vista=true
+PASS escena end: empieza sola la primera vez ->  camino=4
+INFO captura 87_escena_end_1
+INFO captura 87_escena_end_2
+PASS escena end: al saltarla vuelve todo a la normalidad -> camara=true gui=true vista=true
+PASS escena outer_end: empieza sola la primera vez ->  camino=5
+INFO captura 87_escena_outer_end_1
+INFO captura 87_escena_outer_end_2
+PASS escena outer_end: al saltarla vuelve todo a la normalidad -> camara=true gui=true vista=true
+PASS escena ancient_city: empieza sola la primera vez -> -643, -22, 429 camino=4
+INFO captura 87_escena_ancient_city_1
+INFO captura 87_escena_ancient_city_2
+PASS escena ancient_city: al saltarla vuelve todo a la normalidad -> camara=true gui=true vista=true
+PASS escena trial_chamber: empieza sola la primera vez -> 98, -21, 102 camino=2
+INFO captura 87_escena_trial_chamber_1
+INFO captura 87_escena_trial_chamber_2
+PASS escena trial_chamber: al saltarla vuelve todo a la normalidad -> camara=true gui=true vista=true
+PASS las escenas no se repiten (vuelta al Nether) -> ultima=TRIAL_CHAMBER
+PASS redstone: la puerta AND enciende su lampara (en el cliente) -> BlockPos{x=-399, y=117, z=119}
+INFO captura 110_redstone_vista
+PASS redstone: temporizador + contador -> la pantalla cambia de numero -> 11 -> 12
+INFO captura 111_redstone_contador_pantalla
+INFO captura 112_redstone_maquinas
+PASS temperatura: el cliente sabe que tienes frio -> cuerpo=-12.172857 barra=2988
+INFO captura 113_temperatura_frio
+PASS temperatura: con calor la pantalla se tine -> mostrado=14.270672
+INFO captura 114_temperatura_calor
+PASS jetpack: manteniendo el salto en el aire, vuela -> subio 20.4 bloques
+INFO captura 115_jetpack_volando
+INFO captura 116_jetpack_de_frente
+PASS jetpack: volar gasta combustible -> 5950 de 6000
+PASS dialogos: al hablar con un aldeano sale su dialogo -> villager.librarian | Bienvenido a mi biblioteca. Habla bajito, por favor.
+INFO captura 117_dialogo_aldeano
+PASS dialogos: con las opciones Comerciar y Nada, gracias
+PASS dialogos: los botones no pisan el retrato del npc -> botones x=107 retrato hasta x=94
+INFO captura 118_dialogo_hasta_luego
+PASS dialogos: con Nada, gracias se despide y no comercia -> -
+PASS dialogos: el vendedor ambulante dice su frase -> ¡Hola! Soy el vendedor ambulante, paseo por todos y cada uno de los biomas de este mundo, con mis dos llamas. ¿Qué se te ofrece?
+INFO captura 119_dialogo_vendedor_ambulante
+PASS dialogos: al elegir Comerciar dice ¡Oh, vaya! -> ¡Oh, vaya! Con que quieres un trueque, ¿eh? A ver qué tengo aquí...
+INFO captura 120_dialogo_oh_vaya
+PASS dialogos: y despues se abren sus tratos -> MerchantScreen
+INFO captura 121_tratos_vendedor
+INFO captura 122_sky_stairway_desde_abajo
+INFO captura 123_sky_stairway_entera
+PASS Sky Stairway: arriba del todo esta la Puerta del Cielo -> y=307
+INFO captura 124_sky_stairway_cima
+INFO captura 125_sky_stairway_nubes
+PASS al cruzar la Puerta del Cielo se llega al cielo -> snowsmc:sky
+PASS en el cielo no llueve
+PASS al llegar al cielo estas en la plataforma de nubes -> y=122.0
+INFO captura 126_cielo_llegada
+INFO captura 127_islas_de_nubes
+PASS si te caes por las nubes te recoge una burbuja -> vehiculo=SkyBubble['Burbuja del cielo'/6004, l='ClientLevel', x=17300.50, y=93.39, z=2985.50]
+INFO captura 128_burbuja
+PASS la burbuja te deja en una nube sano y salvo -> y=122.2 vida=20
+INFO captura 129_burbuja_llega
+PASS aldea de nubes con angelanos y el Iron Godlem -> 7 angelanos, godlem=true
+INFO captura 130_aldea_de_nubes
+PASS los angelanos saludan antes de comerciar -> Las nubes me han dicho que vendrías. ¿Hacemos un trato?
+INFO captura 131_dialogo_angelano
+PASS los angelanos tienen sus tratos celestiales -> 6 tratos
+INFO captura 132_tratos_angelano
+PASS a los angelanos no se les puede pegar -> 20.0
+PASS el Iron Godlem te pide algo de abajo -> Soy el Iron Godlem, guardián de las nubes. Desde aquí arriba veo vuestro mundo... pero nunca podré bajar. ¿Me traerías cosas de allí abajo?  ¿Cómo crece la comida allí abajo? Tráeme 16 de trigo y te daré plumas de ángel y una manzana celestial.
+PASS el dialogo del Godlem no pisa el retrato con sus botones -> botones x=107
+INFO captura 133_godlem_encargo
+PASS el Godlem te da objetos del cielo a cambio -> 6 plumas de angel
+INFO captura 134_godlem_recompensa
+INFO captura 135_escaleras_de_bajada
+PASS bajando por las escaleras y cruzando la Puerta de Bajada se vuelve a lo alto de la escalera -> minecraft:overworld y=307
+INFO captura 136_vuelta_a_la_escalera
+PASS animaciones nuevas en personas y animales -> faltan [] / 36 modelos
+INFO captura 137_animaciones
+INFO captura 138_jugador_andando
+PASS el jugador tiene animaciones nuevas -> 6191 fotogramas
+PASS escena first_night: empieza sola la primera vez ->  -> first_night
+INFO captura 140_escena_first_night
+PASS escena diamonds: empieza sola la primera vez ->  -> diamonds
+INFO captura 141_escena_diamonds
+PASS escena first_boss: empieza sola la primera vez ->  -> first_boss
+INFO captura 142_escena_first_boss
+PASS escena sky_stairway: empieza sola la primera vez ->  -> sky_stairway
+INFO captura 143_escena_sky_stairway
+PASS escena sky_realm: empieza sola la primera vez ->  -> sky_realm
+INFO captura 144_escena_sky_realm
+PASS escena village: empieza sola la primera vez -> 17138, 63, 3479 -> village
+INFO captura 145_escena_village
+PASS las aranas tienen la cabeza en su sitio (animacion arreglada) -> cabeza desplazada y=0.00 z=0.00 giro=-0.08
+INFO captura 150_aranas_con_cabeza
+INFO captura 151_mobs_nuevos_nether_end
+INFO captura 152_mobs_nuevos_del_mar
+INFO captura 153_escalera_sale_a_la_plataforma
+INFO captura 154_subiendo_el_ultimo_tramo
+PASS en el mundo normal atraviesas las nubes -> y=117.00 nube=127
+PASS escena de la Boveda del Guardian la primera vez -> keeper_vault
+INFO captura 155_escena_boveda_del_guardian
+INFO captura 156_boveda_brasero_encendido
+FAIL al encender los 4 braseros despierta el Guardian de la Llave -> no hay jefe
+INFO captura 157_guardian_de_la_llave
+PASS hay un Santuario Hundido en el mar con su portal -> -136, 42, -184
+INFO captura 158_santuario_hundido
+PASS el portal del Santuario Hundido te lleva a Aquaria -> dimension snowsmc:aquaria
+PASS escena de Aquaria al llegar -> aquaria
+INFO captura 159_escena_aquaria
+PASS llegas a una gruta seca con el portal de vuelta -> seco=true portal=true
+INFO captura 160_gruta_de_llegada
+INFO captura 161_saliendo_de_la_gruta
+PASS dentro de la aldea burbuja no hay agua y viven acualdeanos -> seco=true, 6 acualdeanos
+INFO captura 162_aldea_burbuja_por_dentro
+INFO captura 163_aldea_burbuja_por_fuera
+PASS acualdeano: dialogo antes de comerciar -> acualdeano | ¡Ah, un respirador de aire! Tranquilo, el Gólem de coral nos cuida. ¿Te interesa algo?
+INFO captura 164_dialogo_acualdeano
+PASS acualdeano: los botones no pisan el retrato
+PASS acualdeano: despues se abren sus tratos -> MerchantScreen
+INFO captura 165_tratos_acualdeano
+PASS la aldea tiene su Golem de coral
+INFO captura 166_golem_de_coral
+INFO captura 167_palacio_de_coral
+INFO captura 168_templo_sumergido
+PASS en la guarida esta el Kraken -> entity.snowsmc.kraken
+INFO captura 169_guarida_del_kraken
+INFO captura 170_jardin_de_arrecife
+PASS los tuneles de Aquaria estan llenos de agua -> BlockPos{x=-230, y=58, z=-121}
+INFO captura 171_tunel_de_aquaria
+PASS en las bolsas de aire de los tuneles se respira -> ojos en el agua=false y=64.3
+INFO captura 172_bolsa_de_aire
+PASS el portal de vuelta te devuelve al Santuario por el que entraste -> mundo normal=true distancia=5.6
+INFO captura 173_de_vuelta_en_el_santuario

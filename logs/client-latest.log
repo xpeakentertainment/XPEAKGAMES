@@ -1,0 +1,923 @@
+[30Nov2026 16:36:35.333] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeclientuserdev, --version, MOD_DEV, --assetIndex, 5, --assetsDir, /home/runner/.gradle/caches/forge_gradle/assets, --gameDir, ., --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, --quickPlaySingleplayer, testworld, --username, Tester]
+[30Nov2026 16:36:35.337] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1020-azure
+[30Nov2026 16:36:35.429] [main/INFO] [net.minecraftforge.fml.loading.ImmediateWindowHandler/]: Loading ImmediateWindowProvider fmlearlywindow
+[30Nov2026 16:36:35.557] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.6
+[30Nov2026 16:36:35.586] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.5
+[30Nov2026 16:36:35.611] [main/INFO] [EARLYDISPLAY/]: Requested GL version 4.5 got version 4.5
+[30Nov2026 16:36:35.675] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/org.spongepowered/mixin/0.8.5/9d1c0c3a304ae6697ecd477218fa61b850bf57fc/mixin-0.8.5.jar%23116!/ Service=ModLauncher Env=CLIENT
+[30Nov2026 16:36:35.687] [pool-2-thread-1/INFO] [EARLYDISPLAY/]: GL info: llvmpipe (LLVM 21.1.8, 256 bits) GL version 4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3, Mesa
+[30Nov2026 16:36:35.957] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/javafmllanguage/1.20.1-47.3.0/d7ebc62120f202109e300e084ca1a31a7b946a62/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[30Nov2026 16:36:35.959] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/lowcodelanguage/1.20.1-47.3.0/1bf3e845ea0ce750096da8c71c8364b188ab74d4/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[30Nov2026 16:36:35.960] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/mclanguage/1.20.1-47.3.0/6093682e943ddccbabf70539319d7f2fe64db2e7/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[30Nov2026 16:36:35.962] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/fmlcore/1.20.1-47.3.0/3b6be96aba3e323f3c918e8ef6a96312d82d76ad/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[30Nov2026 16:36:36.027] [main/INFO] [net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator/]: No dependencies to load found. Skipping!
+[30Nov2026 16:36:37.443] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclientuserdev' with arguments [--version, MOD_DEV, --gameDir, ., --assetsDir, /home/runner/.gradle/caches/forge_gradle/assets, --assetIndex, 5, --quickPlaySingleplayer, testworld, --username, Tester]
+[30Nov2026 16:36:40.748] [Datafixer Bootstrap/INFO] [com.mojang.datafixers.DataFixerBuilder/]: 188 Datafixer optimizations took 223 milliseconds
+[30Nov2026 16:36:42.165] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.3.0_mapped_official_1.20.1/forge-1.20.1-47.3.0_mapped_official_1.20.1.jar%23181!/assets/.mcassetsroot' uses unexpected schema
+[30Nov2026 16:36:42.165] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.3.0_mapped_official_1.20.1/forge-1.20.1-47.3.0_mapped_official_1.20.1.jar%23181!/data/.mcassetsroot' uses unexpected schema
+[30Nov2026 16:36:42.181] [Render thread/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[30Nov2026 16:36:42.189] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Setting user: Tester
+[30Nov2026 16:36:42.302] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Backend library: LWJGL version 3.3.1 build 7
+[30Nov2026 16:36:42.674] [modloading-worker-0/INFO] [net.minecraftforge.common.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[30Nov2026 16:36:42.676] [modloading-worker-0/INFO] [net.minecraftforge.common.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[30Nov2026 16:36:44.066] [Render thread/INFO] [net.minecraftforge.gametest.ForgeGameTestHooks/]: Enabled Gametest Namespaces: []
+[30Nov2026 16:36:44.298] [Render thread/ERROR] [com.mojang.text2speech.Narrator/]: Error while loading the narrator
+com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+	at com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:69) ~[text2speech-1.17.9.jar:?]
+	at com.mojang.text2speech.NarratorLinux.<init>(NarratorLinux.java:18) ~[text2speech-1.17.9.jar:?]
+	at com.mojang.text2speech.Narrator.getNarrator(Narrator.java:41) ~[text2speech-1.17.9.jar:?]
+	at net.minecraft.client.GameNarrator.<init>(GameNarrator.java:19) ~[forge-1.20.1-47.3.0_mapped_official_1.20.1.jar:?]
+	at net.minecraft.client.Minecraft.<init>(Minecraft.java:553) ~[forge-1.20.1-47.3.0_mapped_official_1.20.1.jar:?]
+	at net.minecraft.client.main.Main.main(Main.java:182) ~[forge-1.20.1-47.3.0_mapped_official_1.20.1.jar:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[?:?]
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
+	at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.3.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.3.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.ForgeClientUserdevLaunchHandler.devService(ForgeClientUserdevLaunchHandler.java:19) ~[fmlloader-1.20.1-47.3.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonDevLaunchHandler.lambda$makeService$7(CommonDevLaunchHandler.java:135) ~[fmlloader-1.20.1-47.3.0.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.Launcher.run(Launcher.java:108) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.Launcher.main(Launcher.java:78) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141) ~[bootstraplauncher-1.1.2.jar:?]
+Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+libflite.so: cannot open shared object file: No such file or directory
+libflite.so: cannot open shared object file: No such file or directory
+Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/XPEAKGAMES/XPEAKGAMES/build/classes/java/main:/home/runner/work/XPEAKGAMES/XPEAKGAMES/build/resources/main:/home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.3.0_mapped_official_1.20.1/forge-1.20.1-47.3.0_mapped_official_1.20.1.jar:/home/runner/.gradle/caches/forge_gradle/minecraft_repo/versions/1.20.1/client-extra.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/fmlearlydisplay/1.20.1-47.3.0/91e33682894f35862e9ce29d633e3258120952f0/fmlearlydisplay-1.20.1-47.3.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/javafmllanguage/1.20.1-47.3.0/d7ebc62120f202109e300e084ca1a31a7b946a62/javafmllanguage-1.20.1-47.3.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/lowcodelanguage/1.20.1-47.3.0/1bf3e845ea0ce750096da8c71c8364b188ab74d4/lowcodelanguage-1.20.1-47.3.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/mclanguage/1.20.1-47.3.0/6093682e943ddccbabf70539319d7f2fe64db2e7/mclanguage-1.20.1-47.3.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/fmlcore/1.20.1-47.3.0/3b6be96aba3e323f3c918e8ef6a96312d82d76ad/fmlcore-1.20.1-47.3.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/fmlloader/1.20.1-47.3.0/547850469c8a336b4c60cb8619f6cd421e9e5f55/fmlloader-1.20.1-47.3.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/JarJarSelector/0.3.19/376cc9c8ea60720cf027c01fc033de915699801c/JarJarSelector-0.3.19.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/JarJarMetadata/0.3.19/83feaa9b770e6ac0e96ee4fc23fa89325c5fe2/JarJarMetadata-0.3.19.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/guava/31.1-jre/60458f877d055d0c9114d9e1a2efb737b4bc282c/guava-31.1-jre.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.code.findbugs/jsr305/3.0.2/25ea2e8b0c338a877313bd4672d3fe056ea78f0d/jsr305-3.0.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/ca.weblite/java-objc-bridge/1.1/1227f9e0666314f9de41477e3ec277e542ed7f7b/java-objc-bridge-1.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/forgespi/7.0.1/3b4972a0cdb135853dba219be61a79b22cff1309/forgespi-7.0.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/mergetool/1.1.5/f3da18e12c696d35a47c82cbb2cc8b5aa15e1154/mergetool-1.1.5-api.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains/annotations/24.0.1/13c5c75c4206580aa4d683bffee658caae6c9f43/annotations-24.0.1.jar:/home/runner/.gradle/caches/forge_gradle/mcp_repo/net/minecraft/mapping/1.20.1/mapping-1.20.1-mapping.zip:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/accesstransformers/8.0.4/272d240aa73f42195b2a68e2ebd8b701ecf41f63/accesstransformers-8.0.4.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/eventbus/6.0.5/699143dd438431d06b57416944f7cedbe52e1475/eventbus-6.0.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/cpw.mods/modlauncher/10.0.9/6d9443f56f50bb85cea383686ff9c867391458b/modlauncher-10.0.9.jar:/home/runner/.gradle/caches/modules-2/files-2.1/cpw.mods/bootstraplauncher/1.1.2/c546e00443d8432cda6baa1c860346980742628/bootstraplauncher-1.1.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/cpw.mods/securejarhandler/2.1.10/51e6a22c6c716beb11e244bf5b8be480f51dd6b5/securejarhandler-2.1.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/coremods/5.1.6/62fab3c3d59d37f8e15af311cb638c6f6123423/coremods-5.1.6.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.openjdk.nashorn/nashorn-core/15.3/43977e804697048fc8d81d333a36c17d07a5b3dd/nashorn-core-15.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-commons/9.7/e86dda4696d3c185fcc95d8d311904e7ce38a53f/asm-commons-9.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-util/9.7/c0655519f24d92af2202cb681cd7c1569df6ead6/asm-util-9.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-analysis/9.7/e4a258b7eb96107106c0599f0061cfc1832fe07a/asm-analysis-9.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-tree/9.7/e446a17b175bfb733b87c5c2560ccb4e57d69f1a/asm-tree-9.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm/9.7/73d7b3086e14beb604ced229c302feff6449723/asm-9.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.antlr/antlr4/4.9.1/e92af8ab33e428461927b484e90bb155a4f3a052/antlr4-4.9.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.antlr/antlr4-runtime/4.9.1/428664f05d2b7f7b7610204b5aa7c1763f62011a/antlr4-runtime-4.9.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/unsafe/0.2.0/54d7a0a5e8fdb71b973025caa46f341ae5904f39/unsafe-0.2.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.electronwill.night-config/toml/3.6.4/51d6cefb2b55ee55ee26b16391212fb2c7dfb4f4/toml-3.6.4.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.electronwill.night-config/core/3.6.4/510f174abbf1c947494db50ef2445683bd52c230/core-3.6.4.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.maven/maven-artifact/3.8.5/4433f50c07debefaed0553bd0068f4f48d449313/maven-artifact-3.8.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.jodah/typetools/0.6.3/a01aaa6ddaea9ec07ec4f209487b7a46a526283a/typetools-0.6.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecrell/terminalconsoleappender/1.2.0/96d02cd3b384ff015a8fef4223bcb4ccf1717c95/terminalconsoleappender-1.2.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jline/jline-reader/3.12.1/4382ab1382c7b6f379377ed5f665dc2f6e1218bc/jline-reader-3.12.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jline/jline-terminal/3.12.1/c777448314e050d980a6b697c140f3bfe9eb7416/jline-terminal-3.12.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.spongepowered/mixin/0.8.5/9d1c0c3a304ae6697ecd477218fa61b850bf57fc/mixin-0.8.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/JarJarFileSystems/0.3.19/2464eb7d6b9ddb9db36a82cf8a95193e5c6fe020/JarJarFileSystems-0.3.19.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.2.2/54f5efc19bca95d709d9a37d19ffcbba3d21c1a6/oshi-core-6.2.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.code.gson/gson/2.10/dd9b193aef96e973d5a11ab13cd17430c2e4306b/gson-2.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/failureaccess/1.0.1/1dcf1de382a0bf95a3d8b0849546c88bac1292c9/failureaccess-1.0.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.ibm.icu/icu4j/71.1/9e7d3304c23f9ba5cb71915f7cce23231a57a445/icu4j-71.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/authlib/4.0.43/2ff9d747a77570a07a60d32ac77eb6162ad2a2d9/authlib-4.0.43.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/blocklist/1.0.10/5c685c5ffa94c4cd39496c7184c1d122e515ecef/blocklist-1.0.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/brigadier/1.1.8/5244ce82c3337bba4a196a3ce858bfaecc74404a/brigadier-1.1.8.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/datafixerupper/6.0.8/3ba4a30557a9b057760af4011f909ba619fc5125/datafixerupper-6.0.8.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/logging/1.1.1/832b8e6674a9b325a5175a3a6267dfaf34c85139/logging-1.1.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/patchy/2.2.10/da05971b07cbb379d002cf7eaec6a2048211fefc/patchy-2.2.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/text2speech/1.17.9/3cad216e3a7f0c19b4b394388bc9ffc446f13b14/text2speech-1.17.9.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpclient/4.5.13/e5f6cae5ca7ecaac1ec2827a9e2d65ae2869cada/httpclient-4.5.13.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-codec/commons-codec/1.15/49d94806b6e3dc933dacbd8acb0fdbab8ebd1e5d/commons-codec-1.15.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-io/commons-io/2.11.0/a2503f302b11ebde7ebc3df41daebe0e4eea3689/commons-io-2.11.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-logging/commons-logging/1.2/4bfc12adfe4842bf07b657f0369c4cb522955686/commons-logging-1.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-handler/4.1.82.Final/644041d1fa96a5d3130a29e8978630d716d76e38/netty-handler-4.1.82.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-codec/4.1.82.Final/b77200379acb345a9ffdece1c605e591ac3e4e0a/netty-codec-4.1.82.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.82.Final/476409d6255001ca53a55f65b01c13822f8dc93a/netty-transport-native-epoll-4.1.82.Final-linux-aarch_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.82.Final/c7350a71920f3ae9142945e25fed4846cce53374/netty-transport-native-epoll-4.1.82.Final-linux-x86_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-classes-epoll/4.1.82.Final/e7c7dd18deac93105797f30057c912651ea76521/netty-transport-classes-epoll-4.1.82.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-unix-common/4.1.82.Final/3e895b35ca1b8a0eca56cacff4c2dde5d2c6abce/netty-transport-native-unix-common-4.1.82.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport/4.1.82.Final/e431a218d91acb6476ccad5f5aafde50aa3945ca/netty-transport-4.1.82.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-buffer/4.1.82.Final/a544270cf1ae8b8077082f5036436a9a9971ea71/netty-buffer-4.1.82.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-resolver/4.1.82.Final/38f665ae8dcd29032eea31245ba7806bed2e0fa8/netty-resolver-4.1.82.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-common/4.1.82.Final/22d148e85c3f5ebdacc0ce1f5aabb1d420f73f3/netty-common-4.1.82.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/it.unimi.dsi/fastutil/8.5.9/bb7ea75ecdb216654237830b3a96d87ad91f8cc5/fastutil-8.5.9.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna-platform/5.12.1/97406a297c852f4a41e688a176ec675f72e8329/jna-platform-5.12.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna/5.12.1/b1e93a735caea94f503e95e6fe79bf9cdc1e985d/jna-5.12.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.sf.jopt-simple/jopt-simple/5.0.4/4fdac2fbe92dfad86aa6e9301736f6b4342a3f5c/jopt-simple-5.0.4.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-compress/1.21/4ec95b60d4e86b5c95a0e919cb172a0af98011ef/commons-compress-1.21.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-lang3/3.12.0/c6842c86792ff03b9f1d1fe2aab8dc23aa6c6f0e/commons-lang3-3.12.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpcore/4.4.15/7f2e0c573eaa7a74bac2e89b359e1f73d92a0a1d/httpcore-4.4.15.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-core/2.19.0/3b6eeb4de4c49c0fe38a4ee27188ff5fee44d0bb/log4j-core-2.19.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-slf4j2-impl/2.19.0/5c04bfdd63ce9dceb2e284b81e96b6a70010ee10/log4j-slf4j2-impl-2.19.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-api/2.19.0/ea1b37f38c327596b216542bc636cfdc0b8036fa/log4j-api-2.19.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.joml/joml/1.10.5/22566d58af70ad3d72308bab63b8339906deb649/joml-1.10.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.1/cbac1b8d30cb4795149c1ef540f912671a8616d0/lwjgl-glfw-3.3.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.1/81716978214ecbda15050ca394b06ef61501a49e/lwjgl-glfw-3.3.1-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.1/a817bcf213db49f710603677457567c37d53e103/lwjgl-jemalloc-3.3.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.1/33dbb017b6ed6b25f993ad9d56741a49e7937718/lwjgl-jemalloc-3.3.1-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.1/2623a6b8ae1dfcd880738656a9f0243d2e6840bd/lwjgl-openal-3.3.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.1/f906b6439f6daa66001182ea7727e3467a93681b/lwjgl-openal-3.3.1-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.1/831a5533a21a5f4f81bbc51bb13e9899319b5411/lwjgl-opengl-3.3.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.1/ab9ab6fde3743e3550fa5d46d785ecb45b047d99/lwjgl-opengl-3.3.1-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.1/b119297cf8ed01f247abe8685857f8e7fcf5980f/lwjgl-stb-3.3.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.1/3ee7aec8686e52867677110415566a5342a80230/lwjgl-stb-3.3.1-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.1/ff1914111ef2e3e0110ef2dabc8d8cdaad82347/lwjgl-tinyfd-3.3.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.1/a35110b9471bea8cde826ab297550ee8c22f5035/lwjgl-tinyfd-3.3.1-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.1/ae58664f88e18a9bb2c77b063833ca7aaec484cb/lwjgl-3.3.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.1/1de885aba434f934201b99f2f1afb142036ac189/lwjgl-3.3.1-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.machinezoo.noexception/noexception/1.7.1/b65330c98e38a1f915fa54a6e5eca496505e3f0a/noexception-1.7.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.slf4j/slf4j-simple/1.7.30/e606eac955f55ecf1d8edcccba04eb8ac98088dd/slf4j-simple-1.7.30.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.slf4j/slf4j-api/2.0.1/f48d81adce2abf5ad3cfe463df517952749e03bc/slf4j-api-2.0.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/srgutils/0.4.11/fbad1341ffdb47d276bbdc40ecb06da49e053e74/srgutils-0.4.11.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.codehaus.plexus/plexus-utils/3.3.0/cf43b5391de623b36fe066a21127baef82c64022/plexus-utils-3.3.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/b421526c5f297295adef1c886e5246c39d4ac629/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.checkerframework/checker-qual/3.12.0/d5692f0526415fcc6de94bb5bfbd3afd9dd3b3e5/checker-qual-3.12.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.11.0/c5a0ace696d3f8b1c1d8cc036d8c03cc0cbe6b69/error_prone_annotations-2.11.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.j2objc/j2objc-annotations/1.3/ba035118bc8bac37d7eff77700720999acd9986d/j2objc-annotations-1.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.antlr/ST4/4.3/92f2c1ad8d84abcbeead6cf7f2c53a04166293c2/ST4-4.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.antlr/antlr-runtime/3.5.2/cd9cd41361c155f3af0f653009dcecb08d8b4afd/antlr-runtime-3.5.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.abego.treelayout/org.abego.treelayout.core/1.0.3/457216e8e6578099ae63667bb1e4439235892028/org.abego.treelayout.core-1.0.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.glassfish/javax.json/1.0.4/3178f73569fd7a1e5ffc464e680f7a8cc784b85a/javax.json-1.0.4.jar)
+	at com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:307) ~[jna-5.12.1.jar:5.12.1 (b0)]
+	at com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:467) ~[jna-5.12.1.jar:5.12.1 (b0)]
+	at com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:409) ~[jna-5.12.1.jar:5.12.1 (b0)]
+	at com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:67) ~[text2speech-1.17.9.jar:?]
+	... 21 more
+	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+		at com.sun.jna.Native.open(Native Method) ~[jna-5.12.1.jar:5.12.1 (b0)]
+		at com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:197) ~[jna-5.12.1.jar:5.12.1 (b0)]
+		at com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:467) ~[jna-5.12.1.jar:5.12.1 (b0)]
+		at com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:409) ~[jna-5.12.1.jar:5.12.1 (b0)]
+		at com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:67) ~[text2speech-1.17.9.jar:?]
+		at com.mojang.text2speech.NarratorLinux.<init>(NarratorLinux.java:18) ~[text2speech-1.17.9.jar:?]
+		at com.mojang.text2speech.Narrator.getNarrator(Narrator.java:41) ~[text2speech-1.17.9.jar:?]
+		at net.minecraft.client.GameNarrator.<init>(GameNarrator.java:19) ~[forge-1.20.1-47.3.0_mapped_official_1.20.1.jar:?]
+		at net.minecraft.client.Minecraft.<init>(Minecraft.java:553) ~[forge-1.20.1-47.3.0_mapped_official_1.20.1.jar:?]
+		at net.minecraft.client.main.Main.main(Main.java:182) ~[forge-1.20.1-47.3.0_mapped_official_1.20.1.jar:?]
+		at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?]
+		at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[?:?]
+		at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
+		at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?]
+		at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.3.0.jar:?]
+		at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.3.0.jar:?]
+		at net.minecraftforge.fml.loading.targets.ForgeClientUserdevLaunchHandler.devService(ForgeClientUserdevLaunchHandler.java:19) ~[fmlloader-1.20.1-47.3.0.jar:?]
+		at net.minecraftforge.fml.loading.targets.CommonDevLaunchHandler.lambda$makeService$7(CommonDevLaunchHandler.java:135) ~[fmlloader-1.20.1-47.3.0.jar:?]
+		at cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) ~[modlauncher-10.0.9.jar:?]
+		at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) ~[modlauncher-10.0.9.jar:?]
+		at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) ~[modlauncher-10.0.9.jar:?]
+		at cpw.mods.modlauncher.Launcher.run(Launcher.java:108) ~[modlauncher-10.0.9.jar:?]
+		at cpw.mods.modlauncher.Launcher.main(Launcher.java:78) ~[modlauncher-10.0.9.jar:?]
+		at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) ~[modlauncher-10.0.9.jar:?]
+		at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) ~[modlauncher-10.0.9.jar:?]
+		at cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141) ~[bootstraplauncher-1.1.2.jar:?]
+	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+		at com.sun.jna.Native.open(Native Method) ~[jna-5.12.1.jar:5.12.1 (b0)]
+		at com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:210) ~[jna-5.12.1.jar:5.12.1 (b0)]
+		at com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:467) ~[jna-5.12.1.jar:5.12.1 (b0)]
+		at com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:409) ~[jna-5.12.1.jar:5.12.1 (b0)]
+		at com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:67) ~[text2speech-1.17.9.jar:?]
+		at com.mojang.text2speech.NarratorLinux.<init>(NarratorLinux.java:18) ~[text2speech-1.17.9.jar:?]
+		at com.mojang.text2speech.Narrator.getNarrator(Narrator.java:41) ~[text2speech-1.17.9.jar:?]
+		at net.minecraft.client.GameNarrator.<init>(GameNarrator.java:19) ~[forge-1.20.1-47.3.0_mapped_official_1.20.1.jar:?]
+		at net.minecraft.client.Minecraft.<init>(Minecraft.java:553) ~[forge-1.20.1-47.3.0_mapped_official_1.20.1.jar:?]
+		at net.minecraft.client.main.Main.main(Main.java:182) ~[forge-1.20.1-47.3.0_mapped_official_1.20.1.jar:?]
+		at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?]
+		at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[?:?]
+		at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
+		at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?]
+		at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.3.0.jar:?]
+		at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.3.0.jar:?]
+		at net.minecraftforge.fml.loading.targets.ForgeClientUserdevLaunchHandler.devService(ForgeClientUserdevLaunchHandler.java:19) ~[fmlloader-1.20.1-47.3.0.jar:?]
+		at net.minecraftforge.fml.loading.targets.CommonDevLaunchHandler.lambda$makeService$7(CommonDevLaunchHandler.java:135) ~[fmlloader-1.20.1-47.3.0.jar:?]
+		at cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) ~[modlauncher-10.0.9.jar:?]
+		at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) ~[modlauncher-10.0.9.jar:?]
+		at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) ~[modlauncher-10.0.9.jar:?]
+		at cpw.mods.modlauncher.Launcher.run(Launcher.java:108) ~[modlauncher-10.0.9.jar:?]
+		at cpw.mods.modlauncher.Launcher.main(Launcher.java:78) ~[modlauncher-10.0.9.jar:?]
+		at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) ~[modlauncher-10.0.9.jar:?]
+		at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) ~[modlauncher-10.0.9.jar:?]
+		at cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141) ~[bootstraplauncher-1.1.2.jar:?]
+	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/XPEAKGAMES/XPEAKGAMES/build/classes/java/main:/home/runner/work/XPEAKGAMES/XPEAKGAMES/build/resources/main:/home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.3.0_mapped_official_1.20.1/forge-1.20.1-47.3.0_mapped_official_1.20.1.jar:/home/runner/.gradle/caches/forge_gradle/minecraft_repo/versions/1.20.1/client-extra.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/fmlearlydisplay/1.20.1-47.3.0/91e33682894f35862e9ce29d633e3258120952f0/fmlearlydisplay-1.20.1-47.3.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/javafmllanguage/1.20.1-47.3.0/d7ebc62120f202109e300e084ca1a31a7b946a62/javafmllanguage-1.20.1-47.3.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/lowcodelanguage/1.20.1-47.3.0/1bf3e845ea0ce750096da8c71c8364b188ab74d4/lowcodelanguage-1.20.1-47.3.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/mclanguage/1.20.1-47.3.0/6093682e943ddccbabf70539319d7f2fe64db2e7/mclanguage-1.20.1-47.3.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/fmlcore/1.20.1-47.3.0/3b6be96aba3e323f3c918e8ef6a96312d82d76ad/fmlcore-1.20.1-47.3.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/fmlloader/1.20.1-47.3.0/547850469c8a336b4c60cb8619f6cd421e9e5f55/fmlloader-1.20.1-47.3.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/JarJarSelector/0.3.19/376cc9c8ea60720cf027c01fc033de915699801c/JarJarSelector-0.3.19.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/JarJarMetadata/0.3.19/83feaa9b770e6ac0e96ee4fc23fa89325c5fe2/JarJarMetadata-0.3.19.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/guava/31.1-jre/60458f877d055d0c9114d9e1a2efb737b4bc282c/guava-31.1-jre.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.code.findbugs/jsr305/3.0.2/25ea2e8b0c338a877313bd4672d3fe056ea78f0d/jsr305-3.0.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/ca.weblite/java-objc-bridge/1.1/1227f9e0666314f9de41477e3ec277e542ed7f7b/java-objc-bridge-1.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/forgespi/7.0.1/3b4972a0cdb135853dba219be61a79b22cff1309/forgespi-7.0.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/mergetool/1.1.5/f3da18e12c696d35a47c82cbb2cc8b5aa15e1154/mergetool-1.1.5-api.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains/annotations/24.0.1/13c5c75c4206580aa4d683bffee658caae6c9f43/annotations-24.0.1.jar:/home/runner/.gradle/caches/forge_gradle/mcp_repo/net/minecraft/mapping/1.20.1/mapping-1.20.1-mapping.zip:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/accesstransformers/8.0.4/272d240aa73f42195b2a68e2ebd8b701ecf41f63/accesstransformers-8.0.4.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/eventbus/6.0.5/699143dd438431d06b57416944f7cedbe52e1475/eventbus-6.0.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/cpw.mods/modlauncher/10.0.9/6d9443f56f50bb85cea383686ff9c867391458b/modlauncher-10.0.9.jar:/home/runner/.gradle/caches/modules-2/files-2.1/cpw.mods/bootstraplauncher/1.1.2/c546e00443d8432cda6baa1c860346980742628/bootstraplauncher-1.1.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/cpw.mods/securejarhandler/2.1.10/51e6a22c6c716beb11e244bf5b8be480f51dd6b5/securejarhandler-2.1.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/coremods/5.1.6/62fab3c3d59d37f8e15af311cb638c6f6123423/coremods-5.1.6.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.openjdk.nashorn/nashorn-core/15.3/43977e804697048fc8d81d333a36c17d07a5b3dd/nashorn-core-15.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-commons/9.7/e86dda4696d3c185fcc95d8d311904e7ce38a53f/asm-commons-9.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-util/9.7/c0655519f24d92af2202cb681cd7c1569df6ead6/asm-util-9.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-analysis/9.7/e4a258b7eb96107106c0599f0061cfc1832fe07a/asm-analysis-9.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-tree/9.7/e446a17b175bfb733b87c5c2560ccb4e57d69f1a/asm-tree-9.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm/9.7/73d7b3086e14beb604ced229c302feff6449723/asm-9.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.antlr/antlr4/4.9.1/e92af8ab33e428461927b484e90bb155a4f3a052/antlr4-4.9.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.antlr/antlr4-runtime/4.9.1/428664f05d2b7f7b7610204b5aa7c1763f62011a/antlr4-runtime-4.9.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/unsafe/0.2.0/54d7a0a5e8fdb71b973025caa46f341ae5904f39/unsafe-0.2.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.electronwill.night-config/toml/3.6.4/51d6cefb2b55ee55ee26b16391212fb2c7dfb4f4/toml-3.6.4.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.electronwill.night-config/core/3.6.4/510f174abbf1c947494db50ef2445683bd52c230/core-3.6.4.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.maven/maven-artifact/3.8.5/4433f50c07debefaed0553bd0068f4f48d449313/maven-artifact-3.8.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.jodah/typetools/0.6.3/a01aaa6ddaea9ec07ec4f209487b7a46a526283a/typetools-0.6.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecrell/terminalconsoleappender/1.2.0/96d02cd3b384ff015a8fef4223bcb4ccf1717c95/terminalconsoleappender-1.2.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jline/jline-reader/3.12.1/4382ab1382c7b6f379377ed5f665dc2f6e1218bc/jline-reader-3.12.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jline/jline-terminal/3.12.1/c777448314e050d980a6b697c140f3bfe9eb7416/jline-terminal-3.12.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.spongepowered/mixin/0.8.5/9d1c0c3a304ae6697ecd477218fa61b850bf57fc/mixin-0.8.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/JarJarFileSystems/0.3.19/2464eb7d6b9ddb9db36a82cf8a95193e5c6fe020/JarJarFileSystems-0.3.19.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.2.2/54f5efc19bca95d709d9a37d19ffcbba3d21c1a6/oshi-core-6.2.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.code.gson/gson/2.10/dd9b193aef96e973d5a11ab13cd17430c2e4306b/gson-2.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/failureaccess/1.0.1/1dcf1de382a0bf95a3d8b0849546c88bac1292c9/failureaccess-1.0.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.ibm.icu/icu4j/71.1/9e7d3304c23f9ba5cb71915f7cce23231a57a445/icu4j-71.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/authlib/4.0.43/2ff9d747a77570a07a60d32ac77eb6162ad2a2d9/authlib-4.0.43.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/blocklist/1.0.10/5c685c5ffa94c4cd39496c7184c1d122e515ecef/blocklist-1.0.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/brigadier/1.1.8/5244ce82c3337bba4a196a3ce858bfaecc74404a/brigadier-1.1.8.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/datafixerupper/6.0.8/3ba4a30557a9b057760af4011f909ba619fc5125/datafixerupper-6.0.8.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/logging/1.1.1/832b8e6674a9b325a5175a3a6267dfaf34c85139/logging-1.1.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/patchy/2.2.10/da05971b07cbb379d002cf7eaec6a2048211fefc/patchy-2.2.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/text2speech/1.17.9/3cad216e3a7f0c19b4b394388bc9ffc446f13b14/text2speech-1.17.9.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpclient/4.5.13/e5f6cae5ca7ecaac1ec2827a9e2d65ae2869cada/httpclient-4.5.13.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-codec/commons-codec/1.15/49d94806b6e3dc933dacbd8acb0fdbab8ebd1e5d/commons-codec-1.15.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-io/commons-io/2.11.0/a2503f302b11ebde7ebc3df41daebe0e4eea3689/commons-io-2.11.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-logging/commons-logging/1.2/4bfc12adfe4842bf07b657f0369c4cb522955686/commons-logging-1.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-handler/4.1.82.Final/644041d1fa96a5d3130a29e8978630d716d76e38/netty-handler-4.1.82.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-codec/4.1.82.Final/b77200379acb345a9ffdece1c605e591ac3e4e0a/netty-codec-4.1.82.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.82.Final/476409d6255001ca53a55f65b01c13822f8dc93a/netty-transport-native-epoll-4.1.82.Final-linux-aarch_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.82.Final/c7350a71920f3ae9142945e25fed4846cce53374/netty-transport-native-epoll-4.1.82.Final-linux-x86_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-classes-epoll/4.1.82.Final/e7c7dd18deac93105797f30057c912651ea76521/netty-transport-classes-epoll-4.1.82.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-unix-common/4.1.82.Final/3e895b35ca1b8a0eca56cacff4c2dde5d2c6abce/netty-transport-native-unix-common-4.1.82.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport/4.1.82.Final/e431a218d91acb6476ccad5f5aafde50aa3945ca/netty-transport-4.1.82.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-buffer/4.1.82.Final/a544270cf1ae8b8077082f5036436a9a9971ea71/netty-buffer-4.1.82.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-resolver/4.1.82.Final/38f665ae8dcd29032eea31245ba7806bed2e0fa8/netty-resolver-4.1.82.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-common/4.1.82.Final/22d148e85c3f5ebdacc0ce1f5aabb1d420f73f3/netty-common-4.1.82.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/it.unimi.dsi/fastutil/8.5.9/bb7ea75ecdb216654237830b3a96d87ad91f8cc5/fastutil-8.5.9.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna-platform/5.12.1/97406a297c852f4a41e688a176ec675f72e8329/jna-platform-5.12.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna/5.12.1/b1e93a735caea94f503e95e6fe79bf9cdc1e985d/jna-5.12.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.sf.jopt-simple/jopt-simple/5.0.4/4fdac2fbe92dfad86aa6e9301736f6b4342a3f5c/jopt-simple-5.0.4.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-compress/1.21/4ec95b60d4e86b5c95a0e919cb172a0af98011ef/commons-compress-1.21.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-lang3/3.12.0/c6842c86792ff03b9f1d1fe2aab8dc23aa6c6f0e/commons-lang3-3.12.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpcore/4.4.15/7f2e0c573eaa7a74bac2e89b359e1f73d92a0a1d/httpcore-4.4.15.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-core/2.19.0/3b6eeb4de4c49c0fe38a4ee27188ff5fee44d0bb/log4j-core-2.19.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-slf4j2-impl/2.19.0/5c04bfdd63ce9dceb2e284b81e96b6a70010ee10/log4j-slf4j2-impl-2.19.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-api/2.19.0/ea1b37f38c327596b216542bc636cfdc0b8036fa/log4j-api-2.19.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.joml/joml/1.10.5/22566d58af70ad3d72308bab63b8339906deb649/joml-1.10.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.1/cbac1b8d30cb4795149c1ef540f912671a8616d0/lwjgl-glfw-3.3.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.1/81716978214ecbda15050ca394b06ef61501a49e/lwjgl-glfw-3.3.1-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.1/a817bcf213db49f710603677457567c37d53e103/lwjgl-jemalloc-3.3.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.1/33dbb017b6ed6b25f993ad9d56741a49e7937718/lwjgl-jemalloc-3.3.1-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.1/2623a6b8ae1dfcd880738656a9f0243d2e6840bd/lwjgl-openal-3.3.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.1/f906b6439f6daa66001182ea7727e3467a93681b/lwjgl-openal-3.3.1-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.1/831a5533a21a5f4f81bbc51bb13e9899319b5411/lwjgl-opengl-3.3.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.1/ab9ab6fde3743e3550fa5d46d785ecb45b047d99/lwjgl-opengl-3.3.1-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.1/b119297cf8ed01f247abe8685857f8e7fcf5980f/lwjgl-stb-3.3.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.1/3ee7aec8686e52867677110415566a5342a80230/lwjgl-stb-3.3.1-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.1/ff1914111ef2e3e0110ef2dabc8d8cdaad82347/lwjgl-tinyfd-3.3.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.1/a35110b9471bea8cde826ab297550ee8c22f5035/lwjgl-tinyfd-3.3.1-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.1/ae58664f88e18a9bb2c77b063833ca7aaec484cb/lwjgl-3.3.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.1/1de885aba434f934201b99f2f1afb142036ac189/lwjgl-3.3.1-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.machinezoo.noexception/noexception/1.7.1/b65330c98e38a1f915fa54a6e5eca496505e3f0a/noexception-1.7.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.slf4j/slf4j-simple/1.7.30/e606eac955f55ecf1d8edcccba04eb8ac98088dd/slf4j-simple-1.7.30.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.slf4j/slf4j-api/2.0.1/f48d81adce2abf5ad3cfe463df517952749e03bc/slf4j-api-2.0.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/srgutils/0.4.11/fbad1341ffdb47d276bbdc40ecb06da49e053e74/srgutils-0.4.11.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.codehaus.plexus/plexus-utils/3.3.0/cf43b5391de623b36fe066a21127baef82c64022/plexus-utils-3.3.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/b421526c5f297295adef1c886e5246c39d4ac629/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.checkerframework/checker-qual/3.12.0/d5692f0526415fcc6de94bb5bfbd3afd9dd3b3e5/checker-qual-3.12.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.11.0/c5a0ace696d3f8b1c1d8cc036d8c03cc0cbe6b69/error_prone_annotations-2.11.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.j2objc/j2objc-annotations/1.3/ba035118bc8bac37d7eff77700720999acd9986d/j2objc-annotations-1.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.antlr/ST4/4.3/92f2c1ad8d84abcbeead6cf7f2c53a04166293c2/ST4-4.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.antlr/antlr-runtime/3.5.2/cd9cd41361c155f3af0f653009dcecb08d8b4afd/antlr-runtime-3.5.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.abego.treelayout/org.abego.treelayout.core/1.0.3/457216e8e6578099ae63667bb1e4439235892028/org.abego.treelayout.core-1.0.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.glassfish/javax.json/1.0.4/3178f73569fd7a1e5ffc464e680f7a8cc784b85a/javax.json-1.0.4.jar)
+		at com.sun.jna.Native.extractFromResourcePath(Native.java:1145) ~[jna-5.12.1.jar:5.12.1 (b0)]
+		at com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:281) ~[jna-5.12.1.jar:5.12.1 (b0)]
+		at com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:467) ~[jna-5.12.1.jar:5.12.1 (b0)]
+		at com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:409) ~[jna-5.12.1.jar:5.12.1 (b0)]
+		at com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:67) ~[text2speech-1.17.9.jar:?]
+		at com.mojang.text2speech.NarratorLinux.<init>(NarratorLinux.java:18) ~[text2speech-1.17.9.jar:?]
+		at com.mojang.text2speech.Narrator.getNarrator(Narrator.java:41) ~[text2speech-1.17.9.jar:?]
+		at net.minecraft.client.GameNarrator.<init>(GameNarrator.java:19) ~[forge-1.20.1-47.3.0_mapped_official_1.20.1.jar:?]
+		at net.minecraft.client.Minecraft.<init>(Minecraft.java:553) ~[forge-1.20.1-47.3.0_mapped_official_1.20.1.jar:?]
+		at net.minecraft.client.main.Main.main(Main.java:182) ~[forge-1.20.1-47.3.0_mapped_official_1.20.1.jar:?]
+		at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?]
+		at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[?:?]
+		at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
+		at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?]
+		at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.3.0.jar:?]
+		at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.3.0.jar:?]
+		at net.minecraftforge.fml.loading.targets.ForgeClientUserdevLaunchHandler.devService(ForgeClientUserdevLaunchHandler.java:19) ~[fmlloader-1.20.1-47.3.0.jar:?]
+		at net.minecraftforge.fml.loading.targets.CommonDevLaunchHandler.lambda$makeService$7(CommonDevLaunchHandler.java:135) ~[fmlloader-1.20.1-47.3.0.jar:?]
+		at cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) ~[modlauncher-10.0.9.jar:?]
+		at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) ~[modlauncher-10.0.9.jar:?]
+		at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) ~[modlauncher-10.0.9.jar:?]
+		at cpw.mods.modlauncher.Launcher.run(Launcher.java:108) ~[modlauncher-10.0.9.jar:?]
+		at cpw.mods.modlauncher.Launcher.main(Launcher.java:78) ~[modlauncher-10.0.9.jar:?]
+		at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) ~[modlauncher-10.0.9.jar:?]
+		at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) ~[modlauncher-10.0.9.jar:?]
+		at cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141) ~[bootstraplauncher-1.1.2.jar:?]
+[30Nov2026 16:36:44.334] [Render thread/INFO] [net.minecraft.server.packs.resources.ReloadableResourceManager/]: Reloading ResourceManager: vanilla, mod_resources
+[30Nov2026 16:36:44.360] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Configuration file /home/runner/work/XPEAKGAMES/XPEAKGAMES/run/config/forge-client.toml is not correct. Correcting
+[30Nov2026 16:36:44.362] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client was corrected from null to its default, SimpleCommentedConfig:{}. 
+[30Nov2026 16:36:44.362] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.alwaysSetupTerrainOffThread was corrected from null to its default, false. 
+[30Nov2026 16:36:44.363] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.experimentalForgeLightPipelineEnabled was corrected from null to its default, false. 
+[30Nov2026 16:36:44.364] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.showLoadWarnings was corrected from null to its default, true. 
+[30Nov2026 16:36:44.365] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.useCombinedDepthStencilAttachment was corrected from null to its default, false. 
+[30Nov2026 16:36:44.365] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.compressLanIPv6Addresses was corrected from null to its default, true. 
+[30Nov2026 16:36:44.366] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.calculateAllNormals was corrected from null to its default, false. 
+[30Nov2026 16:36:44.366] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.stabilizeDirectionGetNearest was corrected from null to its default, true. 
+[30Nov2026 16:36:44.527] [Worker-Main-3/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_all_no_pua-15.0.06.hex, loading
+[30Nov2026 16:36:45.473] [Worker-Main-3/INFO] [com.xpeak.snowsmc.SnowsMod/]: SnowMCPlus cargado: 115 animales, 13 jefes, 28 estructuras
+[30Nov2026 16:36:45.510] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[30Nov2026 16:36:45.938] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Found status: OUTDATED Current: 47.3.0 Target: 47.4.28
+[30Nov2026 16:36:48.231] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:item.goat_horn.play
+[30Nov2026 16:36:48.232] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+[30Nov2026 16:36:48.276] [Render thread/ERROR] [net.minecraft.client.sounds.SoundEngine/SOUNDS]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:283) ~[forge-1.20.1-47.3.0_mapped_official_1.20.1.jar:?]
+	at com.mojang.blaze3d.audio.Library.init(Library.java:153) ~[forge-1.20.1-47.3.0_mapped_official_1.20.1.jar:?]
+	at net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:104) ~[forge-1.20.1-47.3.0_mapped_official_1.20.1.jar:?]
+	at net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:96) ~[forge-1.20.1-47.3.0_mapped_official_1.20.1.jar:?]
+	at net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:125) ~[forge-1.20.1-47.3.0_mapped_official_1.20.1.jar:?]
+	at net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:40) ~[forge-1.20.1-47.3.0_mapped_official_1.20.1.jar:?]
+	at net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:13) ~[forge-1.20.1-47.3.0_mapped_official_1.20.1.jar:?]
+	at java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:718) ~[?:?]
+	at java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482) ~[?:?]
+	at net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$new$3(SimpleReloadInstance.java:69) ~[forge-1.20.1-47.3.0_mapped_official_1.20.1.jar:?]
+	at net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:156) ~[forge-1.20.1-47.3.0_mapped_official_1.20.1.jar:?]
+	at net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23) ~[forge-1.20.1-47.3.0_mapped_official_1.20.1.jar:?]
+	at net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:130) ~[forge-1.20.1-47.3.0_mapped_official_1.20.1.jar:?]
+	at net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:115) ~[forge-1.20.1-47.3.0_mapped_official_1.20.1.jar:?]
+	at net.minecraft.client.Minecraft.runTick(Minecraft.java:1106) ~[forge-1.20.1-47.3.0_mapped_official_1.20.1.jar:?]
+	at net.minecraft.client.Minecraft.run(Minecraft.java:718) ~[forge-1.20.1-47.3.0_mapped_official_1.20.1.jar:?]
+	at net.minecraft.client.main.Main.main(Main.java:218) ~[forge-1.20.1-47.3.0_mapped_official_1.20.1.jar:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[?:?]
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
+	at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.3.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.3.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.ForgeClientUserdevLaunchHandler.devService(ForgeClientUserdevLaunchHandler.java:19) ~[fmlloader-1.20.1-47.3.0.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonDevLaunchHandler.lambda$makeService$7(CommonDevLaunchHandler.java:135) ~[fmlloader-1.20.1-47.3.0.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.Launcher.run(Launcher.java:108) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.Launcher.main(Launcher.java:78) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141) ~[bootstraplauncher-1.1.2.jar:?]
+[30Nov2026 16:36:48.417] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x4 minecraft:textures/atlas/blocks.png-atlas
+[30Nov2026 16:36:48.434] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[30Nov2026 16:36:48.435] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[30Nov2026 16:36:48.436] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[30Nov2026 16:36:48.437] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[30Nov2026 16:36:48.442] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[30Nov2026 16:36:48.443] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[30Nov2026 16:36:48.443] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[30Nov2026 16:36:48.443] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[30Nov2026 16:36:48.552] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: Animaciones nuevas en: [zombie, husk, skeleton, wither_skeleton, creeper, cow, mooshroom, pig, chicken, villager, wandering_trader, witch, pillager, vindicator, evoker, illusioner, piglin, piglin_brute, zombified_piglin, zombie_villager, drowned, drowned_outer, stray, stray_clothes, enderman, spider, cave_spider, iron_golem, wolf, sheep, sheep_fur, polar_bear, goat, horse, player_default, player_slim]
+[30Nov2026 16:36:48.650] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[30Nov2026 16:36:48.803] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x0 minecraft:textures/atlas/particles.png-atlas
+[30Nov2026 16:36:48.805] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x0 minecraft:textures/atlas/paintings.png-atlas
+[30Nov2026 16:36:48.806] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[30Nov2026 16:36:48.892] [Render thread/INFO] [net.minecraftforge.registries.GameData/REGISTRIES]: Injecting existing registry data into this CLIENT instance
+[30Nov2026 16:36:50.804] [Render thread/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 7 recipes
+[30Nov2026 16:36:50.955] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 1279 advancements
+[30Nov2026 16:36:52.968] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] pulsando 'Proceder' en el aviso de ajustes experimentales
+[30Nov2026 16:36:52.989] [Render thread/INFO] [net.minecraftforge.registries.GameData/REGISTRIES]: Injecting existing registry data into this CLIENT instance
+[30Nov2026 16:36:54.021] [Render thread/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 7 recipes
+[30Nov2026 16:36:54.050] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 1279 advancements
+[30Nov2026 16:36:54.715] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Starting integrated minecraft server version 1.20.1
+[30Nov2026 16:36:54.715] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[30Nov2026 16:36:59.230] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
+[30Nov2026 16:37:01.781] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparando zona de aparición: 0 %
+[30Nov2026 16:37:01.782] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparando zona de aparición: 0 %
+[30Nov2026 16:37:01.782] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparando zona de aparición: 0 %
+[30Nov2026 16:37:01.782] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparando zona de aparición: 0 %
+[30Nov2026 16:37:01.782] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparando zona de aparición: 0 %
+[30Nov2026 16:37:01.822] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparando zona de aparición: 0 %
+[30Nov2026 16:37:02.249] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparando zona de aparición: 22 %
+[30Nov2026 16:37:04.121] [Server thread/INFO] [net.minecraftforge.server.permission.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[30Nov2026 16:37:04.130] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 4890 ms
+[30Nov2026 16:37:04.294] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing view distance to 6, from 10
+[30Nov2026 16:37:04.303] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing simulation distance to 6, from 0
+[30Nov2026 16:37:04.468] [Render thread/WARN] [io.netty.util.internal.SystemPropertyUtil/]: Unable to parse the boolean system property 'java.net.preferIPv6Addresses':system - using the default value: false
+[30Nov2026 16:37:05.274] [Netty Local Client IO #0/INFO] [net.minecraftforge.network.NetworkHooks/]: Connected to a modded server.
+[30Nov2026 16:37:05.357] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Tester[local:E:b49bfe71] logged in with entity id 207 at (-328.5, 80.0, 74.5)
+[30Nov2026 16:37:05.421] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tester se ha unido a la partida
+[30Nov2026 16:37:06.367] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 2 advancements
+[30Nov2026 16:37:06.378] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] mundo cargado
+[30Nov2026 16:37:08.015] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 2044ms or 40 ticks behind
+[30Nov2026 16:37:13.417] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS armadura completa = 30 (tope del juego) -> 30
+[30Nov2026 16:37:14.872] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 01_bloques_y_espada
+[30Nov2026 16:37:16.877] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 02_armadura
+[30Nov2026 16:37:17.021] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 3 advancements
+[30Nov2026 16:37:19.304] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 03_inventario
+[30Nov2026 16:37:22.317] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 04_crawler_dia
+[30Nov2026 16:37:23.320] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=ninguna jugador=true paso=8 t=339
+[30Nov2026 16:37:25.318] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 05_crawler_noche
+[30Nov2026 16:37:26.821] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 06_crawler_noche_cerca
+[30Nov2026 16:37:27.839] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS agarre (cliente): encuentra la pared -> Spot[wall=BlockPos{x=-335, y=80, z=74}, face=east, toolCenter=(-333.88, 80.55, 74.5)]
+[30Nov2026 16:37:27.844] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS agarre (cliente): cuelga del pico -> StuckToolEntity['Herramienta clavada'/788, l='ServerLevel[world]', x=-333.88, y=80.30, z=74.50]
+[30Nov2026 16:37:30.573] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS agarre (cliente): el cliente ve que cuelgas -> StuckToolEntity['Herramienta clavada'/788, l='ClientLevel', x=-333.88, y=80.30, z=74.50]
+[30Nov2026 16:37:30.574] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 07_agarre_pared
+[30Nov2026 16:37:31.335] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 08_agarre_pared_2
+[30Nov2026 16:37:31.338] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [DEBUG] wallJump servidor pos=(-333.65999999999997, 78.6, 74.5) vel=(0.43979802765375486, 0.62, 0.1500166151705164)
+[30Nov2026 16:37:31.411] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [DEBUG] applyClingJump cliente pos=(-333.65999999999997, 78.6, 74.5) vel=(0.43979802765375486, 0.62, 0.1500166151705164)
+[30Nov2026 16:37:31.479] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS agarre (cliente): salto extra -> y=80.19 base=77
+[30Nov2026 16:37:31.481] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 09_salto_extra
+[30Nov2026 16:37:33.038] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS agarre (cliente): el pico sigue clavado
+[30Nov2026 16:37:33.038] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS agarre (cliente): recuperas el pico -> 1 enderite_pickaxe dano=324
+[30Nov2026 16:37:33.098] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tester ha conseguido el progreso [La Edad de Piedra]
+[30Nov2026 16:37:33.248] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Tester ha conseguido el progreso [La Edad de Piedra]
+[30Nov2026 16:37:33.254] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 21 advancements
+[30Nov2026 16:37:35.014] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tester ha conseguido el progreso [Dulces sueños]
+[30Nov2026 16:37:35.065] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Tester ha conseguido el progreso [Dulces sueños]
+[30Nov2026 16:37:35.065] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 26 advancements
+[30Nov2026 16:37:35.536] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS el jugador esta durmiendo
+[30Nov2026 16:37:40.200] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS dormir te lleva al Limbo -> tras 90 ticks
+[30Nov2026 16:37:40.567] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 10_limbo_cargando
+[30Nov2026 16:37:41.953] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: Tester ha entrado al Limbo en BlockPos{x=-323, y=77, z=71}
+[30Nov2026 16:37:42.073] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 2002ms or 40 ticks behind
+[30Nov2026 16:37:43.315] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=net.minecraft.client.gui.screens.ReceivingLevelScreen jugador=true paso=20 t=739
+[30Nov2026 16:37:46.351] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS el Limbo termina de copiar el mundo -> tras 117 ticks
+[30Nov2026 16:37:49.848] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS en el Limbo
+[30Nov2026 16:37:49.848] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS la cama existe en la copia -> Block{minecraft:red_bed}[facing=north,occupied=false,part=head]
+[30Nov2026 16:37:49.848] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS la casa existe en la copia -> Block{minecraft:dark_oak_planks}
+[30Nov2026 16:37:49.849] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS apareces de pie sobre la cama -> 0.56
+[30Nov2026 16:37:49.849] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS no hay otras entidades en el Limbo -> 0 entidades
+[30Nov2026 16:37:50.862] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 11_limbo_casa
+[30Nov2026 16:37:51.114] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a DUMMY block entity @ BlockPos{x=-381, y=-40, z=30} but found not block entity block Block{minecraft:cave_air} at location
+[30Nov2026 16:37:51.115] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{minecraft:cave_air} but failed at location BlockPos{x=-381, y=-40, z=30}
+[30Nov2026 16:37:51.374] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS no puedes colocar bloques en el Limbo -> Block{minecraft:air}
+[30Nov2026 16:37:51.376] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS no puedes correr
+[30Nov2026 16:37:54.365] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] crawler a 4.0 bloques
+[30Nov2026 16:37:54.465] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS el Crawler aparece en el Limbo -> 1 crawler(s)
+[30Nov2026 16:37:54.611] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 12_limbo_crawler
+[30Nov2026 16:37:54.865] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] a los 0.2 s: crawler a 2.9 bloques (pos -322.5 77.6 74.3, escalando=true, rompiendo=false), vida jugador=20.0
+[30Nov2026 16:37:54.865] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS el Crawler persigue al jugador y entra en la casa -> 2.9 bloques a los 0.2 s
+[30Nov2026 16:37:54.913] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 13_limbo_crawler_tercera
+[30Nov2026 16:37:55.981] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS al amanecer vuelves a tu cama real -> (-322.5, 77.5625, 71.5)
+[30Nov2026 16:37:55.981] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS sube la Pesadilla -> 0 -> 1
+[30Nov2026 16:37:55.982] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS el Crawler desaparece al salir -> 0
+[30Nov2026 16:37:56.091] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Saving and pausing game...
+[30Nov2026 16:37:56.108] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[30Nov2026 16:37:56.168] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:aquaria
+[30Nov2026 16:37:56.173] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[30Nov2026 16:37:56.174] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:limbo
+[30Nov2026 16:37:56.178] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[30Nov2026 16:37:56.180] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:outer_end
+[30Nov2026 16:37:56.181] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:sky
+[30Nov2026 16:37:56.258] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ☠ El Limbo ha dejado su marca en el mundo: Pesadilla 1/5
+[30Nov2026 16:37:56.261] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Los monstruos son más fuertes, tienes más hambre y los zombis rompen puertas.
+[30Nov2026 16:38:00.013] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 14_de_vuelta
+[30Nov2026 16:38:00.013] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS el cliente ya no esta en el Limbo
+[30Nov2026 16:38:00.103] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: Tester ha entrado al Limbo en BlockPos{x=-323, y=77, z=71}
+[30Nov2026 16:38:00.154] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tester ha conseguido el progreso [¡Diamantes!]
+[30Nov2026 16:38:00.283] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Saving and pausing game...
+[30Nov2026 16:38:00.330] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[30Nov2026 16:38:00.355] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:aquaria
+[30Nov2026 16:38:00.357] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[30Nov2026 16:38:00.357] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:limbo
+[30Nov2026 16:38:00.358] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[30Nov2026 16:38:00.359] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:outer_end
+[30Nov2026 16:38:00.359] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:sky
+[30Nov2026 16:38:00.361] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Tester ha conseguido el progreso [¡Diamantes!]
+[30Nov2026 16:38:00.362] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 41 advancements
+[30Nov2026 16:38:03.360] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=ninguna jugador=true paso=29 t=1139
+[30Nov2026 16:38:06.761] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a DUMMY block entity @ BlockPos{x=-448, y=-53, z=75} but found not block entity block Block{minecraft:lava}[level=8] at location
+[30Nov2026 16:38:06.766] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{minecraft:lava}[level=8] but failed at location BlockPos{x=-448, y=-53, z=75}
+[30Nov2026 16:38:06.770] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a DUMMY block entity @ BlockPos{x=-448, y=-48, z=84} but found not block entity block Block{minecraft:lava}[level=8] at location
+[30Nov2026 16:38:06.770] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{minecraft:lava}[level=8] but failed at location BlockPos{x=-448, y=-48, z=84}
+[30Nov2026 16:38:06.770] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a DUMMY block entity @ BlockPos{x=-448, y=-36, z=88} but found not block entity block Block{minecraft:sculk_vein}[down=false,east=true,north=false,south=false,up=false,waterlogged=false,west=false] at location
+[30Nov2026 16:38:06.770] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{minecraft:sculk_vein}[down=false,east=true,north=false,south=false,up=false,waterlogged=false,west=false] but failed at location BlockPos{x=-448, y=-36, z=88}
+[30Nov2026 16:38:07.045] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS segunda entrada al Limbo
+[30Nov2026 16:38:07.047] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tester se ha caído al vacío
+[30Nov2026 16:38:07.080] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Tester se ha caído al vacío
+[30Nov2026 16:38:08.937] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 15_muerte_limbo
+[30Nov2026 16:38:09.124] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Saving and pausing game...
+[30Nov2026 16:38:09.136] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[30Nov2026 16:38:09.161] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:aquaria
+[30Nov2026 16:38:09.167] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[30Nov2026 16:38:09.168] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:limbo
+[30Nov2026 16:38:09.171] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a DUMMY block entity @ BlockPos{x=-463, y=-34, z=62} but found not block entity block Block{minecraft:air} at location
+[30Nov2026 16:38:09.171] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{minecraft:air} but failed at location BlockPos{x=-463, y=-34, z=62}
+[30Nov2026 16:38:09.171] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a DUMMY block entity @ BlockPos{x=-460, y=-34, z=62} but found not block entity block Block{minecraft:air} at location
+[30Nov2026 16:38:09.171] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{minecraft:air} but failed at location BlockPos{x=-460, y=-34, z=62}
+[30Nov2026 16:38:09.171] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a DUMMY block entity @ BlockPos{x=-462, y=-32, z=56} but found not block entity block Block{minecraft:sculk_vein}[down=false,east=false,north=true,south=false,up=false,waterlogged=false,west=true] at location
+[30Nov2026 16:38:09.173] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{minecraft:sculk_vein}[down=false,east=false,north=true,south=false,up=false,waterlogged=false,west=true] but failed at location BlockPos{x=-462, y=-32, z=56}
+[30Nov2026 16:38:09.173] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a DUMMY block entity @ BlockPos{x=-460, y=-32, z=55} but found not block entity block Block{minecraft:air} at location
+[30Nov2026 16:38:09.173] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{minecraft:air} but failed at location BlockPos{x=-460, y=-32, z=55}
+[30Nov2026 16:38:09.174] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[30Nov2026 16:38:09.180] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:outer_end
+[30Nov2026 16:38:09.180] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:sky
+[30Nov2026 16:38:09.226] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ☠ El Limbo ha dejado su marca en el mundo: Pesadilla 2/5
+[30Nov2026 16:38:09.226] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Las arañas envenenan y algunos creepers aparecen cargados.
+[30Nov2026 16:38:09.459] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a DUMMY block entity @ BlockPos{x=-449, y=-42, z=87} but found not block entity block Block{minecraft:air} at location
+[30Nov2026 16:38:09.460] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{minecraft:air} but failed at location BlockPos{x=-449, y=-42, z=87}
+[30Nov2026 16:38:09.460] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a DUMMY block entity @ BlockPos{x=-452, y=-35, z=83} but found not block entity block Block{minecraft:deepslate}[axis=y] at location
+[30Nov2026 16:38:09.460] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{minecraft:deepslate}[axis=y] but failed at location BlockPos{x=-452, y=-35, z=83}
+[30Nov2026 16:38:09.460] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a DUMMY block entity @ BlockPos{x=-456, y=-42, z=82} but found not block entity block Block{minecraft:sculk_vein}[down=false,east=false,north=false,south=true,up=false,waterlogged=false,west=false] at location
+[30Nov2026 16:38:09.460] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{minecraft:sculk_vein}[down=false,east=false,north=false,south=true,up=false,waterlogged=false,west=false] but failed at location BlockPos{x=-456, y=-42, z=82}
+[30Nov2026 16:38:09.460] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a DUMMY block entity @ BlockPos{x=-450, y=-34, z=89} but found not block entity block Block{minecraft:air} at location
+[30Nov2026 16:38:09.461] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{minecraft:air} but failed at location BlockPos{x=-450, y=-34, z=89}
+[30Nov2026 16:38:12.919] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a DUMMY block entity @ BlockPos{x=-462, y=-42, z=0} but found not block entity block Block{minecraft:sculk_vein}[down=true,east=false,north=false,south=false,up=false,waterlogged=false,west=false] at location
+[30Nov2026 16:38:12.920] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{minecraft:sculk_vein}[down=true,east=false,north=false,south=false,up=false,waterlogged=false,west=false] but failed at location BlockPos{x=-462, y=-42, z=0}
+[30Nov2026 16:38:12.920] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a DUMMY block entity @ BlockPos{x=-464, y=-32, z=10} but found not block entity block Block{minecraft:sculk_vein}[down=false,east=false,north=false,south=true,up=false,waterlogged=false,west=true] at location
+[30Nov2026 16:38:12.920] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{minecraft:sculk_vein}[down=false,east=false,north=false,south=true,up=false,waterlogged=false,west=true] but failed at location BlockPos{x=-464, y=-32, z=10}
+[30Nov2026 16:38:12.920] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a DUMMY block entity @ BlockPos{x=-462, y=-49, z=8} but found not block entity block Block{minecraft:air} at location
+[30Nov2026 16:38:12.920] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{minecraft:air} but failed at location BlockPos{x=-462, y=-49, z=8}
+[30Nov2026 16:38:12.920] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a DUMMY block entity @ BlockPos{x=-460, y=-48, z=9} but found not block entity block Block{minecraft:air} at location
+[30Nov2026 16:38:12.920] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{minecraft:air} but failed at location BlockPos{x=-460, y=-48, z=9}
+[30Nov2026 16:38:12.920] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a DUMMY block entity @ BlockPos{x=-459, y=-48, z=8} but found not block entity block Block{minecraft:air} at location
+[30Nov2026 16:38:12.920] [Server thread/WARN] [net.minecraft.world.level.chunk.LevelChunk/]: Tried to load a block entity for block Block{minecraft:air} but failed at location BlockPos{x=-459, y=-48, z=8}
+[30Nov2026 16:38:13.022] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS al morir en el Limbo pierdes tus cosas -> vacio=true nivel=0
+[30Nov2026 16:38:13.022] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS y apareces en el mundo real -> minecraft:overworld
+[30Nov2026 16:38:14.953] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 16_tras_morir
+[30Nov2026 16:38:16.919] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS robot: la hotbar se sustituye por los brazos
+[30Nov2026 16:38:16.919] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS robot azul: mas velocidad -> 0.150
+[30Nov2026 16:38:16.920] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 17_robot_primera_persona
+[30Nov2026 16:38:18.422] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 18_robot_tercera_persona
+[30Nov2026 16:38:19.708] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 19_motosierra
+[30Nov2026 16:38:20.082] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tester ha conseguido el progreso [Monster Hunter]
+[30Nov2026 16:38:20.085] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Tester ha conseguido el progreso [Monster Hunter]
+[30Nov2026 16:38:20.166] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 67 advancements
+[30Nov2026 16:38:20.434] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS motosierra (clic izquierdo de verdad): hace dano -> vida=0.0
+[30Nov2026 16:38:20.435] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS con brazos no usas la espada de la hotbar
+[30Nov2026 16:38:20.770] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 20_cohetes
+[30Nov2026 16:38:20.786] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS lanzacohetes (clic derecho de verdad): dispara 3 -> municion=27
+[30Nov2026 16:38:22.055] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 21_inventario_robot
+[30Nov2026 16:38:22.084] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tester ha conseguido el progreso [La Edad de Hierro]
+[30Nov2026 16:38:22.119] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Tester ha conseguido el progreso [La Edad de Hierro]
+[30Nov2026 16:38:22.120] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 103 advancements
+[30Nov2026 16:38:23.327] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=com.xpeak.snowsmc.client.EngineeringTableScreen jugador=true paso=41 t=1539
+[30Nov2026 16:38:24.558] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS la Mesa de ingenieria se abre -> EngineeringTableScreen
+[30Nov2026 16:38:24.558] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 22_mesa_ingenieria
+[30Nov2026 16:38:27.027] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS arenas movedizas: te hundes -> hundido=1.72
+[30Nov2026 16:38:27.028] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 23_arenas_movedizas
+[30Nov2026 16:38:27.808] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 24_arenas_movedizas_fuera
+[30Nov2026 16:38:29.782] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS arenas movedizas: manteniendo saltar sales -> y 75.00 -> 76.94
+[30Nov2026 16:38:30.698] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 25_iman_atrayendo
+[30Nov2026 16:38:33.199] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 26_iman
+[30Nov2026 16:38:33.200] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS iman: los objetos llegan al iman -> 5/5
+[30Nov2026 16:38:34.193] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS agarre: colgado otra vez -> StuckToolEntity['Herramienta clavada'/1175, l='ClientLevel', x=-333.88, y=80.30, z=74.50]
+[30Nov2026 16:38:34.248] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] tecla saltar t=1 y=78.60 vel=(0.0, -0.0784000015258789, 0.0) vehiculo=StuckToolEntity['Herramienta clavada'/1175, l='ClientLevel', x=-333.88, y=80.30, z=74.50]
+[30Nov2026 16:38:34.249] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [DEBUG] wallJump servidor pos=(-333.65999999999997, 78.6, 74.5) vel=(0.18000000000000002, 0.62, -0.3)
+[30Nov2026 16:38:34.300] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [DEBUG] applyClingJump cliente pos=(-333.65999999999997, 78.6, 74.5) vel=(0.18000000000000002, 0.62, -0.3)
+[30Nov2026 16:38:34.302] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [DEBUG] salto anulado, se vuelve a aplicar pos=(-333.65999999999997, 78.6, 74.5) vel=(0.0, -0.0784000015258789, 0.0)
+[30Nov2026 16:38:34.302] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] tecla saltar t=2 y=78.60 vel=(0.18000000000000002, 0.62, -0.3) vehiculo=null
+[30Nov2026 16:38:34.353] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] tecla saltar t=3 y=79.22 vel=(0.1638000047206879, 0.5292000102996827, -0.2730000078678131) vehiculo=null
+[30Nov2026 16:38:34.401] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] tras soltar t=1 y=79.75 vel=(0.14905800859165208, 0.44021601866149923, -0.24843001431942005) vehiculo=null
+[30Nov2026 16:38:34.451] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] tras soltar t=2 y=80.19 vel=(0.13564279172760524, 0.35301170515884456, -0.22607131954600865) vehiculo=null
+[30Nov2026 16:38:34.505] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] tras soltar t=3 y=80.54 vel=(0.12343494402949455, 0.26755147626295267, -0.20572490671582416) vehiculo=null
+[30Nov2026 16:38:34.560] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] tras soltar t=4 y=80.81 vel=(0.11232580230405027, 0.18380045031495412, -0.1872096705067504) vehiculo=null
+[30Nov2026 16:38:34.609] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] tras soltar t=5 y=80.99 vel=(0.10221648304254714, 0.1017244432884915, -0.17036080507091186) vehiculo=null
+[30Nov2026 16:38:34.609] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS agarre: SALTAS pulsando la tecla de saltar -> vehiculo=null y 78.60 -> 80.99
+[30Nov2026 16:38:38.428] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 27_arpon_tirando
+[30Nov2026 16:38:40.138] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 103 advancements
+[30Nov2026 16:38:40.176] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS arpon (clic derecho de verdad): te arrastra hasta donde se clava -> x -335.5 -> -315.3
+[30Nov2026 16:38:42.682] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 28_exobrazo
+[30Nov2026 16:38:42.684] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS exobrazo (clic izquierdo de verdad): rayo continuo que dana -> vida 28.0 -> 16.9
+[30Nov2026 16:38:43.194] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 29_exobrazo_tercera
+[30Nov2026 16:38:43.197] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS exobrazo: gasta energia -> energia=565
+[30Nov2026 16:38:43.342] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=ninguna jugador=true paso=58 t=1939
+[30Nov2026 16:38:45.196] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 30_lanzallamas
+[30Nov2026 16:38:45.691] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS lanzallamas (clic izquierdo de verdad): quema -> vida 28.0 -> 11.8
+[30Nov2026 16:38:47.292] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS catapulta (clic derecho de verdad): agarras el bloque -> Block{minecraft:oak_log}[axis=y]
+[30Nov2026 16:38:47.292] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 31_catapulta_agarra
+[30Nov2026 16:38:47.912] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 32_catapulta_tercera
+[30Nov2026 16:38:50.248] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS catapulta: lanzas el bloque y hace mucho dano -> vida 28.0 -> 14.1
+[30Nov2026 16:38:50.249] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS catapulta: el bloque se convierte en drop -> 1 drop(s)
+[30Nov2026 16:38:52.984] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS portales (clic de verdad): dos portales emparejados -> 2 portales
+[30Nov2026 16:38:53.518] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 33_portales
+[30Nov2026 16:38:54.351] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS portales: entras por uno y sales por el otro -> x -334.5 -> -315.5 (portal de salida en x=-316)
+[30Nov2026 16:38:54.748] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 34_portal_cruzado
+[30Nov2026 16:38:54.841] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 114 advancements
+[30Nov2026 16:38:56.460] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS ilusiones (Mayus + clic de verdad): se abre el menu de bloques -> IllusionScreen
+[30Nov2026 16:38:56.460] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 35_menu_ilusiones
+[30Nov2026 16:38:56.461] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS ilusiones: el menu muestra los bloques de tu inventario con su boton Generar -> 1 bloques
+[30Nov2026 16:38:56.935] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS ilusiones: el menu se cierra al pulsar Generar
+[30Nov2026 16:38:58.661] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS ilusiones (clic de verdad): crea el bloque elegido -> Block{snowsmc:illusion_block} / Block{snowsmc:illusion_block} imita Block{minecraft:oak_planks}
+[30Nov2026 16:38:59.050] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 36_ilusion
+[30Nov2026 16:39:00.551] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS ilusiones: el bloque ilusorio se atraviesa (no-clip) -> x -335.5 -> -326.2 (ilusion en x=-334)
+[30Nov2026 16:39:03.035] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS mesa: pagina de los brazos nuevos
+[30Nov2026 16:39:03.035] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 37_mesa_brazos
+[30Nov2026 16:39:03.299] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 38_mesa_municion
+[30Nov2026 16:39:03.343] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=ninguna jugador=true paso=93 t=2339
+[30Nov2026 16:39:08.797] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS animales (lote 1): el cliente los ve -> 15/12
+[30Nov2026 16:39:08.797] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 40_animales_1
+[30Nov2026 16:39:12.293] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS animales (lote 2): el cliente los ve -> 15/12
+[30Nov2026 16:39:12.294] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 40_animales_2
+[30Nov2026 16:39:15.797] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS animales (lote 3): el cliente los ve -> 15/12
+[30Nov2026 16:39:15.798] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 40_animales_3
+[30Nov2026 16:39:19.265] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS animales (lote 4): el cliente los ve -> 16/12
+[30Nov2026 16:39:19.266] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 40_animales_4
+[30Nov2026 16:39:22.792] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS animales (lote 5): el cliente los ve -> 16/12
+[30Nov2026 16:39:22.792] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 40_animales_5
+[30Nov2026 16:39:23.350] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=ninguna jugador=true paso=102 t=2739
+[30Nov2026 16:39:26.297] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS animales (lote 6): el cliente los ve -> 15/12
+[30Nov2026 16:39:26.297] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 40_animales_6
+[30Nov2026 16:39:29.800] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS animales (lote 7): el cliente los ve -> 15/12
+[30Nov2026 16:39:29.801] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 40_animales_7
+[30Nov2026 16:39:33.290] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS animales (lote 8): el cliente los ve -> 15/12
+[30Nov2026 16:39:33.291] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 40_animales_8
+[30Nov2026 16:39:36.797] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS animales (lote 9): el cliente los ve -> 17/12
+[30Nov2026 16:39:36.798] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 40_animales_9
+[30Nov2026 16:39:40.292] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS animales (lote 10): el cliente los ve -> 10/7
+[30Nov2026 16:39:40.293] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 40_animales_10
+[30Nov2026 16:39:42.293] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS inventario: equipo y gemas nuevos
+[30Nov2026 16:39:42.294] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 41_inventario_equipo
+[30Nov2026 16:39:43.284] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 42_inventario_amuletos_comida_bloques
+[30Nov2026 16:39:43.339] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=ninguna jugador=true paso=108 t=3139
+[30Nov2026 16:39:44.790] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS armadura de copper puesta
+[30Nov2026 16:39:44.790] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 43_armadura_copper
+[30Nov2026 16:39:46.270] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS armadura de amethyst puesta
+[30Nov2026 16:39:46.270] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 43_armadura_amethyst
+[30Nov2026 16:39:47.780] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS armadura de emerald puesta
+[30Nov2026 16:39:47.781] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 43_armadura_emerald
+[30Nov2026 16:39:52.293] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 44a_dialogo_mineralogo
+[30Nov2026 16:39:54.596] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS mineralogo: se abre su ventana de tratos -> tratos=2
+[30Nov2026 16:39:54.596] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 44_tratos_mineralogo
+[30Nov2026 16:39:54.598] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tester ha conseguido el progreso [Mejores amigos para siempre]
+[30Nov2026 16:39:54.669] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Tester ha conseguido el progreso [Mejores amigos para siempre]
+[30Nov2026 16:39:54.670] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 117 advancements
+[30Nov2026 16:39:57.096] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS elefante: montas al hacer clic con la mano vacia -> vehiculo=SnowAnimal['Elefante'/1524, l='ClientLevel', x=-328.50, y=107.00, z=35.50]
+[30Nov2026 16:39:57.701] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 45_montando_elefante
+[30Nov2026 16:39:58.179] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS elefante: se maneja hacia delante -> 10.5 bloques
+[30Nov2026 16:40:00.443] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 46_gas_toxico
+[30Nov2026 16:40:01.666] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS gas toxico (clic izquierdo de verdad): envenena -> vida 0.0
+[30Nov2026 16:40:03.318] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=ninguna jugador=true paso=121 t=3539
+[30Nov2026 16:40:03.487] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 117 advancements
+[30Nov2026 16:40:07.187] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 47_estructura_swamp_village
+[30Nov2026 16:40:07.187] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] estructura swamp_village en -169, 122, 234
+[30Nov2026 16:40:12.678] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 47_estructura_monkey_temple
+[30Nov2026 16:40:12.680] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] estructura monkey_temple en -79, 122, 234
+[30Nov2026 16:40:18.190] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 47_estructura_safari_camp
+[30Nov2026 16:40:18.191] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] estructura safari_camp en 11, 122, 234
+[30Nov2026 16:40:23.344] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=ninguna jugador=true paso=121 t=3939
+[30Nov2026 16:40:23.675] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 47_estructura_crow_tower
+[30Nov2026 16:40:23.676] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] estructura crow_tower en 101, 122, 234
+[30Nov2026 16:40:24.410] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 117 advancements
+[30Nov2026 16:40:29.195] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 47_estructura_onyx_forge
+[30Nov2026 16:40:29.195] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] estructura onyx_forge en 191, 122, 234
+[30Nov2026 16:40:34.666] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 47_estructura_ash_altar
+[30Nov2026 16:40:34.667] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] estructura ash_altar en 281, 122, 234
+[30Nov2026 16:40:40.198] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 47_estructura_void_temple
+[30Nov2026 16:40:40.199] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] estructura void_temple en 371, 122, 234
+[30Nov2026 16:40:41.342] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 117 advancements
+[30Nov2026 16:40:43.350] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=ninguna jugador=true paso=121 t=4339
+[30Nov2026 16:40:45.681] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 47_estructura_obsidian_needle
+[30Nov2026 16:40:45.681] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] estructura obsidian_needle en 461, 122, 234
+[30Nov2026 16:40:46.461] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tester ha conseguido el progreso [¿Se acabó?]
+[30Nov2026 16:40:46.561] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Tester ha conseguido el progreso [¿Se acabó?]
+[30Nov2026 16:40:46.563] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 126 advancements
+[30Nov2026 16:40:56.194] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS End: star_ruins en su bioma nuevo -> 1432, 58, 1544 bioma snowsmc:end_gardens / cliente ve snowsmc:end_gardens
+[30Nov2026 16:40:56.196] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 48_end_star_ruins
+[30Nov2026 16:41:03.323] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=ninguna jugador=true paso=124 t=4739
+[30Nov2026 16:41:06.669] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS End: crystal_observatory en su bioma nuevo -> 2568, 63, 1864 bioma snowsmc:crystal_forest / cliente ve snowsmc:crystal_forest
+[30Nov2026 16:41:06.669] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 48_end_crystal_observatory
+[30Nov2026 16:41:10.149] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 126 advancements
+[30Nov2026 16:41:12.710] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 50_jefes_1
+[30Nov2026 16:41:16.708] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 50_jefes_2
+[30Nov2026 16:41:20.728] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 50_jefes_3
+[30Nov2026 16:41:22.326] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 51_jefe_ataque_anillo_de_fuego
+[30Nov2026 16:41:23.387] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=ninguna jugador=true paso=204 t=5139
+[30Nov2026 16:41:23.514] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 51_jefe_ataque_estallido_de_esporas
+[30Nov2026 16:41:25.122] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 51_jefe_ataque_picos_de_hielo
+[30Nov2026 16:41:29.672] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 3500ms or 70 ticks behind
+[30Nov2026 16:41:37.301] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS bioma autumn_forest: se puede visitar -> -416, 64, -288 -> snowsmc:autumn_forest / cliente ve snowsmc:autumn_forest
+[30Nov2026 16:41:37.305] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 52_bioma_autumn_forest
+[30Nov2026 16:41:43.368] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=ninguna jugador=true paso=207 t=5539
+[30Nov2026 16:41:46.843] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 2172ms or 43 ticks behind
+[30Nov2026 16:41:53.704] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS bioma salt_flats: se puede visitar -> 2064, 64, -1152 -> snowsmc:salt_flats / cliente ve snowsmc:salt_flats
+[30Nov2026 16:41:53.704] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 52_bioma_salt_flats
+[30Nov2026 16:42:03.379] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=ninguna jugador=true paso=208 t=5939
+[30Nov2026 16:42:07.646] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS bioma fungal_grove: se puede visitar -> -1344, 64, -80 -> minecraft:lush_caves / cliente ve snowsmc:fungal_grove
+[30Nov2026 16:42:07.648] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 52_bioma_fungal_grove
+[30Nov2026 16:42:19.966] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 11845ms or 236 ticks behind
+[30Nov2026 16:42:23.384] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=ninguna jugador=true paso=208 t=6339
+[30Nov2026 16:42:27.532] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS bioma glacier: se puede visitar -> -3488, 64, -3600 -> snowsmc:glacier / cliente ve snowsmc:glacier
+[30Nov2026 16:42:27.536] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 52_bioma_glacier
+[30Nov2026 16:42:41.613] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS bioma volcanic_highlands: se puede visitar -> 1248, 64, 48 -> snowsmc:volcanic_highlands / cliente ve snowsmc:volcanic_highlands
+[30Nov2026 16:42:41.613] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 52_bioma_volcanic_highlands
+[30Nov2026 16:42:43.377] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=ninguna jugador=true paso=207 t=6739
+[30Nov2026 16:42:44.059] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tester ha conseguido el progreso [El Umbral]
+[30Nov2026 16:42:44.059] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tester ha conseguido el progreso [Plus ultra]
+[30Nov2026 16:42:44.119] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Saving and pausing game...
+[30Nov2026 16:42:44.125] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[30Nov2026 16:42:44.162] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Tester ha conseguido el progreso [El Umbral]
+[30Nov2026 16:42:44.163] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Tester ha conseguido el progreso [Plus ultra]
+[30Nov2026 16:42:44.163] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 148 advancements
+[30Nov2026 16:42:44.183] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:aquaria
+[30Nov2026 16:42:44.188] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[30Nov2026 16:42:44.189] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:limbo
+[30Nov2026 16:42:44.190] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[30Nov2026 16:42:44.191] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:outer_end
+[30Nov2026 16:42:44.192] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:sky
+[30Nov2026 16:42:51.620] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS bioma blood_wastes: se puede visitar -> 0, 64, 48 -> snowsmc:blood_wastes / cliente ve snowsmc:blood_wastes
+[30Nov2026 16:42:51.620] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 52_bioma_blood_wastes
+[30Nov2026 16:43:01.639] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS bioma ash_plains: se puede visitar -> -96, 64, -16 -> snowsmc:ash_plains / cliente ve snowsmc:ash_plains
+[30Nov2026 16:43:01.640] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 52_bioma_ash_plains
+[30Nov2026 16:43:03.374] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=ninguna jugador=true paso=207 t=7139
+[30Nov2026 16:43:07.917] [Render thread/WARN] [net.minecraft.client.multiplayer.ClientPacketListener/]: Received passengers for unknown entity
+[30Nov2026 16:43:08.324] [Render thread/WARN] [net.minecraft.client.multiplayer.ClientPacketListener/]: Received passengers for unknown entity
+[30Nov2026 16:43:11.636] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS bioma spore_jungle: se puede visitar -> -384, 64, -192 -> snowsmc:spore_jungle / cliente ve snowsmc:spore_jungle
+[30Nov2026 16:43:11.637] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 52_bioma_spore_jungle
+[30Nov2026 16:43:15.159] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 2487ms or 49 ticks behind
+[30Nov2026 16:43:15.816] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 148 advancements
+[30Nov2026 16:43:23.390] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=ninguna jugador=true paso=211 t=7539
+[30Nov2026 16:43:24.641] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 53_estructura_ember_citadel
+[30Nov2026 16:43:24.642] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS estructura ember_citadel: se ve a su jefe -> ember_lord
+[30Nov2026 16:43:27.879] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 148 advancements
+[30Nov2026 16:43:30.609] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 53_estructura_blood_sanctum
+[30Nov2026 16:43:30.610] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS estructura blood_sanctum: se ve a su jefe -> blood_queen
+[30Nov2026 16:43:33.324] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 2152ms or 43 ticks behind
+[30Nov2026 16:43:34.048] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 148 advancements
+[30Nov2026 16:43:36.620] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 53_estructura_ash_ruins
+[30Nov2026 16:43:36.620] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS estructura ash_ruins: se ve a su jefe -> ash_colossus
+[30Nov2026 16:43:42.621] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 53_estructura_soul_cathedral
+[30Nov2026 16:43:42.622] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS estructura soul_cathedral: se ve a su jefe -> soul_reaper
+[30Nov2026 16:43:43.405] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=ninguna jugador=true paso=211 t=7939
+[30Nov2026 16:43:48.618] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 53_estructura_bone_ossuary
+[30Nov2026 16:43:48.618] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS estructura bone_ossuary: se ve a su jefe -> bone_king
+[30Nov2026 16:43:51.188] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 2016ms or 40 ticks behind
+[30Nov2026 16:43:54.651] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 53_estructura_spore_hive
+[30Nov2026 16:43:54.652] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS estructura spore_hive: se ve a su jefe -> spore_mother
+[30Nov2026 16:44:00.664] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 53_estructura_frost_fortress
+[30Nov2026 16:44:00.664] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS estructura frost_fortress: se ve a su jefe -> glacier_titan
+[30Nov2026 16:44:02.112] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 148 advancements
+[30Nov2026 16:44:03.405] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=ninguna jugador=true paso=211 t=8339
+[30Nov2026 16:44:06.663] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 53_estructura_volcano_caldera
+[30Nov2026 16:44:06.664] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS estructura volcano_caldera: se ve a su jefe -> magma_wyrm
+[30Nov2026 16:44:12.651] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 53_estructura_ancient_grove
+[30Nov2026 16:44:12.653] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS estructura ancient_grove: se ve a su jefe -> autumn_guardian
+[30Nov2026 16:44:18.651] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 53_estructura_salt_pyramid
+[30Nov2026 16:44:18.651] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS estructura salt_pyramid: se ve a su jefe -> salt_pharaoh
+[30Nov2026 16:44:23.403] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=ninguna jugador=true paso=211 t=8739
+[30Nov2026 16:44:24.647] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 53_estructura_threshold_citadel
+[30Nov2026 16:44:26.902] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 54_portal_umbral_vacio
+[30Nov2026 16:44:26.962] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Las seis gemas brillan... pero el portal sigue sellado. Falta la Llave Umbral en su cerradura.
+[30Nov2026 16:44:26.963] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Las seis gemas brillan... ¡El portal hacia The Outer End se ha abierto!
+[30Nov2026 16:44:28.407] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS portal del Umbral: se abre en la ciudadela
+[30Nov2026 16:44:28.407] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 55_portal_umbral_abierto
+[30Nov2026 16:44:29.077] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tester ha alcanzado el objetivo [Más allá del final]
+[30Nov2026 16:44:29.227] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Saving and pausing game...
+[30Nov2026 16:44:29.230] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[30Nov2026 16:44:29.239] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Tester ha alcanzado el objetivo [Más allá del final]
+[30Nov2026 16:44:29.239] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 152 advancements
+[30Nov2026 16:44:29.239] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:aquaria
+[30Nov2026 16:44:29.240] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[30Nov2026 16:44:29.241] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:limbo
+[30Nov2026 16:44:29.242] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[30Nov2026 16:44:29.243] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:outer_end
+[30Nov2026 16:44:29.251] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:sky
+[30Nov2026 16:44:31.879] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS se entra en The Outer End -> snowsmc:outer_end
+[30Nov2026 16:44:33.889] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 56_outer_end_isla
+[30Nov2026 16:44:41.374] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 57_voidborn_aparece
+[30Nov2026 16:44:43.381] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=ninguna jugador=true paso=220 t=9139
+[30Nov2026 16:44:48.364] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS The Voidborn One aparece en la isla
+[30Nov2026 16:44:48.365] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 58_voidborn
+[30Nov2026 16:44:50.070] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 59_voidborn_ataque_lluvia_del_vacio
+[30Nov2026 16:44:51.776] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 59_voidborn_ataque_barrido_de_rayos
+[30Nov2026 16:44:53.482] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 59_voidborn_ataque_agujero_negro
+[30Nov2026 16:44:56.460] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 59_voidborn_ataque_nova_del_vacio
+[30Nov2026 16:45:03.374] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=ninguna jugador=true paso=225 t=9539
+[30Nov2026 16:45:04.210] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS The Voidborn One: fase 2 con cristales -> 6 cristales
+[30Nov2026 16:45:04.211] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 60_voidborn_fase2_cristales
+[30Nov2026 16:45:10.468] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 61_voidborn_fase_final
+[30Nov2026 16:45:13.479] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 62_voidborn_muere
+[30Nov2026 16:45:18.428] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Un portal ha aparecido en el altar. Crúzalo para volver a casa.
+[30Nov2026 16:45:21.474] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS al vencer a The Voidborn One aparece el portal de vuelta
+[30Nov2026 16:45:21.474] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 63_portal_de_vuelta
+[30Nov2026 16:45:21.572] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Saving and pausing game...
+[30Nov2026 16:45:21.575] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[30Nov2026 16:45:21.582] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:aquaria
+[30Nov2026 16:45:21.583] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[30Nov2026 16:45:21.583] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:limbo
+[30Nov2026 16:45:21.584] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[30Nov2026 16:45:21.584] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:outer_end
+[30Nov2026 16:45:21.586] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:sky
+[30Nov2026 16:45:23.383] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=com.xpeak.snowsmc.client.EndingScreen jugador=true paso=230 t=9939
+[30Nov2026 16:45:27.466] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS se ve el final (creditos) -> EndingScreen
+[30Nov2026 16:45:27.467] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 64_final_creditos
+[30Nov2026 16:45:35.472] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 65_final_creditos_2
+[30Nov2026 16:45:35.473] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS vuelves a casa tras el final -> minecraft:overworld
+[30Nov2026 16:45:38.644] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 66_brazo_tesla
+[30Nov2026 16:45:40.131] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS brazo Tesla (clic izquierdo de verdad): rayo en cadena -> 3 zombis heridos
+[30Nov2026 16:45:42.116] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 67_brazo_taladro
+[30Nov2026 16:45:42.610] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS brazo taladro (clic derecho de verdad): pica la pared -> 9 bloques picados
+[30Nov2026 16:45:43.374] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=ninguna jugador=true paso=239 t=10339
+[30Nov2026 16:45:45.112] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 68_brazo_criogenico
+[30Nov2026 16:45:45.602] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS brazo criogenico (clic izquierdo de verdad): congela
+[30Nov2026 16:45:46.607] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 69_brazo_escudo
+[30Nov2026 16:45:46.607] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS brazo escudo (clic derecho de verdad): resistencia
+[30Nov2026 16:45:49.043] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 70_brazo_gravitatorio
+[30Nov2026 16:45:49.505] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS brazo gravitatorio (clic de verdad): levanta al cerdo -> altura 0.6
+[30Nov2026 16:45:51.679] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 71_brazos_tesla_y_taladro
+[30Nov2026 16:45:52.649] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 72_brazos_criogenico_y_escudo
+[30Nov2026 16:45:53.652] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 73_brazo_gravitatorio_modelo
+[30Nov2026 16:45:56.682] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 74_criaturas_nuevas_1
+[30Nov2026 16:45:59.669] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 74_criaturas_nuevas_2
+[30Nov2026 16:46:02.676] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 74_criaturas_nuevas_3
+[30Nov2026 16:46:03.356] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=ninguna jugador=true paso=253 t=10739
+[30Nov2026 16:46:05.651] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 74_criaturas_nuevas_4
+[30Nov2026 16:46:08.660] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 74_criaturas_nuevas_5
+[30Nov2026 16:46:11.648] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 74_criaturas_nuevas_6
+[30Nov2026 16:46:14.670] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS barra de sed: el cliente sabe la sed (13) -> sed=13
+[30Nov2026 16:46:14.670] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS barra de sed: se dibuja encima del hambre -> 2363 veces
+[30Nov2026 16:46:14.670] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 75_barra_de_sed
+[30Nov2026 16:46:16.083] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 76_bebiendo_agua_purificada
+[30Nov2026 16:46:16.840] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 166 advancements
+[30Nov2026 16:46:17.316] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS beber agua purificada de verdad (clic derecho): 13 -> 19 -> sed=19
+[30Nov2026 16:46:19.915] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS bebida energetica: llena la sed y da velocidad -> sed=20 velocidad=true
+[30Nov2026 16:46:21.473] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 77_bebiendo_tercera_persona
+[30Nov2026 16:46:23.392] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=net.minecraft.client.gui.screens.inventory.FurnaceScreen jugador=true paso=309 t=11139
+[30Nov2026 16:46:24.494] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 78_horno_purificando_agua
+[30Nov2026 16:46:33.487] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS en el horno el agua se purifica
+[30Nov2026 16:46:36.058] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS sin antorcha, la cueva esta a oscuras -> luz=0
+[30Nov2026 16:46:36.059] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 79_cueva_sin_antorcha
+[30Nov2026 16:46:37.502] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS con la antorcha en la mano, alumbras -> luz=14 fuentes=1
+[30Nov2026 16:46:37.503] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS la luz llega a los alrededores -> a 4 bloques: 10
+[30Nov2026 16:46:37.503] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 80_antorcha_en_la_mano
+[30Nov2026 16:46:38.469] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 81_antorcha_en_la_mano_tercera_persona
+[30Nov2026 16:46:39.725] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS un farol en la otra mano tambien alumbra -> luz=15
+[30Nov2026 16:46:39.725] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 82_farol_en_la_otra_mano
+[30Nov2026 16:46:41.000] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS al guardar la luz, vuelve la oscuridad -> luz=0
+[30Nov2026 16:46:41.218] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS animaciones nuevas en jugadores, monstruos y animales -> [zombie, husk, skeleton, wither_skeleton, creeper, cow, mooshroom, pig, chicken, villager, wandering_trader, witch, pillager, vindicator, evoker, illusioner, piglin, piglin_brute, zombified_piglin, zombie_villager, drowned, drowned_outer, stray, stray_clothes, enderman, spider, cave_spider, iron_golem, wolf, sheep, sheep_fur, polar_bear, goat, horse, player_default, player_slim]
+[30Nov2026 16:46:41.219] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS el zombi anda tambaleandose
+[30Nov2026 16:46:41.219] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS las gallinas tienen animacion nueva
+[30Nov2026 16:46:41.219] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS el jugador tiene animaciones nuevas
+[30Nov2026 16:46:43.360] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=ninguna jugador=true paso=318 t=11539
+[30Nov2026 16:46:45.730] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 83_animaciones_granja
+[30Nov2026 16:46:49.201] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 84_animaciones_granja_2
+[30Nov2026 16:46:50.830] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 85_correr_inclinado
+[30Nov2026 16:46:50.831] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS al correr el jugador se inclina hacia delante -> corriendo=true
+[30Nov2026 16:46:51.028] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 86_saltar
+[30Nov2026 16:46:53.119] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 166 advancements
+[30Nov2026 16:46:55.028] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: Escena nether para Tester
+[30Nov2026 16:46:55.092] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS escena nether: empieza sola la primera vez -> 0, 53, 0 camino=5
+[30Nov2026 16:46:57.462] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 87_escena_nether_1
+[30Nov2026 16:47:01.477] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 87_escena_nether_2
+[30Nov2026 16:47:02.282] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS escena nether: al saltarla vuelve todo a la normalidad -> camara=true gui=true vista=true
+[30Nov2026 16:47:03.391] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=ninguna jugador=true paso=331 t=11939
+[30Nov2026 16:47:03.437] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: Escena nether_fortress para Tester
+[30Nov2026 16:47:03.492] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS escena nether_fortress: empieza sola la primera vez -> 114, 54, 10 camino=2
+[30Nov2026 16:47:03.536] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tester ha conseguido el progreso [Una terrible fortaleza]
+[30Nov2026 16:47:03.559] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Tester ha conseguido el progreso [Una terrible fortaleza]
+[30Nov2026 16:47:03.627] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 168 advancements
+[30Nov2026 16:47:05.868] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 87_escena_nether_fortress_1
+[30Nov2026 16:47:09.869] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 87_escena_nether_fortress_2
+[30Nov2026 16:47:10.663] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS escena nether_fortress: al saltarla vuelve todo a la normalidad -> camara=true gui=true vista=true
+[30Nov2026 16:47:12.402] [Server thread/INFO] [net.minecraft.world.level.dimension.end.EndDragonFight/]: Scanning for legacy world dragon fight...
+[30Nov2026 16:47:12.406] [Server thread/INFO] [net.minecraft.world.level.dimension.end.EndDragonFight/]: Found that the dragon has not yet been killed in this world.
+[30Nov2026 16:47:13.732] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: Escena end para Tester
+[30Nov2026 16:47:13.782] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS escena end: empieza sola la primera vez ->  camino=4
+[30Nov2026 16:47:16.159] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 87_escena_end_1
+[30Nov2026 16:47:20.168] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 87_escena_end_2
+[30Nov2026 16:47:20.971] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS escena end: al saltarla vuelve todo a la normalidad -> camara=true gui=true vista=true
+[30Nov2026 16:47:21.677] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Saving and pausing game...
+[30Nov2026 16:47:21.681] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[30Nov2026 16:47:21.689] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:aquaria
+[30Nov2026 16:47:21.691] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[30Nov2026 16:47:21.692] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:limbo
+[30Nov2026 16:47:21.693] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[30Nov2026 16:47:21.694] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:outer_end
+[30Nov2026 16:47:21.697] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:sky
+[30Nov2026 16:47:23.077] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: Escena outer_end para Tester
+[30Nov2026 16:47:23.122] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS escena outer_end: empieza sola la primera vez ->  camino=5
+[30Nov2026 16:47:23.355] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=com.xpeak.snowsmc.client.scene.SceneScreen jugador=true paso=332 t=12339
+[30Nov2026 16:47:25.493] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 87_escena_outer_end_1
+[30Nov2026 16:47:33.010] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 87_escena_outer_end_2
+[30Nov2026 16:47:33.812] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS escena outer_end: al saltarla vuelve todo a la normalidad -> camara=true gui=true vista=true
+[30Nov2026 16:47:35.468] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 168 advancements
+[30Nov2026 16:47:35.521] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: Escena ancient_city para Tester
+[30Nov2026 16:47:35.746] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS escena ancient_city: empieza sola la primera vez -> -643, -22, 429 camino=4
+[30Nov2026 16:47:38.130] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 87_escena_ancient_city_1
+[30Nov2026 16:47:42.164] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 87_escena_ancient_city_2
+[30Nov2026 16:47:42.974] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS escena ancient_city: al saltarla vuelve todo a la normalidad -> camara=true gui=true vista=true
+[30Nov2026 16:47:43.393] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=ninguna jugador=true paso=330 t=12739
+[30Nov2026 16:47:44.682] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: Escena trial_chamber para Tester
+[30Nov2026 16:47:44.697] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS escena trial_chamber: empieza sola la primera vez -> 98, -21, 102 camino=2
+[30Nov2026 16:47:47.099] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 87_escena_trial_chamber_1
+[30Nov2026 16:47:51.092] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 87_escena_trial_chamber_2
+[30Nov2026 16:47:51.906] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS escena trial_chamber: al saltarla vuelve todo a la normalidad -> camara=true gui=true vista=true
+[30Nov2026 16:47:53.181] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Saving and pausing game...
+[30Nov2026 16:47:53.184] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[30Nov2026 16:47:53.191] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:aquaria
+[30Nov2026 16:47:53.192] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[30Nov2026 16:47:53.193] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:limbo
+[30Nov2026 16:47:53.194] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[30Nov2026 16:47:53.196] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:outer_end
+[30Nov2026 16:47:53.196] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:sky
+[30Nov2026 16:48:02.890] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS las escenas no se repiten (vuelta al Nether) -> ultima=TRIAL_CHAMBER
+[30Nov2026 16:48:02.971] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Saving and pausing game...
+[30Nov2026 16:48:02.974] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[30Nov2026 16:48:02.981] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:aquaria
+[30Nov2026 16:48:02.982] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[30Nov2026 16:48:02.983] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:limbo
+[30Nov2026 16:48:02.984] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[30Nov2026 16:48:02.984] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:outer_end
+[30Nov2026 16:48:02.985] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:sky
+[30Nov2026 16:48:03.388] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=ninguna jugador=true paso=352 t=13139
+[30Nov2026 16:48:07.905] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS redstone: la puerta AND enciende su lampara (en el cliente) -> BlockPos{x=-399, y=117, z=119}
+[30Nov2026 16:48:07.906] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 110_redstone_vista
+[30Nov2026 16:48:11.394] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS redstone: temporizador + contador -> la pantalla cambia de numero -> 11 -> 12
+[30Nov2026 16:48:11.396] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 111_redstone_contador_pantalla
+[30Nov2026 16:48:13.375] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 112_redstone_maquinas
+[30Nov2026 16:48:14.892] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS temperatura: el cliente sabe que tienes frio -> cuerpo=-12.172857 barra=2988
+[30Nov2026 16:48:14.893] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 113_temperatura_frio
+[30Nov2026 16:48:16.897] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS temperatura: con calor la pantalla se tine -> mostrado=14.270672
+[30Nov2026 16:48:16.898] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 114_temperatura_calor
+[30Nov2026 16:48:18.990] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS jetpack: manteniendo el salto en el aire, vuela -> subio 20.4 bloques
+[30Nov2026 16:48:18.990] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 115_jetpack_volando
+[30Nov2026 16:48:19.763] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 116_jetpack_de_frente
+[30Nov2026 16:48:20.272] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS jetpack: volar gasta combustible -> 5950 de 6000
+[30Nov2026 16:48:23.384] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=com.xpeak.snowsmc.client.DialogueScreen jugador=true paso=412 t=13539
+[30Nov2026 16:48:25.289] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS dialogos: al hablar con un aldeano sale su dialogo -> villager.librarian | Bienvenido a mi biblioteca. Habla bajito, por favor.
+[30Nov2026 16:48:25.290] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 117_dialogo_aldeano
+[30Nov2026 16:48:25.290] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS dialogos: con las opciones Comerciar y Nada, gracias
+[30Nov2026 16:48:25.290] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS dialogos: los botones no pisan el retrato del npc -> botones x=107 retrato hasta x=94
+[30Nov2026 16:48:26.000] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 118_dialogo_hasta_luego
+[30Nov2026 16:48:28.495] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS dialogos: con Nada, gracias se despide y no comercia -> -
+[30Nov2026 16:48:33.988] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS dialogos: el vendedor ambulante dice su frase -> ¡Hola! Soy el vendedor ambulante, paseo por todos y cada uno de los biomas de este mundo, con mis dos llamas. ¿Qué se te ofrece?
+[30Nov2026 16:48:33.988] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 119_dialogo_vendedor_ambulante
+[30Nov2026 16:48:35.982] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS dialogos: al elegir Comerciar dice ¡Oh, vaya! -> ¡Oh, vaya! Con que quieres un trueque, ¿eh? A ver qué tengo aquí...
+[30Nov2026 16:48:35.983] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 120_dialogo_oh_vaya
+[30Nov2026 16:48:37.280] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS dialogos: y despues se abren sus tratos -> MerchantScreen
+[30Nov2026 16:48:37.281] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 121_tratos_vendedor
+[30Nov2026 16:48:39.178] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 168 advancements
+[30Nov2026 16:48:43.398] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=ninguna jugador=true paso=419 t=13939
+[30Nov2026 16:48:44.509] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 122_sky_stairway_desde_abajo
+[30Nov2026 16:48:45.180] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 168 advancements
+[30Nov2026 16:48:52.990] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 123_sky_stairway_entera
+[30Nov2026 16:48:56.033] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS Sky Stairway: arriba del todo esta la Puerta del Cielo -> y=307
+[30Nov2026 16:48:56.033] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 124_sky_stairway_cima
+[30Nov2026 16:48:58.514] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 125_sky_stairway_nubes
+[30Nov2026 16:48:58.987] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Saving and pausing game...
+[30Nov2026 16:48:58.996] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[30Nov2026 16:48:59.036] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Hay una aldea de nubes a 72 bloques hacia el sureste
+[30Nov2026 16:48:59.075] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS al cruzar la Puerta del Cielo se llega al cielo -> snowsmc:sky
+[30Nov2026 16:48:59.081] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:aquaria
+[30Nov2026 16:48:59.082] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[30Nov2026 16:48:59.084] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:limbo
+[30Nov2026 16:48:59.085] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[30Nov2026 16:48:59.086] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:outer_end
+[30Nov2026 16:48:59.088] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:sky
+[30Nov2026 16:49:03.400] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=ninguna jugador=true paso=424 t=14339
+[30Nov2026 16:49:04.002] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS en el cielo no llueve
+[30Nov2026 16:49:04.003] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS al llegar al cielo estas en la plataforma de nubes -> y=122.0
+[30Nov2026 16:49:04.003] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 126_cielo_llegada
+[30Nov2026 16:49:05.007] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 127_islas_de_nubes
+[30Nov2026 16:49:05.196] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS si te caes por las nubes te recoge una burbuja -> vehiculo=SkyBubble['Burbuja del cielo'/6004, l='ClientLevel', x=17300.50, y=93.39, z=2985.50]
+[30Nov2026 16:49:06.455] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 128_burbuja
+[30Nov2026 16:49:08.663] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS la burbuja te deja en una nube sano y salvo -> y=122.2 vida=20
+[30Nov2026 16:49:08.663] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 129_burbuja_llega
+[30Nov2026 16:49:13.139] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS aldea de nubes con angelanos y el Iron Godlem -> 7 angelanos, godlem=true
+[30Nov2026 16:49:13.139] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 130_aldea_de_nubes
+[30Nov2026 16:49:20.156] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS los angelanos saludan antes de comerciar -> Las nubes me han dicho que vendrías. ¿Hacemos un trato?
+[30Nov2026 16:49:20.156] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 131_dialogo_angelano
+[30Nov2026 16:49:22.706] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS los angelanos tienen sus tratos celestiales -> 6 tratos
+[30Nov2026 16:49:23.207] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 132_tratos_angelano
+[30Nov2026 16:49:23.407] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=ninguna jugador=true paso=435 t=14739
+[30Nov2026 16:49:23.943] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS a los angelanos no se les puede pegar -> 20.0
+[30Nov2026 16:49:24.009] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 170 advancements
+[30Nov2026 16:49:32.195] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS el Iron Godlem te pide algo de abajo -> Soy el Iron Godlem, guardián de las nubes. Desde aquí arriba veo vuestro mundo... pero nunca podré bajar. ¿Me traerías cosas de allí abajo?  ¿Cómo crece la comida allí abajo? Tráeme 16 de trigo y te daré plumas de ángel y una manzana celestial.
+[30Nov2026 16:49:32.195] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS el dialogo del Godlem no pisa el retrato con sus botones -> botones x=107
+[30Nov2026 16:49:32.196] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 133_godlem_encargo
+[30Nov2026 16:49:37.205] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS el Godlem te da objetos del cielo a cambio -> 6 plumas de angel
+[30Nov2026 16:49:37.206] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 134_godlem_recompensa
+[30Nov2026 16:49:39.220] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 135_escaleras_de_bajada
+[30Nov2026 16:49:42.382] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS bajando por las escaleras y cruzando la Puerta de Bajada se vuelve a lo alto de la escalera -> minecraft:overworld y=307
+[30Nov2026 16:49:42.382] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 136_vuelta_a_la_escalera
+[30Nov2026 16:49:43.420] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=ninguna jugador=true paso=442 t=15139
+[30Nov2026 16:49:45.412] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS animaciones nuevas en personas y animales -> faltan [] / 36 modelos
+[30Nov2026 16:49:45.413] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 137_animaciones
+[30Nov2026 16:49:46.181] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 138_jugador_andando
+[30Nov2026 16:49:46.182] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS el jugador tiene animaciones nuevas -> 6191 fotogramas
+[30Nov2026 16:49:47.581] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: Escena first_night para Tester
+[30Nov2026 16:49:47.587] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS escena first_night: empieza sola la primera vez ->  -> first_night
+[30Nov2026 16:49:50.565] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 140_escena_first_night
+[30Nov2026 16:49:52.336] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: Escena diamonds para Tester
+[30Nov2026 16:49:52.346] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS escena diamonds: empieza sola la primera vez ->  -> diamonds
+[30Nov2026 16:49:55.367] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 141_escena_diamonds
+[30Nov2026 16:49:57.336] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: Escena first_boss para Tester
+[30Nov2026 16:49:57.342] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS escena first_boss: empieza sola la primera vez ->  -> first_boss
+[30Nov2026 16:50:00.367] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 142_escena_first_boss
+[30Nov2026 16:50:01.886] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 170 advancements
+[30Nov2026 16:50:02.731] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: Escena sky_stairway para Tester
+[30Nov2026 16:50:02.763] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS escena sky_stairway: empieza sola la primera vez ->  -> sky_stairway
+[30Nov2026 16:50:03.432] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=com.xpeak.snowsmc.client.scene.SceneScreen jugador=true paso=446 t=15539
+[30Nov2026 16:50:05.824] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 143_escena_sky_stairway
+[30Nov2026 16:50:07.645] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Hay una aldea de nubes a 72 bloques hacia el sureste
+[30Nov2026 16:50:08.388] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: Escena sky_realm para Tester
+[30Nov2026 16:50:08.425] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS escena sky_realm: empieza sola la primera vez ->  -> sky_realm
+[30Nov2026 16:50:11.431] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 144_escena_sky_realm
+[30Nov2026 16:50:15.597] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 3075ms or 61 ticks behind
+[30Nov2026 16:50:15.989] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 170 advancements
+[30Nov2026 16:50:16.831] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: Escena village para Tester
+[30Nov2026 16:50:16.837] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS escena village: empieza sola la primera vez -> 17138, 63, 3479 -> village
+[30Nov2026 16:50:19.845] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 145_escena_village
+[30Nov2026 16:50:23.440] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=ninguna jugador=true paso=500 t=15939
+[30Nov2026 16:50:28.855] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS las aranas tienen la cabeza en su sitio (animacion arreglada) -> cabeza desplazada y=0.00 z=0.00 giro=-0.08
+[30Nov2026 16:50:28.855] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 150_aranas_con_cabeza
+[30Nov2026 16:50:30.850] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 151_mobs_nuevos_nether_end
+[30Nov2026 16:50:30.951] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 179 advancements
+[30Nov2026 16:50:32.839] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 152_mobs_nuevos_del_mar
+[30Nov2026 16:50:38.826] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 153_escalera_sale_a_la_plataforma
+[30Nov2026 16:50:40.848] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 154_subiendo_el_ultimo_tramo
+[30Nov2026 16:50:42.840] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS en el mundo normal atraviesas las nubes -> y=117.00 nube=127
+[30Nov2026 16:50:43.007] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 179 advancements
+[30Nov2026 16:50:43.443] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=ninguna jugador=true paso=507 t=16339
+[30Nov2026 16:50:43.831] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: Escena keeper_vault para Tester
+[30Nov2026 16:50:43.845] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS escena de la Boveda del Guardian la primera vez -> keeper_vault
+[30Nov2026 16:50:47.353] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 155_escena_boveda_del_guardian
+[30Nov2026 16:50:50.335] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 156_boveda_brasero_encendido
+[30Nov2026 16:50:52.828] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] FAIL al encender los 4 braseros despierta el Guardian de la Llave -> no hay jefe
+[30Nov2026 16:50:52.829] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 157_guardian_de_la_llave
+[30Nov2026 16:50:58.851] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS hay un Santuario Hundido en el mar con su portal -> -136, 42, -184
+[30Nov2026 16:50:58.852] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 158_santuario_hundido
+[30Nov2026 16:51:02.597] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: Aquaria: gruta de llegada en BlockPos{x=-182, y=49, z=-67} para la zona BlockPos{x=-136, y=48, z=-104}
+[30Nov2026 16:51:02.674] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Has llegado a Aquaria. Para volver, usa el portal del suelo de esta gruta.
+[30Nov2026 16:51:02.693] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS el portal del Santuario Hundido te lleva a Aquaria -> dimension snowsmc:aquaria
+[30Nov2026 16:51:03.074] [Server thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: Escena aquaria para Tester
+[30Nov2026 16:51:03.472] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=com.xpeak.snowsmc.client.scene.SceneScreen jugador=true paso=515 t=16739
+[30Nov2026 16:51:06.657] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS escena de Aquaria al llegar -> aquaria
+[30Nov2026 16:51:06.658] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 159_escena_aquaria
+[30Nov2026 16:51:08.666] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS llegas a una gruta seca con el portal de vuelta -> seco=true portal=true
+[30Nov2026 16:51:08.667] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 160_gruta_de_llegada
+[30Nov2026 16:51:12.673] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 161_saliendo_de_la_gruta
+[30Nov2026 16:51:19.665] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS dentro de la aldea burbuja no hay agua y viven acualdeanos -> seco=true, 6 acualdeanos
+[30Nov2026 16:51:19.665] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 162_aldea_burbuja_por_dentro
+[30Nov2026 16:51:23.468] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=ninguna jugador=true paso=519 t=17139
+[30Nov2026 16:51:23.671] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 163_aldea_burbuja_por_fuera
+[30Nov2026 16:51:29.151] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS acualdeano: dialogo antes de comerciar -> acualdeano | ¡Ah, un respirador de aire! Tranquilo, el Gólem de coral nos cuida. ¿Te interesa algo?
+[30Nov2026 16:51:29.152] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 164_dialogo_acualdeano
+[30Nov2026 16:51:29.152] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS acualdeano: los botones no pisan el retrato
+[30Nov2026 16:51:31.657] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS acualdeano: despues se abren sus tratos -> MerchantScreen
+[30Nov2026 16:51:31.657] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 165_tratos_acualdeano
+[30Nov2026 16:51:32.670] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS la aldea tiene su Golem de coral
+[30Nov2026 16:51:32.670] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 166_golem_de_coral
+[30Nov2026 16:51:39.650] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 167_palacio_de_coral
+[30Nov2026 16:51:43.460] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=ninguna jugador=true paso=525 t=17539
+[30Nov2026 16:51:46.672] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 168_templo_sumergido
+[30Nov2026 16:51:53.653] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS en la guarida esta el Kraken -> entity.snowsmc.kraken
+[30Nov2026 16:51:53.654] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 169_guarida_del_kraken
+[30Nov2026 16:52:00.667] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 170_jardin_de_arrecife
+[30Nov2026 16:52:03.446] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] esperando... pantalla=ninguna jugador=true paso=528 t=17939
+[30Nov2026 16:52:06.660] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS los tuneles de Aquaria estan llenos de agua -> BlockPos{x=-230, y=58, z=-121}
+[30Nov2026 16:52:06.660] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 171_tunel_de_aquaria
+[30Nov2026 16:52:11.649] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS en las bolsas de aire de los tuneles se respira -> ojos en el agua=false y=64.3
+[30Nov2026 16:52:11.649] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 172_bolsa_de_aire
+[30Nov2026 16:52:11.901] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Saving and pausing game...
+[30Nov2026 16:52:11.905] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[30Nov2026 16:52:11.912] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:aquaria
+[30Nov2026 16:52:11.912] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] PASS el portal de vuelta te devuelve al Santuario por el que entraste -> mundo normal=true distancia=5.6
+[30Nov2026 16:52:11.914] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[30Nov2026 16:52:11.916] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:limbo
+[30Nov2026 16:52:11.916] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[30Nov2026 16:52:11.917] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:outer_end
+[30Nov2026 16:52:11.917] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:sky
+[30Nov2026 16:52:14.842] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] captura 173_de_vuelta_en_el_santuario
+[30Nov2026 16:52:16.308] [Render thread/INFO] [com.xpeak.snowsmc.SnowsMod/]: [CLIENTTEST] TERMINADO: 181 OK, 1 FALLOS
+[30Nov2026 16:52:16.349] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Stopping!
+[30Nov2026 16:52:16.381] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Tester lost connection: Desconectado
+[30Nov2026 16:52:16.381] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tester ha abandonado la partida
+[30Nov2026 16:52:16.385] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Stopping singleplayer server as player logged out
+[30Nov2026 16:52:16.421] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[30Nov2026 16:52:16.422] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[30Nov2026 16:52:16.422] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[30Nov2026 16:52:18.609] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[30Nov2026 16:52:19.399] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:aquaria
+[30Nov2026 16:52:19.433] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[30Nov2026 16:52:19.434] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:limbo
+[30Nov2026 16:52:19.434] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[30Nov2026 16:52:19.435] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:outer_end
+[30Nov2026 16:52:19.435] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/snowsmc:sky
+[30Nov2026 16:52:19.447] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (testworld): All chunks are saved
+[30Nov2026 16:52:19.447] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (aquaria): All chunks are saved
+[30Nov2026 16:52:19.447] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[30Nov2026 16:52:19.447] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (limbo): All chunks are saved
+[30Nov2026 16:52:19.447] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[30Nov2026 16:52:19.447] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (outer_end): All chunks are saved
+[30Nov2026 16:52:19.447] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (sky): All chunks are saved
+[30Nov2026 16:52:19.447] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved
