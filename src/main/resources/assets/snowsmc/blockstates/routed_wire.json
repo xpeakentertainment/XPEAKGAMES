@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "mode=0": {
+      "model": "snowsmc:block/routed_wire_0"
+    },
+    "mode=1": {
+      "model": "snowsmc:block/routed_wire_1"
+    },
+    "mode=2": {
+      "model": "snowsmc:block/routed_wire_2"
+    },
+    "mode=3": {
+      "model": "snowsmc:block/routed_wire_3"
+    },
+    "mode=4": {
+      "model": "snowsmc:block/routed_wire_4"
+    },
+    "mode=5": {
+      "model": "snowsmc:block/routed_wire_5"
+    },
+    "mode=6": {
+      "model": "snowsmc:block/routed_wire_6"
+    }
+  }
+}

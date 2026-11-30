@@ -26,6 +26,9 @@ public final class V4Network {
                 .encoder(DialoguePacket::encode).decoder(DialoguePacket::decode).consumerMainThread(DialoguePacket::handle).add();
         ch.messageBuilder(DialogueChoicePacket.class, 15, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(DialogueChoicePacket::encode).decoder(DialogueChoicePacket::decode).consumerMainThread(DialogueChoicePacket::handle).add();
+        // v6: tamano de las criaturas (brazo maximizador / minimizador)
+        ch.messageBuilder(ScalePacket.class, 16, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(ScalePacket::encode).decoder(ScalePacket::decode).consumerMainThread(ScalePacket::handle).add();
     }
 
     private static boolean real(ServerPlayer p) {
@@ -37,6 +40,33 @@ public final class V4Network {
     public static void sendTemp(ServerPlayer p, float body, float target) {
         if (!real(p)) return;
         channel.send(PacketDistributor.PLAYER.with(() -> p), new TempPacket(body, target));
+    }
+
+    // ------------------------------------------------------------------ tamano (v6)
+
+    public static void sendScale(net.minecraft.world.entity.Entity e, float scale) {
+        if (channel != null) channel.send(net.minecraftforge.network.PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> e), new ScalePacket(e.getId(), scale));
+    }
+
+    public static void sendScaleTo(net.minecraft.server.level.ServerPlayer to, net.minecraft.world.entity.Entity e, float scale) {
+        if (channel != null && !(to instanceof net.minecraftforge.common.util.FakePlayer))
+            channel.send(net.minecraftforge.network.PacketDistributor.PLAYER.with(() -> to), new ScalePacket(e.getId(), scale));
+    }
+
+    public record ScalePacket(int id, float scale) {
+        static void encode(ScalePacket p, FriendlyByteBuf buf) {
+            buf.writeVarInt(p.id);
+            buf.writeFloat(p.scale);
+        }
+
+        static ScalePacket decode(FriendlyByteBuf buf) {
+            return new ScalePacket(buf.readVarInt(), buf.readFloat());
+        }
+
+        static void handle(ScalePacket p, Supplier<NetworkEvent.Context> ctx) {
+            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.xpeak.snowsmc.client.V6Client.scale(p.id, p.scale));
+            ctx.get().setPacketHandled(true);
+        }
     }
 
     public record TempPacket(float body, float target) {

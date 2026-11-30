@@ -27,7 +27,15 @@ public enum RobotArmType {
     CRYO("criogenico", 400, () -> ModItems.CRYO_CANISTER.get(), 100, 400),
     DRILL("taladro", 1200, null, 0, 0),
     GRAVITY("gravitatorio", 350, () -> ModItems.GRAVITY_CORE.get(), 4, 32),
-    SHIELD("escudo", 500, () -> ModItems.SHIELD_CELL.get(), 100, 600);
+    SHIELD("escudo", 500, () -> ModItems.SHIELD_CELL.get(), 100, 600),
+    // v6
+    CLAW("tenaza", 500, null, 0, 0),
+    REDSTONE("redstone", 800, null, 0, 0),
+    NUCLEAR("nuclear", 200, () -> ModItems.NUKE_WARHEAD.get(), 1, 3),
+    MAXIMIZER("maximizador", 400, () -> ModItems.GROW_CELL.get(), 100, 400),
+    MINIMIZER("minimizador", 400, () -> ModItems.SHRINK_CELL.get(), 100, 400),
+    MINIGUN("ametrallador", 900, () -> ModItems.BULLET_BELT.get(), 100, 1000),
+    SNIPER("francotirador", 400, () -> ModItems.SNIPER_ROUND.get(), 1, 16);
 
     public final String id;
     public final int durability;
@@ -55,7 +63,8 @@ public enum RobotArmType {
 
     /** Brazos que funcionan mientras mantienes el clic (los demas, un uso por clic). */
     public boolean continuous() {
-        return this == CHAINSAW || this == FLAMETHROWER || this == EXO || this == TOXIC || this == CRYO || this == DRILL || this == SHIELD;
+        return this == CHAINSAW || this == FLAMETHROWER || this == EXO || this == TOXIC || this == CRYO || this == DRILL || this == SHIELD
+                || this == CLAW || this == MAXIMIZER || this == MINIMIZER || this == MINIGUN || this == SNIPER;
     }
 
     @Nullable

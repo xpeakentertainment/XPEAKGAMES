@@ -202,7 +202,7 @@ public final class SnowsV2Test {
         String vbLoot = resource("/data/snowsmc/loot_tables/entities/voidborn_one.json");
         check("The Voidborn One suelta el corazon y la hoja del vacio", vbLoot != null && vbLoot.contains("snowsmc:void_heart") && vbLoot.contains("snowsmc:void_blade"), "");
         check("hay 5 brazos nuevos", Arrays.stream(new RobotArmType[]{RobotArmType.TESLA, RobotArmType.CRYO, RobotArmType.DRILL, RobotArmType.GRAVITY,
-                RobotArmType.SHIELD}).allMatch(Objects::nonNull) && RobotArmType.values().length == 14, RobotArmType.values().length + " brazos");
+                RobotArmType.SHIELD}).allMatch(Objects::nonNull) && RobotArmType.values().length >= 14, RobotArmType.values().length + " brazos");
         check("los brazos nuevos se fabrican en la mesa", EngineeringRecipes.PARTS.stream().anyMatch(p -> p.result().get() == ModItems.ROBOT_ARM_TESLA.get())
                 && EngineeringRecipes.PARTS.stream().anyMatch(p -> p.result().get() == ModItems.ROBOT_ARM_SHIELD.get())
                 && EngineeringRecipes.PARTS.stream().anyMatch(p -> p.result().get() == ModItems.SHIELD_CELL.get()), EngineeringRecipes.PARTS.size() + " piezas");

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "snowsmc:item/robot_arm_minimizer"
+  }
+}

@@ -33,6 +33,7 @@ public class SnowsMod {
         // v5: la Llave Umbral y Aquaria (la dimension acuatica)
         com.xpeak.snowsmc.story.VaultContent.init();
         com.xpeak.snowsmc.aqua.AquaContent.init();
+        com.xpeak.snowsmc.robot.RobotArmsV6.init();
         ModBlocks.BLOCKS.register(bus);
         ModItems.ITEMS.register(bus);
         ModEntities.ENTITIES.register(bus);

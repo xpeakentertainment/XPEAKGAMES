@@ -30,6 +30,9 @@ public class RobotArmModel {
     public static final ModelLayerLocation V2_RIGHT = new ModelLayerLocation(new ResourceLocation(SnowsMod.MODID, "robot_arm_v2"), "right");
     public static final ModelLayerLocation V2_LEFT = new ModelLayerLocation(new ResourceLocation(SnowsMod.MODID, "robot_arm_v2"), "left");
     public static final ResourceLocation V2_TEXTURE = new ResourceLocation(SnowsMod.MODID, "textures/entity/robot_arms_v2.png");
+    public static final ModelLayerLocation V6_RIGHT = new ModelLayerLocation(new ResourceLocation(SnowsMod.MODID, "robot_arm_v6"), "right");
+    public static final ModelLayerLocation V6_LEFT = new ModelLayerLocation(new ResourceLocation(SnowsMod.MODID, "robot_arm_v6"), "left");
+    public static final ResourceLocation V6_TEXTURE = new ResourceLocation(SnowsMod.MODID, "textures/entity/robot_arms_v6.png");
     private static final int FULL_BRIGHT = 0xF000F0;
 
     private final ModelPart sleeve, shoulder, motor, bar, chain, rocketBody, barrels;
@@ -37,6 +40,106 @@ public class RobotArmModel {
             exoBody, exoBarrel, exoCoils, exoCore, illusionBody, illusionCrystal, catapultPalm, catapultFingers, gasBody, gasNozzle, gasTank;
     private final ModelPart teslaBody, teslaCoil, teslaProngs, teslaOrb, cryoBody, cryoNozzle, cryoTank, cryoFins, drillMotor, drillBit,
             gravRing, gravCore, gravClaws, shieldBody, shieldEmitter, shieldPanel;
+    private ModelPart clawBody, clawJawL, clawJawR, rsBody, rsTip, nukeBody, nukeAntenna, nukeButton, scaleBody, scaleLens, mgBody, mgBarrels,
+            snBody, snBarrel, snScope;
+
+    public RobotArmModel(ModelPart root, ModelPart extra, ModelPart v2, ModelPart v6) {
+        this(root, extra, v2);
+        clawBody = v6.getChild("claw_body");
+        clawJawL = v6.getChild("claw_jaw_l");
+        clawJawR = v6.getChild("claw_jaw_r");
+        rsBody = v6.getChild("rs_body");
+        rsTip = v6.getChild("rs_tip");
+        nukeBody = v6.getChild("nuke_body");
+        nukeAntenna = v6.getChild("nuke_antenna");
+        nukeButton = v6.getChild("nuke_button");
+        scaleBody = v6.getChild("scale_body");
+        scaleLens = v6.getChild("scale_lens");
+        mgBody = v6.getChild("mg_body");
+        mgBarrels = v6.getChild("mg_barrels");
+        snBody = v6.getChild("sn_body");
+        snBarrel = v6.getChild("sn_barrel");
+        snScope = v6.getChild("sn_scope");
+    }
+
+    /** Brazos v6: tenaza, redstone, nuclear, maximizador/minimizador, ametrallador y francotirador. */
+    public static LayerDefinition createV6(boolean right) {
+        float cx = right ? -1.0F : 1.0F;
+        float outer = right ? cx - 3.5F : cx + 2.5F;
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        root.addOrReplaceChild("claw_body", CubeListBuilder.create().texOffs(0, 0).addBox(cx - 2.5F, 7.0F, -2.5F, 5, 5, 5), PartPose.ZERO);
+        root.addOrReplaceChild("claw_jaw_l", CubeListBuilder.create().texOffs(20, 0).addBox(-1.0F, 0.0F, -1.5F, 1, 6, 3)
+                .texOffs(28, 0).addBox(0.0F, 5.0F, -1.5F, 1, 1, 3), PartPose.offset(cx - 2.0F, 12.0F, 0.0F));
+        root.addOrReplaceChild("claw_jaw_r", CubeListBuilder.create().texOffs(20, 0).addBox(0.0F, 0.0F, -1.5F, 1, 6, 3)
+                .texOffs(28, 0).addBox(-1.0F, 5.0F, -1.5F, 1, 1, 3), PartPose.offset(cx + 2.0F, 12.0F, 0.0F));
+        root.addOrReplaceChild("rs_body", CubeListBuilder.create().texOffs(0, 12).addBox(cx - 2.0F, 7.0F, -2.0F, 4, 6, 4), PartPose.ZERO);
+        root.addOrReplaceChild("rs_tip", CubeListBuilder.create().texOffs(16, 12).addBox(cx - 1.0F, 13.0F, -1.0F, 2, 3, 2), PartPose.ZERO);
+        root.addOrReplaceChild("nuke_body", CubeListBuilder.create().texOffs(0, 22).addBox(cx - 2.5F, 7.0F, -2.5F, 5, 6, 5), PartPose.ZERO);
+        root.addOrReplaceChild("nuke_antenna", CubeListBuilder.create().texOffs(20, 22).addBox(outer, 2.0F, 1.0F, 1, 7, 1), PartPose.ZERO);
+        root.addOrReplaceChild("nuke_button", CubeListBuilder.create().texOffs(24, 22).addBox(cx - 1.0F, 13.0F, -1.0F, 2, 1, 2), PartPose.ZERO);
+        root.addOrReplaceChild("scale_body", CubeListBuilder.create().texOffs(0, 34).addBox(cx - 2.5F, 7.0F, -2.5F, 5, 5, 5), PartPose.ZERO);
+        root.addOrReplaceChild("scale_lens", CubeListBuilder.create().texOffs(20, 34).addBox(cx - 2.0F, 12.0F, -2.0F, 4, 2, 4), PartPose.ZERO);
+        root.addOrReplaceChild("mg_body", CubeListBuilder.create().texOffs(0, 44).addBox(cx - 2.5F, 6.0F, -2.5F, 5, 5, 5), PartPose.ZERO);
+        CubeListBuilder barrels = CubeListBuilder.create();
+        for (int i = 0; i < 6; i++) {
+            double a = i * Math.PI / 3.0D;
+            barrels.texOffs(20, 44).addBox((float) Math.cos(a) * 1.5F - 0.5F, 0.0F, (float) Math.sin(a) * 1.5F - 0.5F, 1, 9, 1);
+        }
+        root.addOrReplaceChild("mg_barrels", barrels, PartPose.offset(cx, 11.0F, 0.0F));
+        root.addOrReplaceChild("sn_body", CubeListBuilder.create().texOffs(0, 54).addBox(cx - 2.0F, 7.0F, -2.0F, 4, 5, 4), PartPose.ZERO);
+        root.addOrReplaceChild("sn_barrel", CubeListBuilder.create().texOffs(16, 54).addBox(cx - 0.5F, 12.0F, -0.5F, 1, 12, 1), PartPose.ZERO);
+        root.addOrReplaceChild("sn_scope", CubeListBuilder.create().texOffs(24, 54).addBox(outer, 6.0F, -1.0F, 2, 5, 2), PartPose.ZERO);
+        return LayerDefinition.create(mesh, 64, 80);
+    }
+
+    private void renderV6(PoseStack pose, MultiBufferSource buffers, int light, RobotArmType type, boolean active, float time, ItemStack arm) {
+        if (clawBody == null) return;
+        int ov = OverlayTexture.NO_OVERLAY;
+        VertexConsumer v = buffers.getBuffer(RenderType.entityCutoutNoCull(V6_TEXTURE));
+        switch (type) {
+            case CLAW -> {
+                boolean loaded = arm.hasTag() && arm.getTag().getInt(com.xpeak.snowsmc.robot.RobotArmsV6.CLAW_CHARGE) >= 100;
+                clawBody.render(pose, v, loaded ? FULL_BRIGHT : light, ov);
+                float open = active ? 0.25F + 0.2F * (float) Math.sin(time * 0.8F) : (loaded ? 0.0F : 0.1F);
+                clawJawL.zRot = open;
+                clawJawR.zRot = -open;
+                clawJawL.render(pose, v, light, ov);
+                clawJawR.render(pose, v, light, ov);
+            }
+            case REDSTONE -> {
+                rsBody.render(pose, v, light, ov);
+                rsTip.render(pose, v, FULL_BRIGHT, ov);
+            }
+            case NUCLEAR -> {
+                nukeBody.render(pose, v, light, ov);
+                nukeAntenna.render(pose, v, light, ov);
+                boolean blink = ((int) (time / 10.0F)) % 2 == 0;
+                nukeButton.render(pose, v, blink || active ? FULL_BRIGHT : light, ov);
+            }
+            case MAXIMIZER, MINIMIZER -> {
+                scaleBody.render(pose, v, light, ov);
+                boolean grow = type == RobotArmType.MAXIMIZER;
+                float k = active ? 1.0F : 0.75F;
+                scaleLens.render(pose, v, FULL_BRIGHT, ov, grow ? 0.3F * k : 1.0F * k, grow ? 1.0F * k : 0.55F * k, grow ? 0.3F * k : 0.1F * k, 1.0F);
+            }
+            case MINIGUN -> {
+                mgBody.render(pose, v, light, ov);
+                mgBarrels.yRot = active ? time * 1.5F : 0.0F;
+                mgBarrels.render(pose, v, light, ov);
+            }
+            case SNIPER -> {
+                snBody.render(pose, v, light, ov);
+                pose.pushPose();
+                if (active) pose.translate(0.0D, -0.5D / 16.0D, 0.0D);
+                snBarrel.render(pose, v, light, ov);
+                pose.popPose();
+                snScope.render(pose, v, light, ov);
+            }
+            default -> {
+            }
+        }
+    }
 
     public RobotArmModel(ModelPart root, ModelPart extra, ModelPart v2) {
         sleeve = root.getChild("sleeve");
@@ -263,7 +366,10 @@ public class RobotArmModel {
                 gasNozzle.render(pose, ex, active ? FULL_BRIGHT : light, ov);
                 pose.popPose();
             }
-            default -> renderV2(pose, buffers, light, type, active, time);
+            default -> {
+                if (type.ordinal() >= RobotArmType.CLAW.ordinal()) renderV6(pose, buffers, light, type, active, time, arm);
+                else renderV2(pose, buffers, light, type, active, time);
+            }
         }
     }
 

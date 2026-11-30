@@ -37,6 +37,9 @@ public final class ClientSetup {
         // redstone inalambrica: la antena tiene el color de su canal
         event.register((state, level, pos, tint) -> tint == 0 ? net.minecraft.world.item.DyeColor.byId(state.getValue(com.xpeak.snowsmc.redstone.WirelessBlock.CHANNEL)).getTextColor() : -1,
                 com.xpeak.snowsmc.redstone.RedstoneContent.block("wireless_transmitter"), com.xpeak.snowsmc.redstone.RedstoneContent.block("wireless_receiver"));
+        // redstone dirigida (brazo de redstone): el mismo rojo que la redstone normal segun su potencia
+        event.register((state, level, pos, tint) -> net.minecraft.world.level.block.RedStoneWireBlock.getColorForPower(state.getValue(com.xpeak.snowsmc.robot.RoutedWireBlock.POWER)),
+                com.xpeak.snowsmc.robot.RobotArmsV6.ROUTED_WIRE.get());
     }
 
     @SubscribeEvent
@@ -47,9 +50,11 @@ public final class ClientSetup {
     @SubscribeEvent
     public static void addLayers(EntityRenderersEvent.AddLayers event) {
         RobotClient.rightModel = new RobotArmModel(event.getEntityModels().bakeLayer(RobotArmModel.RIGHT),
-                event.getEntityModels().bakeLayer(RobotArmModel.EXTRA_RIGHT), event.getEntityModels().bakeLayer(RobotArmModel.V2_RIGHT));
+                event.getEntityModels().bakeLayer(RobotArmModel.EXTRA_RIGHT), event.getEntityModels().bakeLayer(RobotArmModel.V2_RIGHT),
+                event.getEntityModels().bakeLayer(RobotArmModel.V6_RIGHT));
         RobotClient.leftModel = new RobotArmModel(event.getEntityModels().bakeLayer(RobotArmModel.LEFT),
-                event.getEntityModels().bakeLayer(RobotArmModel.EXTRA_LEFT), event.getEntityModels().bakeLayer(RobotArmModel.V2_LEFT));
+                event.getEntityModels().bakeLayer(RobotArmModel.EXTRA_LEFT), event.getEntityModels().bakeLayer(RobotArmModel.V2_LEFT),
+                event.getEntityModels().bakeLayer(RobotArmModel.V6_LEFT));
         com.xpeak.snowsmc.client.anim.AnimSetup.onAddLayers(event);
         JetpackClient.model = event.getEntityModels().bakeLayer(JetpackClient.LAYER);
         for (String skin : event.getSkins()) {
@@ -107,6 +112,8 @@ public final class ClientSetup {
         event.registerLayerDefinition(RobotArmModel.EXTRA_LEFT, () -> RobotArmModel.createExtra(false));
         event.registerLayerDefinition(RobotArmModel.V2_RIGHT, () -> RobotArmModel.createV2(true));
         event.registerLayerDefinition(RobotArmModel.V2_LEFT, () -> RobotArmModel.createV2(false));
+        event.registerLayerDefinition(RobotArmModel.V6_RIGHT, () -> RobotArmModel.createV6(true));
+        event.registerLayerDefinition(RobotArmModel.V6_LEFT, () -> RobotArmModel.createV6(false));
         event.registerLayerDefinition(HarpoonRenderer.LAYER, HarpoonRenderer::createLayer);
         event.registerLayerDefinition(JetpackClient.LAYER, JetpackClient::createLayer);
         for (String id : new String[]{"angelano", "iron_godlem", "acualdeano", "coral_golem"})

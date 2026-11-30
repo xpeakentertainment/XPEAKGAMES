@@ -81,6 +81,14 @@ public final class ModItems {
     public static final RegistryObject<Item> ROBOT_ARM_DRILL = arm("robot_arm_drill", com.xpeak.snowsmc.robot.RobotArmType.DRILL);
     public static final RegistryObject<Item> ROBOT_ARM_GRAVITY = arm("robot_arm_gravity", com.xpeak.snowsmc.robot.RobotArmType.GRAVITY);
     public static final RegistryObject<Item> ROBOT_ARM_SHIELD = arm("robot_arm_shield", com.xpeak.snowsmc.robot.RobotArmType.SHIELD);
+    // v6
+    public static final RegistryObject<Item> ROBOT_ARM_CLAW = arm("robot_arm_claw", com.xpeak.snowsmc.robot.RobotArmType.CLAW);
+    public static final RegistryObject<Item> ROBOT_ARM_REDSTONE = arm("robot_arm_redstone", com.xpeak.snowsmc.robot.RobotArmType.REDSTONE);
+    public static final RegistryObject<Item> ROBOT_ARM_NUCLEAR = arm("robot_arm_nuclear", com.xpeak.snowsmc.robot.RobotArmType.NUCLEAR);
+    public static final RegistryObject<Item> ROBOT_ARM_MAXIMIZER = arm("robot_arm_maximizer", com.xpeak.snowsmc.robot.RobotArmType.MAXIMIZER);
+    public static final RegistryObject<Item> ROBOT_ARM_MINIMIZER = arm("robot_arm_minimizer", com.xpeak.snowsmc.robot.RobotArmType.MINIMIZER);
+    public static final RegistryObject<Item> ROBOT_ARM_MINIGUN = arm("robot_arm_minigun", com.xpeak.snowsmc.robot.RobotArmType.MINIGUN);
+    public static final RegistryObject<Item> ROBOT_ARM_SNIPER = arm("robot_arm_sniper", com.xpeak.snowsmc.robot.RobotArmType.SNIPER);
     // Municion propia de cada brazo
     public static final RegistryObject<Item> FUEL_CANISTER = ammo("fuel_canister", "flamethrower");
     public static final RegistryObject<Item> PORTAL_CELL = ammo("portal_cell", "portal");
@@ -92,6 +100,11 @@ public final class ModItems {
     public static final RegistryObject<Item> CRYO_CANISTER = ammo("cryo_canister", "cryo");
     public static final RegistryObject<Item> GRAVITY_CORE = ammo("gravity_core", "gravity");
     public static final RegistryObject<Item> SHIELD_CELL = ammo("shield_cell", "shield");
+    public static final RegistryObject<Item> NUKE_WARHEAD = ammo("nuke_warhead", "nuclear");
+    public static final RegistryObject<Item> GROW_CELL = ammo("grow_cell", "maximizer");
+    public static final RegistryObject<Item> SHRINK_CELL = ammo("shrink_cell", "minimizer");
+    public static final RegistryObject<Item> BULLET_BELT = ammo("bullet_belt", "minigun");
+    public static final RegistryObject<Item> SNIPER_ROUND = ammo("sniper_round", "sniper");
     public static final RegistryObject<Item> ENGINEERING_TABLE = block(ModBlocks.ENGINEERING_TABLE, false);
 
     // Utilidades

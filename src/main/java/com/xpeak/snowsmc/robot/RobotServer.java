@@ -124,7 +124,13 @@ public final class RobotServer {
     private static boolean tickArm(ServerPlayer player, ItemStack torso, HumanoidArm side, boolean down, boolean prev, ArmState s, boolean left) {
         ItemStack arm = RobotHelper.getArm(torso, side);
         RobotArmType type = RobotHelper.armType(arm);
-        if (type == null || !down) return false;
+        if (type == null) return false;
+        if (!down) {
+            // el francotirador dispara al soltar el clic
+            if (prev && type == RobotArmType.SNIPER && !com.xpeak.snowsmc.limbo.Limbo.isLimbo(player.serverLevel()))
+                RobotArmsV6.sniperRelease(player, torso, side, arm, left, s);
+            return false;
+        }
         if (RobotHelper.isBroken(arm)) {
             if (!prev) player.displayClientMessage(Component.translatable("item.snowsmc.robot.arm_broken").withStyle(ChatFormatting.RED), true);
             return false;
@@ -318,6 +324,9 @@ public final class RobotServer {
                 }
                 return true;
             }
+            case CLAW, REDSTONE, NUCLEAR, MAXIMIZER, MINIMIZER, MINIGUN, SNIPER -> {
+                return RobotArmsV6.tick(player, torso, side, arm, type, prev, cd, s, left, mult);
+            }
             case CATAPULT -> {
                 if (prev || cd > 0) return false;
                 setCooldown(s, left, 8);
@@ -487,6 +496,8 @@ public final class RobotServer {
         Vec3 end = ExoBeam.trace(level, eye, player.getLookAngle(), player);
         if (player.tickCount % 5 == 0) {
             for (LivingEntity e : ExoBeam.hits(level, eye, end, player)) {
+                // la tenaza de otro jugador se traga el rayo
+                if (e instanceof ServerPlayer sp && RobotArmsV6.absorbBeam(sp)) continue;
                 int invul = e.invulnerableTime;
                 e.invulnerableTime = 0;
                 if (e.hurt(player.damageSources().playerAttack(player), 2.5F * mult)) {

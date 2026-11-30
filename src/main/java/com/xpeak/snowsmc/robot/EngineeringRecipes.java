@@ -75,6 +75,19 @@ public final class EngineeringRecipes {
                 c(Items.BLAZE_ROD, 2), c(Items.FIREWORK_ROCKET, 4), c(Items.LEATHER, 2))));
         all.add(new Part(() -> com.xpeak.snowsmc.jetpack.JetpackContent.JETPACK_FUEL.get(), 2, List.of(c(Items.COAL, 2), c(Items.BLAZE_POWDER, 1),
                 c(Items.IRON_NUGGET, 2))));
+        // v6: brazos nuevos y su municion
+        all.add(new Part(ModItems.ROBOT_ARM_CLAW, 1, List.of(c(Items.IRON_INGOT, 6), c(Items.PISTON, 2), c(Items.COPPER_INGOT, 4), c(Items.REDSTONE, 4))));
+        all.add(new Part(ModItems.ROBOT_ARM_REDSTONE, 1, List.of(c(Items.IRON_INGOT, 4), c(Items.REDSTONE_BLOCK, 2), c(Items.REPEATER, 4), c(Items.COMPARATOR, 2))));
+        all.add(new Part(ModItems.ROBOT_ARM_NUCLEAR, 1, List.of(c(Items.IRON_INGOT, 6), c(Items.REDSTONE, 8), c(Items.DIAMOND, 2), c(Items.COMPARATOR, 1))));
+        all.add(new Part(ModItems.ROBOT_ARM_MAXIMIZER, 1, List.of(c(Items.IRON_INGOT, 6), c(Items.EMERALD, 4), c(Items.GLOWSTONE_DUST, 4), c(Items.ENDER_PEARL, 2))));
+        all.add(new Part(ModItems.ROBOT_ARM_MINIMIZER, 1, List.of(c(Items.IRON_INGOT, 6), c(Items.AMETHYST_SHARD, 6), c(Items.LAPIS_LAZULI, 8), c(Items.ENDER_PEARL, 2))));
+        all.add(new Part(ModItems.ROBOT_ARM_MINIGUN, 1, List.of(c(Items.IRON_BLOCK, 3), c(Items.GOLD_INGOT, 4), c(Items.REDSTONE, 6), c(Items.GUNPOWDER, 8))));
+        all.add(new Part(ModItems.ROBOT_ARM_SNIPER, 1, List.of(c(Items.IRON_INGOT, 8), c(Items.DIAMOND, 2), c(Items.SPYGLASS, 1), c(Items.GUNPOWDER, 4))));
+        all.add(new Part(ModItems.NUKE_WARHEAD, 1, List.of(c(Items.TNT, 16), c(Items.REDSTONE_BLOCK, 2), c(Items.DIAMOND, 1), c(Items.IRON_BLOCK, 1))));
+        all.add(new Part(ModItems.GROW_CELL, 2, List.of(c(Items.EMERALD, 1), c(Items.GLOWSTONE_DUST, 4), c(Items.BONE_MEAL, 4))));
+        all.add(new Part(ModItems.SHRINK_CELL, 2, List.of(c(Items.AMETHYST_SHARD, 2), c(Items.LAPIS_LAZULI, 4), c(Items.SUGAR, 2))));
+        all.add(new Part(ModItems.BULLET_BELT, 2, List.of(c(Items.IRON_INGOT, 2), c(Items.GUNPOWDER, 2), c(Items.COPPER_INGOT, 2))));
+        all.add(new Part(ModItems.SNIPER_ROUND, 4, List.of(c(Items.IRON_INGOT, 2), c(Items.GUNPOWDER, 2), c(Items.GOLD_NUGGET, 4))));
         return List.copyOf(all);
     }
 

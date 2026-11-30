@@ -87,7 +87,9 @@ public final class RobotEffects {
             if (torso.isEmpty()) continue;
             for (HumanoidArm side : HumanoidArm.values()) {
                 ItemStack arm = RobotHelper.getArm(torso, side);
-                if (RobotHelper.armType(arm) != RobotArmType.EXO || !RobotClient.isFiring(p, side)) continue;
+                boolean clawBeam = RobotHelper.armType(arm) == RobotArmType.CLAW && arm.hasTag()
+                        && arm.getTag().getBoolean(com.xpeak.snowsmc.robot.RobotArmsV6.CLAW_BEAM);
+                if (!clawBeam && (RobotHelper.armType(arm) != RobotArmType.EXO || !RobotClient.isFiring(p, side))) continue;
                 Vec3 eye = p.getEyePosition(partial);
                 Vec3 end = ExoBeam.trace(mc.level, eye, p.getViewVector(partial), p);
                 Vec3 start = armOrigin(p, side, partial);
